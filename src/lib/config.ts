@@ -1,3 +1,9 @@
-export const config = {
+export const siteConfig = {
   maintenance: false,
+  maintenanceEta: "Back in a few hours",
+  links: {
+    docs: "https://mozia-platform.github.io/mozia-docs/",
+    github: "https://github.com/Mozia-Platform/mozia",
+    examples: "https://mozia-platform.github.io/mozia-docs/examples/blog",
+  },
 } as const;

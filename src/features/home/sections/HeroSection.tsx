@@ -1,0 +1,77 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Github, ArrowRight } from "lucide-react";
+import { Container } from "@/features/shared/components/Container";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/lib/config";
+
+const codeSnippet = `import { Mozia } from '@mozia/js';
+
+const mozia = new Mozia({
+  serverURL: 'https://your-server.com',
+  appKey: 'your-app-key',
+});
+
+const client = mozia.withSession(sessionToken);
+
+await client.records.create(appId, 'posts', {
+  title: 'Hello Mozia',
+  content: 'Build backends faster.',
+});`;
+
+export function HeroSection() {
+  return (
+    <section className="relative overflow-hidden py-24 lg:py-32">
+      <Container>
+        <div className="mx-auto max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-center"
+          >
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              Build powerful backends faster with Mozia
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-400">
+              A complete backend-as-a-service platform with realtime subscriptions,
+              query engine, and dev tools. Ship in minutes, not months.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <Link href={siteConfig.links.docs}>
+                <Button size="lg" className="gap-2">
+                  Get Started
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <Button variant="secondary" size="lg" className="gap-2">
+                  <Github className="h-5 w-5" />
+                  GitHub
+                </Button>
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-16"
+          >
+            <pre className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 text-sm">
+              <code className="text-zinc-300">{codeSnippet}</code>
+            </pre>
+          </motion.div>
+        </div>
+      </Container>
+    </section>
+  );
+}

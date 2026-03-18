@@ -1,0 +1,66 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Zap, Radio, Server, Code2 } from "lucide-react";
+import { Container } from "@/features/shared/components/Container";
+
+const values = [
+  {
+    icon: Zap,
+    title: "Backend in minutes",
+    description: "Skip boilerplate. Define collections, add ACL, and ship. No infrastructure setup required.",
+  },
+  {
+    icon: Radio,
+    title: "Realtime by default",
+    description: "LiveQuery subscriptions keep your UI in sync. Changes propagate instantly across all clients.",
+  },
+  {
+    icon: Server,
+    title: "Full control with self-hosting",
+    description: "Deploy on your infrastructure. Your data stays yours. No vendor lock-in.",
+  },
+  {
+    icon: Code2,
+    title: "Built for developers",
+    description: "TypeScript SDK, REST API, and dev tools. Integrate with your stack seamlessly.",
+  },
+];
+
+export function CoreValueSection() {
+  return (
+    <section className="py-24">
+      <Container>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Why Mozia
+          </h2>
+          <p className="mt-4 text-zinc-400">
+            Everything you need to build and ship modern backends.
+          </p>
+        </motion.div>
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((item, i) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05 }}
+              className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6 transition-colors hover:border-zinc-700"
+            >
+              <item.icon className="h-8 w-8 text-zinc-400" />
+              <h3 className="mt-3 font-semibold">{item.title}</h3>
+              <p className="mt-1 text-sm text-zinc-500">{item.description}</p>
+            </motion.div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
