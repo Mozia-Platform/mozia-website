@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Github, ArrowRight } from "lucide-react";
 import { Container } from "@/features/shared/components/Container";
 import { Button } from "@/components/ui/button";
+import { CopyButton } from "@/components/ui/copy-button";
 import { siteConfig } from "@/lib/config";
 
 const codeSnippet = `import { Mozia } from '@mozia/js';
@@ -33,11 +34,10 @@ export function HeroSection() {
             className="text-center"
           >
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Build powerful backends faster with Mozia
+              Build backends you can actually debug.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-400">
-              A complete backend-as-a-service platform with realtime subscriptions,
-              query engine, and dev tools. Ship in minutes, not months.
+              An open-source backend platform with realtime APIs, a powerful query engine, and built-in developer debugging tools.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link href={siteConfig.links.docs}>
@@ -64,9 +64,10 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-16"
+            className="relative mt-16"
           >
-            <pre className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 text-sm">
+            <CopyButton text={codeSnippet} />
+            <pre className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 pr-12 text-sm">
               <code className="text-zinc-300">{codeSnippet}</code>
             </pre>
           </motion.div>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Container } from "@/features/shared/components/Container";
+import { CopyButton } from "@/components/ui/copy-button";
 
 const codeExample = `import { Mozia } from '@mozia/js';
 
@@ -41,9 +42,10 @@ export function CodeExampleSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mx-auto mt-16 max-w-2xl"
+          className="relative mx-auto mt-16 max-w-2xl"
         >
-          <pre className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 text-sm">
+          <CopyButton text={codeExample} />
+          <pre className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 pr-12 text-sm">
             <code className="text-zinc-300">{codeExample}</code>
           </pre>
         </motion.div>

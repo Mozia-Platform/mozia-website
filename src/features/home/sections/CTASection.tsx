@@ -30,13 +30,18 @@ export function CTASection() {
                 View Docs
               </Button>
             </Link>
+            <Link href={siteConfig.links.docs}>
+              <Button variant="secondary" size="lg">
+                Try Mozia Cloud
+              </Button>
+            </Link>
             <a
               href={siteConfig.links.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <Button variant="secondary" size="lg" className="gap-2">
+              <Button variant="ghost" size="lg" className="gap-2">
                 <Github className="h-5 w-5" />
                 GitHub
               </Button>

@@ -1,5 +1,6 @@
 import { HeroSection } from "@/features/home/sections/HeroSection";
 import { CoreValueSection } from "@/features/home/sections/CoreValueSection";
+import { WhyMoziaSection } from "@/features/home/sections/WhyMoziaSection";
 import { FeaturesGridSection } from "@/features/home/sections/FeaturesGridSection";
 import { DevToolsSection } from "@/features/home/sections/DevToolsSection";
 import { CodeExampleSection } from "@/features/home/sections/CodeExampleSection";
@@ -11,6 +12,7 @@ export default function MarketingPage() {
     <main>
       <HeroSection />
       <CoreValueSection />
+      <WhyMoziaSection />
       <FeaturesGridSection />
       <DevToolsSection />
       <CodeExampleSection />

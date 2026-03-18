@@ -44,14 +44,23 @@ export function CoreValueSection() {
             Everything you need to build and ship modern backends.
           </p>
         </motion.div>
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((item, i) => (
+        <motion.div
+          className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: { staggerChildren: 0.1, delayChildren: 0.1 },
+            },
+          }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          {values.map((item) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
+              variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
               className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6 transition-colors hover:border-zinc-700"
             >
               <item.icon className="h-8 w-8 text-zinc-400" />
@@ -59,7 +68,7 @@ export function CoreValueSection() {
               <p className="mt-1 text-sm text-zinc-500">{item.description}</p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </Container>
     </section>
   );
