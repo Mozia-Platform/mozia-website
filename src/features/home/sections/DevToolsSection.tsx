@@ -16,9 +16,27 @@ import { siteConfig } from "@/lib/config";
 const tools = [
   {
     icon: Search,
-    title: "Query Analyzer",
-    description: "Inspect and optimize your LiveQuery subscriptions. See exactly what data flows through.",
+    title: "Query Playground",
+    description: "Test queries against collections. Build where, order, limit and run live.",
     mock: "query" as const,
+  },
+  {
+    icon: Search,
+    title: "Query Analyzer",
+    description: "Inspect SQL execution plans. See index usage, cost, and rows examined.",
+    mock: "query" as const,
+  },
+  {
+    icon: Radio,
+    title: "Realtime Tester",
+    description: "Test live subscriptions. Subscribe to collections with where/order filters.",
+    mock: "subscription" as const,
+  },
+  {
+    icon: Bug,
+    title: "Event Inspector",
+    description: "Monitor platform events. Track created, updated, deleted in real time.",
+    mock: "api" as const,
   },
   {
     icon: Bug,
@@ -37,6 +55,12 @@ const tools = [
     title: "Subscription Visualizer",
     description: "Visualize realtime connections. Monitor active subscriptions and event streams.",
     mock: "subscription" as const,
+  },
+  {
+    icon: Bug,
+    title: "Event Logs",
+    description: "System event logs. Audit and debug application activity.",
+    mock: "api" as const,
   },
 ];
 
