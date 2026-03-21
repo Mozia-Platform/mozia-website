@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
 
 const points = [
-  { icon: Code2, title: "Fully open source", description: "Every line of code is available on GitHub. No vendor lock-in." },
+  { icon: Code2, title: "Open core", description: "The Mozia core is open source on GitHub. The hosted Mozia Cloud billing layer remains private." },
   { icon: Server, title: "Self-hosting available", description: "Deploy on your infrastructure. Your data, your control." },
   { icon: Shield, title: "Apache 2.0 license", description: "Use commercially, modify, and distribute freely." },
   { icon: Github, title: "Community driven", description: "Contributions welcome. Build the future of backend platforms." },

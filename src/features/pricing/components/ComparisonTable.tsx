@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
 const rows = [
-  { feature: "Requests/month", free: "10K", pro: "100K", team: "Custom" },
-  { feature: "Apps", free: "1", pro: "5", team: "Unlimited" },
-  { feature: "Collections", free: "5", pro: "Unlimited", team: "Unlimited" },
+  { feature: "Requests/month", free: "50K", pro: "1M", team: "Custom" },
+  { feature: "Records", free: "10K", pro: "100K", team: "Custom" },
+  { feature: "Storage", free: "100 MB", pro: "10 GB", team: "Custom" },
+  { feature: "Realtime connections", free: "100", pro: "1K", team: "Custom" },
   { feature: "DevTools", free: true, pro: true, team: true },
   { feature: "Realtime", free: true, pro: true, team: true },
   { feature: "Support", free: "Community", pro: "Priority", team: "Dedicated" },

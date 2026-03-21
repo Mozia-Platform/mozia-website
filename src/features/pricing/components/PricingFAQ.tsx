@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "Can I self-host?",
-    a: "Yes. Mozia is fully open source. You can self-host on your own infrastructure with no usage limits.",
+    a: "Yes. The Mozia core is open source and self-hostable. The hosted Mozia Cloud billing and orchestration layer is private.",
   },
   {
     q: "What's included in Pro?",
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "Is there a free tier?",
-    a: "Yes. The Free tier includes 10K requests/month, 1 app, and 5 collections—enough to build and test.",
+    a: "Yes. The Free cloud tier currently includes 50K requests/month, 10K records, 100 MB storage, and 100 realtime connections.",
   },
 ];
 
