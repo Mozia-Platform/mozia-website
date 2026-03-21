@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "Can I self-host?",
-    a: "Yes. The Mozia core is open source and self-hostable. The hosted Mozia Cloud billing and orchestration layer is private.",
+    a: "Yes. Mozia is open source and self-hostable on your own infrastructure.",
   },
   {
     q: "What's included in Pro?",

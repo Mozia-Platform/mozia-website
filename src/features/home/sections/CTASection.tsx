@@ -21,7 +21,7 @@ export function CTASection() {
             Start building with Mozia today
           </h2>
           <p className="mt-4 text-zinc-400">
-            Get up and running in minutes. Self-host or use Mozia Cloud.
+            Get up and running in minutes with a self-hosted backend built for developers.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link href={siteConfig.links.docs}>
@@ -32,7 +32,7 @@ export function CTASection() {
             </Link>
             <Link href={siteConfig.links.docs}>
               <Button variant="secondary" size="lg">
-                Try Mozia Cloud
+                Get Started
               </Button>
             </Link>
             <a
