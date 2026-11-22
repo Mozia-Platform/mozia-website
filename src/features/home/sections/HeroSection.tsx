@@ -11,15 +11,17 @@ import { siteConfig } from "@/lib/config";
 const codeSnippet = `import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
-  serverURL: 'https://your-server.com',
-  appKey: 'your-app-key',
+  serverURL: 'https://your-mozia-server.example',
+  appKey: 'your-public-app-key', // a public key; never ship a secret key
 });
 
-const client = mozia.withSession(sessionToken);
+// Writes need a signed-in app user.
+const { data } = await mozia.auth.login(appId, { email, password });
+const client = mozia.withSession(data.session_token);
 
-await client.records.create(appId, 'posts', {
+const collectionId = 1; // collections are addressed by numeric id
+await client.records.create(appId, collectionId, {
   title: 'Hello Mozia',
-  content: 'Build backends faster.',
 });`;
 
 export function HeroSection() {
@@ -37,7 +39,7 @@ export function HeroSection() {
               Build backends you can actually debug.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-400">
-              An open-source backend platform with realtime APIs, a powerful query engine, and built-in developer debugging tools.
+              An open-source, self-hosted backend platform: typed collections, a Parse-style query engine, access control that is closed by default, and Beta realtime.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link href={siteConfig.links.docs}>

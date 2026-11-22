@@ -7,18 +7,32 @@ import { CopyButton } from "@/components/ui/copy-button";
 const codeExample = `import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
-  serverURL: 'https://your-server.com',
-  appKey: 'your-app-key',
+  serverURL: 'https://your-mozia-server.example',
+  appKey: 'your-public-app-key', // a public key; never ship a secret key
+  // Realtime (Beta) needs your Reverb settings, passed explicitly:
+  reverbKey: 'your-reverb-app-key',
+  reverbHost: 'your-mozia-server.example',
+  reverbPort: 443,
+  reverbSecure: true,
 });
 
-const client = mozia.withSession(sessionToken);
+const { data } = await mozia.auth.login(appId, { email, password });
+const client = mozia.withSession(data.session_token);
 
-// Create a record in one call
-await client.records.create(appId, 'posts', {
-  title: 'Hello Mozia',
-  content: 'Build backends faster.',
-  publishedAt: new Date().toISOString(),
-});`;
+// Records are addressed by numeric collection id.
+await client.records.create(appId, collectionId, { title: 'Hello Mozia', done: false, priority: 2 });
+
+const page = await client.records.query(appId, collectionId, {
+  where: { done: false },
+  order: '-priority',
+  limit: 20,
+});
+
+// Live queries subscribe by collection name. Delivery is best effort.
+const unsubscribe = await client.livequery.subscribe(appId, 'todos',
+  { where: { done: false } },
+  { onEnter: (r) => console.log('created', r), onError: (e) => console.warn(e.code) },
+);`;
 
 export function CodeExampleSection() {
   return (
@@ -34,7 +48,7 @@ export function CodeExampleSection() {
             Simple by design
           </h2>
           <p className="mt-4 text-zinc-400">
-            Create records, query collections, and subscribe to changes with a few lines of code.
+            Create records, query collections, and subscribe to changes with a few lines of code. Shown with @mozia/js 0.3.0, a release candidate that is not on npm yet (npm has 0.2.0).
           </p>
         </motion.div>
         <motion.div
