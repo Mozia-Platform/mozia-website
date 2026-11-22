@@ -7,7 +7,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Mozia — Open Source Backend Platform",
-  description: "Mozia is an open-source backend platform with realtime APIs, powerful query engine, and built-in developer debugging tools.",
+  description: "Mozia is an open-source, self-hosted backend platform: collections, a Parse-style query engine, closed-by-default access control and Beta realtime.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
