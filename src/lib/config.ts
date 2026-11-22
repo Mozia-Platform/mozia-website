@@ -4,7 +4,7 @@ export const siteConfig = {
   githubStars: "1.2k",
   links: {
     docs: "https://mozia-platform.github.io/mozia-docs/",
-    github: "https://github.com/Mozia-Platform/mozia",
+    github: "https://github.com/Mozia-Platform/mozia-core",
     examples: "https://mozia-platform.github.io/mozia-docs/examples/blog",
   },
 } as const;
