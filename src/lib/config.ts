@@ -1,5 +1,5 @@
 // Core's documentation ships in the Core repository (docs-site/) and is the canonical
-// reference. The former GitHub Pages host (mozia-platform.github.io/mozia-docs) is not
+// reference. The former GitHub Pages docs host is not
 // deployed, so nothing links there.
 export const siteConfig = {
   maintenance: false,

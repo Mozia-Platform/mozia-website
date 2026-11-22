@@ -51,6 +51,9 @@ jobs:
               echo "next:       $(node -p 'require("next/package.json").version')"
             } | tee test-results/environment.txt
       - run:
+          name: No false product claims (scripts/check-claims.sh)
+          command: bash scripts/check-claims.sh
+      - run:
           name: Lint (npm run lint)
           command: npm run lint
       - run:
