@@ -5,12 +5,12 @@ import { Monitor, Package, Server, Database, Radio, Zap } from "lucide-react";
 import { Container } from "@/features/shared/components/Container";
 
 const flow = [
-  { icon: Monitor, label: "Client", description: "Web, iOS, Android" },
-  { icon: Package, label: "SDK", description: "@mozia/js" },
+  { icon: Monitor, label: "Client", description: "Web, mobile, server" },
+  { icon: Package, label: "SDK or REST", description: "JS, RN, Flutter, iOS, Android" },
   { icon: Server, label: "Mozia API", description: "REST & LiveQuery" },
-  { icon: Database, label: "Database", description: "PostgreSQL" },
-  { icon: Radio, label: "Event Bus", description: "Pusher" },
-  { icon: Zap, label: "Realtime", description: "Instant updates" },
+  { icon: Database, label: "Database", description: "PostgreSQL 16" },
+  { icon: Radio, label: "Transport", description: "Reverb (Pusher protocol)" },
+  { icon: Zap, label: "Realtime", description: "Beta, best effort" },
 ];
 
 export function ArchitectureSection() {

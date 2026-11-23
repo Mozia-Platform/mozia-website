@@ -6,24 +6,20 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    q: "What counts as a request?",
-    a: "Each API call (query, create, update, delete, auth, etc.) counts as one request. WebSocket connections for realtime are billed separately.",
+    q: "What does Mozia cost?",
+    a: "Mozia Core is free and open source under the Apache License 2.0. You pay only for the infrastructure you run it on.",
   },
   {
-    q: "Can I self-host?",
-    a: "Yes. Mozia is open source and self-hostable on your own infrastructure.",
+    q: "Is there a hosted or cloud version?",
+    a: "No. Mozia is self-hosted only. There is no hosted service, free tier, usage limit or paid plan.",
   },
   {
-    q: "What's included in Pro?",
-    a: "Pro includes higher request limits, priority support, and advanced analytics. Contact us for pricing.",
+    q: "What do I need to run it?",
+    a: "PHP 8.2 or newer and PostgreSQL 16, the engine Core 1.0 was qualified on. Redis and a Reverb server are optional; Reverb is needed only for realtime (Beta).",
   },
   {
-    q: "How do I upgrade?",
-    a: "Upgrade anytime from the dashboard or contact us for Team plans. Your data migrates seamlessly.",
-  },
-  {
-    q: "Is there a free tier?",
-    a: "Yes. The Free cloud tier currently includes 50K requests/month, 10K records, 100 MB storage, and 100 realtime connections.",
+    q: "Is support available?",
+    a: "There is no paid support offering. Bug reports and questions go to the issue tracker of the repository concerned.",
   },
 ];
 

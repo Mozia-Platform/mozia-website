@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Fails when the site repeats a claim that contradicts Mozia Core 1.0 or invents a fact.
+# Each rule is a pattern that must not appear in the site source or README.
+#
+# Usage: scripts/check-claims.sh [root]   (default: the repository root)
+# Exit 0 = clean, 1 = at least one forbidden claim found.
+set -euo pipefail
+
+root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+cd "$root"
+
+targets=(src README.md)
+fail=0
+
+check() {
+  local label="$1" pattern="$2"
+  local hits
+  hits="$(grep -rnIE --exclude-dir=node_modules --exclude-dir=.next -e "$pattern" "${targets[@]}" 2>/dev/null || true)"
+  if [[ -n "$hits" ]]; then
+    echo "FORBIDDEN CLAIM: ${label}"
+    echo "$hits" | sed 's/^/  /'
+    fail=1
+  fi
+}
+
+check 'invented GitHub star count'                  '1\.2k|githubStars'
+check 'hosted free tier (no hosted service exists)'  '[Ff]ree cloud tier|cloud tier|requests/month'
+check 'PostgreSQL 18 presented as required'          'PostgreSQL 18[^0-9]*(required|is required)'
+check 'MIT licence (the project is Apache-2.0)'      'MIT [Ll]icen[cs]e|"MIT"'
+check 'dead docs host (Pages not deployed)'          'mozia-platform\.github\.io'
+check 'wrong Core repository (Mozia-Platform/mozia)' 'github\.com/Mozia-Platform/mozia([^-A-Za-z0-9_.]|\.git|$)'
+check 'unresolvable Android coordinates'             'io\.mozia:android:'
+check 'unresolvable SwiftPM version'                 'from: *"0\.1\.0"'
+check 'records.* with a quoted collection name'      'records\.(create|query|get|update|patch|delete)\([^,]+, *['"'"'"`]'
+check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Functions"|Push Notifications", description'
+
+if [[ "$fail" -ne 0 ]]; then
+  echo "check-claims: FAILED"
+  exit 1
+fi
+echo "check-claims: OK (${#targets[@]} targets clean)"

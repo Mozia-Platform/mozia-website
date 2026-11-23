@@ -7,13 +7,13 @@ import { Container } from "@/features/shared/components/Container";
 const values = [
   {
     icon: Zap,
-    title: "Backend in minutes",
-    description: "Skip boilerplate. Define collections, add ACL, and ship. No infrastructure setup required.",
+    title: "Backend without boilerplate",
+    description: "Define collections, grant access, and ship. Runs on PHP 8.2+ and PostgreSQL 16; Redis is optional.",
   },
   {
     icon: Radio,
-    title: "Realtime by default",
-    description: "LiveQuery subscriptions keep your UI in sync. Changes propagate instantly across all clients.",
+    title: "Realtime (Beta)",
+    description: "Live queries over Reverb. Best effort, at most once: reload from the API after a reconnect.",
   },
   {
     icon: Server,
@@ -23,7 +23,7 @@ const values = [
   {
     icon: Code2,
     title: "Built for developers",
-    description: "TypeScript SDK, REST API, and dev tools. Integrate with your stack seamlessly.",
+    description: "REST API, a CLI, and SDKs for JavaScript, React Native, Flutter, iOS and Android (release candidates).",
   },
 ];
 

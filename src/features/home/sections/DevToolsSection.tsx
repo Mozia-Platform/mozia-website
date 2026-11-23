@@ -78,7 +78,8 @@ export function DevToolsSection() {
             Built-in DevTools
           </h2>
           <p className="mt-4 text-zinc-400">
-            Debug, inspect, and optimize with tools designed for Mozia.
+            Debug, inspect, and optimize with tools designed for Mozia. Off by default: a
+            deployment enables them with <code>MOZIA_DEVTOOLS_ENABLED</code>.
           </p>
           <a
             href={siteConfig.links.docs}

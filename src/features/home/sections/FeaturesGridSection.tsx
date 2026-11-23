@@ -5,23 +5,33 @@ import {
   Radio,
   Search,
   Wrench,
-  Cloud,
-  Bell,
+  Database,
   FolderOpen,
   Shield,
   Github,
+  KeyRound,
 } from "lucide-react";
 import { Container } from "@/features/shared/components/Container";
 
+// What Mozia Core 1.0 ships. Source: Core docs-site/guide/features.md.
 const features = [
-  { icon: Radio, title: "Realtime Subscriptions", description: "LiveQuery for instant updates" },
-  { icon: Search, title: "Query Engine", description: "Parse-style operators & filters" },
-  { icon: Wrench, title: "DevTools", description: "Debug with built-in tools" },
-  { icon: Cloud, title: "Cloud Functions", description: "Server-side logic & hooks" },
-  { icon: Bell, title: "Push Notifications", description: "FCM & APNS support" },
-  { icon: FolderOpen, title: "File Storage", description: "ACL-aware uploads" },
-  { icon: Shield, title: "ACL & Roles", description: "Role-based access control" },
-  { icon: Github, title: "Open Source", description: "Apache 2.0 licensed" },
+  { icon: Database, title: "Collections & Records", description: "Typed fields, JSON records, PostgreSQL 16" },
+  { icon: Search, title: "Query Engine", description: "Parse-style operators, filters, cursor pagination" },
+  { icon: KeyRound, title: "App Users & Keys", description: "Signup, sessions, public and secret keys" },
+  { icon: Shield, title: "ACL & Roles", description: "Collection grants and record ACLs, closed by default" },
+  { icon: FolderOpen, title: "File Storage", description: "Local or S3-compatible, 50 MiB per file" },
+  { icon: Radio, title: "Realtime (Beta)", description: "Live queries over Reverb, best effort" },
+  { icon: Wrench, title: "DevTools (opt-in)", description: "Enabled with MOZIA_DEVTOOLS_ENABLED" },
+  { icon: Github, title: "Open Source", description: "Apache 2.0 licensed, self-hosted" },
+];
+
+// Present in the API surface but refused by Core 1.0. Client SDKs refuse these locally
+// with CLIENT_UNSUPPORTED; a server key sees 501 / 503.
+const notInCore = [
+  { title: "Push notifications", detail: "push/send answers 501 PUSH_UNAVAILABLE" },
+  { title: "Cloud functions and hooks", detail: "answers 503 CLOUD_CODE_DISABLED" },
+  { title: "Payments", detail: "not supported in 1.0" },
+  { title: "Hosted service", detail: "not offered; Mozia is self-hosted" },
 ];
 
 export function FeaturesGridSection() {
@@ -38,7 +48,7 @@ export function FeaturesGridSection() {
             Everything you need
           </h2>
           <p className="mt-4 text-zinc-400">
-            A complete backend platform in one place.
+            What Mozia Core 1.0 ships today.
           </p>
         </motion.div>
         <motion.div
@@ -66,6 +76,19 @@ export function FeaturesGridSection() {
             </motion.div>
           ))}
         </motion.div>
+        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+          <h3 className="font-semibold">Not in Core 1.0</h3>
+          <p className="mt-1 text-sm text-zinc-500">
+            The client SDKs refuse push and functions locally with <code>CLIENT_UNSUPPORTED</code>.
+          </p>
+          <ul className="mt-4 grid gap-2 text-sm text-zinc-400 sm:grid-cols-2">
+            {notInCore.map((item) => (
+              <li key={item.title}>
+                <span className="text-zinc-300">{item.title}</span>: {item.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

@@ -1,10 +1,16 @@
+// Core's documentation ships in the Core repository (docs-site/) and is the canonical
+// reference. The former GitHub Pages docs host is not
+// deployed, so nothing links there.
 export const siteConfig = {
   maintenance: false,
   maintenanceEta: "Back in a few hours",
-  githubStars: "1.2k",
   links: {
-    docs: "https://mozia-platform.github.io/mozia-docs/",
-    github: "https://github.com/Mozia-Platform/mozia",
-    examples: "https://mozia-platform.github.io/mozia-docs/examples/blog",
+    docs: "https://github.com/Mozia-Platform/mozia-core/tree/main/docs-site",
+    github: "https://github.com/Mozia-Platform/mozia-core",
+    exampleApp:
+      "https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/example-app.md",
+    features:
+      "https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/features.md",
+    sdks: "https://github.com/Mozia-Platform/mozia-core/tree/main/docs-site/sdks",
   },
 } as const;

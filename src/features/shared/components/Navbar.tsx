@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Star } from "lucide-react";
+import { Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "./Container";
 import { siteConfig } from "@/lib/config";
@@ -41,10 +41,6 @@ export function Navbar() {
               aria-label="GitHub"
             >
               <Github className="h-5 w-5" />
-              <span className="flex items-center gap-1 text-xs">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-              {siteConfig.githubStars}
-            </span>
             </a>
             <Link href={siteConfig.links.docs}>
               <Button>Start Building</Button>
