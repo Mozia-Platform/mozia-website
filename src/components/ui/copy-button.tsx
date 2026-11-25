@@ -1,21 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Check } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CopyButtonProps {
   text: string;
+  label?: string;
   className?: string;
 }
 
-export function CopyButton({ text, className }: CopyButtonProps) {
+export function CopyButton({ text, label = "Copy code", className }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard is unavailable (insecure context or denied); the code stays selectable.
+    }
   };
 
   return (
@@ -23,16 +28,17 @@ export function CopyButton({ text, className }: CopyButtonProps) {
       type="button"
       onClick={handleCopy}
       className={cn(
-        "absolute right-3 top-3 rounded-lg p-2 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-50",
-        className
+        "inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-[0.8125rem] font-medium text-ink-2 transition-colors duration-150 ease-out hover:bg-white/8 hover:text-ink-1",
+        className,
       )}
-      aria-label={copied ? "Copied" : "Copy code"}
     >
       {copied ? (
-        <Check className="h-4 w-4 text-emerald-500" />
+        <Check className="size-4 text-success" aria-hidden />
       ) : (
-        <Copy className="h-4 w-4" />
+        <Copy className="size-4" aria-hidden />
       )}
+      <span>{copied ? "Copied" : "Copy"}</span>
+      <span className="sr-only"> {label}</span>
     </button>
   );
 }

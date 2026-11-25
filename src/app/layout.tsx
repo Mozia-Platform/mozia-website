@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Mozia — Open Source Backend Platform",
-  description: "Mozia is an open-source, self-hosted backend platform: collections, a Parse-style query engine, closed-by-default access control and Beta realtime.",
+  title: {
+    default: "Mozia — Your Backend. Your Database. Your Hosting.",
+    template: "%s — Mozia",
+  },
+  description:
+    "Mozia is an open-source Backend-as-a-Service. Manage your data, authentication and APIs on infrastructure you control with Mozia Core.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
-      </body>
+    <html lang="en">
+      <body className={`${manrope.variable} ${jetbrainsMono.variable}`}>{children}</body>
     </html>
   );
 }
