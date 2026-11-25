@@ -48,7 +48,7 @@ export function CodeExampleSection() {
             Simple by design
           </h2>
           <p className="mt-4 text-zinc-400">
-            Create records, query collections, and subscribe to changes with a few lines of code. Shown with @mozia/js 0.3.0, a release candidate that is not on npm yet (npm has 0.2.0).
+            Create records, query collections, and subscribe to changes with a few lines of code. Shown with @mozia/js 0.3.0, the version on npm.
           </p>
         </motion.div>
         <motion.div
