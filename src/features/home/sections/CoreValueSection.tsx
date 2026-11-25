@@ -23,7 +23,7 @@ const values = [
   {
     icon: Code2,
     title: "Built for developers",
-    description: "REST API, a CLI, and SDKs for JavaScript, React Native, Flutter, iOS and Android (release candidates).",
+    description: "REST API, a CLI, and SDKs for JavaScript and React Native (on npm), and Flutter, iOS and Android (release candidates).",
   },
 ];
 

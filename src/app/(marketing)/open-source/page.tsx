@@ -16,8 +16,8 @@ const points = [
 // SDK release state. None is part of the Core 1.0 support contract; the REST API is the
 // supported interface. Source: Core docs-site/sdks/index.md.
 const sdks = [
-  { name: "JavaScript", pkg: "@mozia/js", status: "0.3.0 release candidate; npm has the older 0.2.0" },
-  { name: "React Native", pkg: "@mozia/react-native", status: "0.2.0 candidate; not on npm (needs @mozia/js 0.3.0)" },
+  { name: "JavaScript", pkg: "@mozia/js", status: "0.3.0 on npm" },
+  { name: "React Native", pkg: "@mozia/react-native", status: "0.2.0 on npm" },
   { name: "Flutter", pkg: "mozia_flutter", status: "0.2.0 candidate; not on pub.dev" },
   { name: "iOS / Swift", pkg: "Mozia (Swift package)", status: "0.2.0 candidate; no release tag, so SwiftPM cannot resolve it yet" },
   { name: "Android / Kotlin", pkg: "mozia-android", status: "0.2.0 candidate; not on Maven Central, coordinates provisional" },
