@@ -40,7 +40,9 @@ until docker exec mozia-pg pg_isready -U mozia -d mozia; do sleep 2; done`,
     body: (
       <>
         Generate an <code>APP_KEY</code> and store it with your secrets backup now. A restore
-        needs the original key, and nothing recovers encrypted data without it.
+        needs the original key, and nothing recovers encrypted data without it. Run{" "}
+        <code>artisan</code> as <code>www-data</code>, the user the app runs as, so the files
+        it writes stay writable by the app.
       </>
     ),
     code: `export APP_KEY="base64:$(openssl rand -base64 32)"
@@ -57,7 +59,7 @@ docker run -d --name mozia-app --network mozia-net \\
   -e FILESYSTEM_DISK=local \\
   mozia-core:local
 
-docker exec mozia-app php artisan migrate --force`,
+docker exec -u www-data mozia-app php artisan migrate --force`,
     label: "the run and migrate commands",
   },
   {
@@ -72,7 +74,7 @@ docker exec mozia-app php artisan migrate --force`,
     code: `export ADMIN_PASSWORD="Choose-A-Long-One-$(openssl rand -hex 6)!"
 
 printf '%s\\n' "$ADMIN_PASSWORD" | \\
-  docker exec -i mozia-app php artisan mozia:bootstrap-admin \\
+  docker exec -i -u www-data mozia-app php artisan mozia:bootstrap-admin \\
   --name="Your Name" --email="you@your-domain.com" --password-stdin`,
     label: "the administrator command",
   },
