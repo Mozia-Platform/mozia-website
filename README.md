@@ -20,8 +20,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The site content should stay aligned with the real product state:
 
-- Mozia Core (`Mozia-Platform/mozia-core`) is open source and self-hosted; there is no
-  hosted service, so the site must not show plans, tiers, quotas or usage numbers
+- Mozia Core (`Mozia-Platform/mozia-core`) is free, open source (Apache-2.0) and
+  self-hosted; it is the product available today
+- Mozia Cloud, a hosted way to use Mozia, is planned: describe it only as "coming soon"
+  and not available yet. No pricing, tiers or launch dates have been announced, so the
+  site must not invent prices, tiers, quotas, usage numbers or availability for it
 - feature claims must match Core 1.0 (`docs-site/guide/features.md` in Core): push,
   cloud functions and payments are not in Core 1.0, realtime is Beta, PostgreSQL 16 is
   the supported database
