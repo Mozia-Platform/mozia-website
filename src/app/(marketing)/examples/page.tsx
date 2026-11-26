@@ -1,106 +1,103 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { BookOpen, MessageCircle, ShoppingBag, Users } from "lucide-react";
+import type { Metadata } from "next";
+import { Status } from "@/components/ui/status";
 import { Container } from "@/features/shared/components/Container";
-import { Card, CardDescription, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { ExternalLink } from "lucide-react";
+import { LaunchLink } from "@/features/shared/components/LaunchLink";
+import { PageHeader } from "@/features/shared/components/PageHeader";
 import { siteConfig } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Examples",
+  description: "Data models that fit Mozia Core 1.0: the collections you create and the access you grant.",
+};
 
 // Illustrative data models. They are not published sample apps: the only worked example
 // is the one in Core's docs (siteConfig.links.exampleApp).
 const examples = [
   {
-    icon: BookOpen,
     title: "Blog",
     description: "Posts and comments, with drafts readable only by their author.",
     collections: ["posts", "comments"],
-    realtime: "Live query on new comments (Beta)",
+    access: "Grant app users read access to posts; a record ACL keeps each draft private to its author.",
+    realtime: "New comments on a post",
   },
   {
-    icon: MessageCircle,
-    title: "Chat App",
-    description: "Rooms and messages, with record ACLs limiting who reads a room.",
+    title: "Chat app",
+    description: "Rooms and messages, where only members can read a room.",
     collections: ["rooms", "messages"],
-    realtime: "Live query on new messages per room (Beta)",
+    access: "Record ACLs limit each room and its messages to the room's members.",
+    realtime: "New messages in a room",
   },
   {
-    icon: ShoppingBag,
     title: "Catalog and orders",
     description: "Products, carts and orders. Payment processing is not part of Core 1.0.",
-    collections: ["products", "orders", "cart_items"],
-    realtime: "Live query on order status (Beta)",
+    collections: ["products", "cart_items", "orders"],
+    access: "Products are readable by every app user; each order is readable only by the user who placed it.",
+    realtime: "Order status changes",
   },
   {
-    icon: Users,
-    title: "Social Network",
+    title: "Social network",
     description: "Profiles, posts, likes and follows.",
     collections: ["profiles", "posts", "likes", "follows"],
-    realtime: "Live query on new posts and likes (Beta)",
+    access: "Signed-in users read profiles and posts; record ACLs let only the author edit their own.",
+    realtime: "New posts and likes",
   },
 ];
 
 export default function ExamplesPage() {
   return (
-    <div className="py-24">
-      <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mx-auto max-w-2xl text-center"
-        >
-          <h1 className="text-4xl font-bold tracking-tight">Examples</h1>
-          <p className="mt-4 text-zinc-400">
-            Data models that fit Mozia Core 1.0. For a complete, runnable walkthrough, follow
-            the{" "}
-            <Link
-              href={siteConfig.links.exampleApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300"
-            >
-              example app in the Core docs
-              <ExternalLink className="h-3.5 w-3.5" />
-            </Link>
-            .
-          </p>
-        </motion.div>
-        <div className="mt-16 grid gap-6 sm:grid-cols-2">
-          {examples.map((ex, i) => (
-            <motion.div
+    <>
+      <PageHeader title="Examples">
+        <p>
+          Data models that fit Mozia Core 1.0: the collections you would create and the access
+          you would grant. They are illustrations, not published sample apps.
+        </p>
+      </PageHeader>
+
+      <Container className="py-16 lg:py-20">
+        <ul className="border-t border-line">
+          {examples.map((ex) => (
+            <li
               key={ex.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
+              className="grid gap-5 border-b border-line py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 lg:py-10"
             >
-              <Card className="h-full">
-                <CardHeader>
-                  <ex.icon className="h-10 w-10 text-zinc-400" />
-                  <CardTitle className="mt-2">{ex.title}</CardTitle>
-                  <CardDescription>{ex.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div>
-                    <span className="text-xs font-medium text-zinc-500">Collections:</span>
-                    <div className="mt-1 flex flex-wrap gap-1">
-                      {ex.collections.map((c) => (
-                        <span key={c} className="rounded bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-400">
-                          {c}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <span className="text-xs font-medium text-zinc-500">Realtime:</span>
-                    <p className="mt-1 text-sm text-zinc-400">{ex.realtime}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+              <div>
+                <h2 className="t-h3 text-ink-1">{ex.title}</h2>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{ex.description}</p>
+              </div>
+              <dl className="grid gap-x-6 gap-y-3 text-[0.9375rem] sm:grid-cols-[7rem_minmax(0,1fr)]">
+                <dt className="font-semibold text-ink-1">Collections</dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {ex.collections.map((c) => (
+                    <span
+                      key={c}
+                      className="rounded-sm border border-line bg-surface px-2 py-0.5 font-mono text-[0.8125rem] text-ink-1"
+                    >
+                      {c}
+                    </span>
+                  ))}
+                </dd>
+                <dt className="font-semibold text-ink-1">Access</dt>
+                <dd className="leading-relaxed text-ink-2">{ex.access}</dd>
+                <dt className="font-semibold text-ink-1">Realtime</dt>
+                <dd className="flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">
+                  <span>Live query on {ex.realtime.charAt(0).toLowerCase() + ex.realtime.slice(1)}</span>
+                  <Status tone="beta">Beta</Status>
+                </dd>
+              </dl>
+            </li>
           ))}
-        </div>
+        </ul>
+
+        <p className="mt-10 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
+          Realtime needs a Pusher-protocol server such as Laravel Reverb.{" "}
+          <LaunchLink
+            href={siteConfig.links.exampleApp}
+            fallback="A complete, runnable example app is part of the Core documentation, which opens at public launch."
+          >
+            Follow the runnable example app in the Core docs
+          </LaunchLink>
+        </p>
       </Container>
-    </div>
+    </>
   );
 }

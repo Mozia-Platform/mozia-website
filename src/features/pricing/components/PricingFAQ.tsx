@@ -1,75 +1,55 @@
-"use client";
-
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { sourceIsPublic } from "@/lib/config";
 
-const faqs = [
+const faqs: { q: string; a: React.ReactNode }[] = [
   {
-    q: "What does Mozia cost?",
-    a: "Mozia Core is free and open source under the Apache License 2.0. You pay only for the infrastructure you run it on.",
+    q: "What's the difference between Mozia Core and Mozia Cloud?",
+    a: "Mozia Core is the open-source server you install and run on your own infrastructure, and it is available now. Mozia Cloud is a planned hosted service: a way to use Mozia without managing your own server. It isn't available yet, and its pricing and launch date haven't been announced.",
   },
   {
-    q: "Is there a hosted or cloud version?",
-    a: "No. Mozia is self-hosted only. There is no hosted service, free tier, usage limit or paid plan.",
+    q: "How much does Mozia Core cost?",
+    a: "There is no licence fee and no Mozia subscription: Core is free under the Apache License 2.0. Running it isn't free, though. You pay your own infrastructure costs, such as servers, the database, storage and bandwidth, to whichever providers you choose.",
   },
   {
-    q: "What do I need to run it?",
-    a: "PHP 8.2 or newer and PostgreSQL 16, the engine Core 1.0 was qualified on. Redis and a Reverb server are optional; Reverb is needed only for realtime (Beta).",
+    q: "How much will Mozia Cloud cost?",
+    a: "Pricing hasn't been announced, and neither has a launch date. Until then there is nothing to buy or sign up for.",
   },
   {
-    q: "Is support available?",
-    a: "There is no paid support offering. Bug reports and questions go to the issue tracker of the repository concerned.",
+    q: "What do I need to run Mozia Core?",
+    a: "Docker to build and run the image, or PHP 8.2 or newer without Docker, plus PostgreSQL 16, the version Core 1.0.0 was qualified on. Redis, S3-compatible storage and a Pusher-protocol server such as Laravel Reverb are optional. Reverb is needed only for realtime, which is in Beta.",
+  },
+  {
+    q: "Can I use Mozia Core commercially?",
+    a: "Yes. The Apache License 2.0 lets you use, modify and redistribute Core, including commercially, as long as you follow its terms, such as keeping the licence and notice files.",
+  },
+  {
+    q: "Where do I get support?",
+    a: sourceIsPublic
+      ? "There is no paid support plan. Questions and bug reports go to the issue tracker of the repository concerned."
+      : "There is no paid support plan. Once the repositories are public at launch, questions and bug reports go to the issue tracker of the repository concerned.",
   },
 ];
 
 export function PricingFAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="mt-24"
-    >
-      <h2 className="mb-8 text-center text-2xl font-bold">Frequently asked questions</h2>
-      <div className="mx-auto max-w-2xl space-y-2">
+    <section aria-labelledby="faq-title" className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+      <h2 id="faq-title" className="t-h2 text-ink-1">
+        Questions
+      </h2>
+      <div className="border-t border-line">
         {faqs.map((faq, i) => (
-          <div
-            key={faq.q}
-            className="rounded-xl border border-zinc-800 bg-zinc-900/30 overflow-hidden"
-          >
-            <button
-              type="button"
-              onClick={() => setOpenIndex(openIndex === i ? null : i)}
-              className="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-medium text-zinc-50 hover:bg-zinc-800/30 transition-colors"
-            >
+          <details key={faq.q} className="group border-b border-line" open={i === 0}>
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold text-ink-1 transition-colors hover:text-brand-200 [&::-webkit-details-marker]:hidden">
               {faq.q}
               <ChevronDown
-                className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform ${
-                  openIndex === i ? "rotate-180" : ""
-                }`}
+                className="size-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+                aria-hidden
               />
-            </button>
-            <AnimatePresence>
-              {openIndex === i && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden"
-                >
-                  <p className="border-t border-zinc-800 px-6 py-4 text-sm text-zinc-400">
-                    {faq.a}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+            </summary>
+            <p className="max-w-[40rem] pb-5 text-[0.9375rem] leading-relaxed text-ink-2">{faq.a}</p>
+          </details>
         ))}
       </div>
-    </motion.div>
+    </section>
   );
 }

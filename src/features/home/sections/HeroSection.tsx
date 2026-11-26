@@ -1,78 +1,77 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Github, ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/features/shared/components/Container";
-import { Button } from "@/components/ui/button";
-import { CopyButton } from "@/components/ui/copy-button";
-import { siteConfig } from "@/lib/config";
 
-const codeSnippet = `import { Mozia } from '@mozia/js';
+// Matches the @mozia/js 0.3.0 API on npm. Only a public client key belongs in client code.
+const sdkSnippet = `import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
-  serverURL: 'https://your-mozia-server.example',
-  appKey: 'your-public-app-key', // a public key; never ship a secret key
+  serverURL: 'https://mozia.your-domain.com',
+  appKey: 'YOUR_PUBLIC_CLIENT_KEY', // public key only
 });
 
-// Writes need a signed-in app user.
-const { data } = await mozia.auth.login(appId, { email, password });
+const appId = 1;        // apps and collections
+const collectionId = 3; // are addressed by number
+
+const { data } = await mozia.auth.login(appId, {
+  email, password,
+});
 const client = mozia.withSession(data.session_token);
 
-const collectionId = 1; // collections are addressed by numeric id
 await client.records.create(appId, collectionId, {
-  title: 'Hello Mozia',
+  title: 'Ship the beta', done: false, priority: 2,
+});
+
+const open = await client.records.query(appId, collectionId, {
+  where: { done: false },
+  order: '-priority',
+  limit: 20,
 });`;
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden py-24 lg:py-32">
-      <Container>
-        <div className="mx-auto max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-center"
-          >
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Build backends you can actually debug.
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-400">
-              An open-source, self-hosted backend platform: typed collections, a Parse-style query engine, access control that is closed by default, and Beta realtime.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link href={siteConfig.links.docs}>
-                <Button size="lg" className="gap-2">
-                  Get Started
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Button variant="secondary" size="lg" className="gap-2">
-                  <Github className="h-5 w-5" />
-                  GitHub
-                </Button>
-              </a>
-            </div>
-          </motion.div>
+    <section
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden bg-[linear-gradient(165deg,#051a47_0%,#051a47_35%,#0a1e5c_100%)]"
+    >
+      {/* The one diagonal: the M chevron's ~33deg edge. Decorative. */}
+      <div aria-hidden className="mz-hero-cut left-[-12%] sm:left-[8%] xl:left-[40%]" />
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="relative mt-16"
-          >
-            <CopyButton text={codeSnippet} />
-            <pre className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 pr-12 text-sm">
-              <code className="text-zinc-300">{codeSnippet}</code>
-            </pre>
-          </motion.div>
+      <Container className="relative pt-14 pb-20 sm:pt-20 sm:pb-24 xl:pt-24 xl:pb-28">
+        <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-14">
+          <div className="mz-reveal">
+            <h1 id="hero-title" className="t-display text-off-white">
+              <span className="block">Your Backend.</span>
+              <span className="block">Your Database.</span>
+              <span className="block">Your Hosting.</span>
+            </h1>
+            <p className="t-lede mt-7 max-w-[36rem] text-ink-2">
+              Build powerful applications with an open-source Backend-as-a-Service. Manage your
+              data, authentication, APIs, and more — on infrastructure you control.
+            </p>
+            <p className="mt-4 text-[0.9375rem] font-semibold text-ink-1">
+              Self-host with Mozia Core. Mozia Cloud is coming soon.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="#get-started" className={buttonVariants()}>
+                Get started
+              </Link>
+              <Link href="#features" className={buttonVariants({ variant: "secondary" })}>
+                What&apos;s in Core 1.0
+              </Link>
+            </div>
+          </div>
+
+          <div className="mz-reveal-late min-w-0">
+            <CodeBlock
+              code={sdkSnippet}
+              lang="js"
+              title="app.ts · @mozia/js 0.3.0"
+              copyLabel="the JavaScript SDK example"
+              className="rounded-xl border-[#2b3f6b] shadow-[0_8px_24px_rgb(0_0_0/0.35)]"
+            />
+          </div>
         </div>
       </Container>
     </section>
