@@ -2,7 +2,7 @@ import { Database, LayoutDashboard, LockKeyhole, Upload, type LucideIcon } from 
 import { Status } from "@/components/ui/status";
 import { Container } from "@/features/shared/components/Container";
 
-// What Mozia Core 1.0.0 ships. Source: Core docs-site/guide/features.md.
+// What Mozia Core 1.1.0 ships. Source: Core docs-site/guide/features.md.
 const groups: {
   icon: LucideIcon;
   title: string;
@@ -97,7 +97,7 @@ export function FeaturesSection() {
       <Container>
         <div className="max-w-[44rem]">
           <h2 id="features-title" className="t-h2 text-ink-1">
-            What&apos;s in Mozia Core 1.0
+            What&apos;s in Mozia Core 1.1
           </h2>
           <p className="t-lede mt-4 text-ink-2">
             The pieces most apps need on day one, behind one REST API, running on a server you
@@ -137,15 +137,15 @@ export function FeaturesSection() {
             </p>
           </div>
           <div className="border-t border-line p-6 sm:p-7 md:border-t-0 md:border-l">
-            <h3 className="text-base font-bold text-ink-1">Not in Core 1.0</h3>
+            <h3 className="text-base font-bold text-ink-1">Not in Core 1.1</h3>
             <ul className="mt-3 space-y-3">
               <li className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[0.9375rem] text-ink-1">Push notifications</span>
-                <Status tone="excluded">Not included in Core 1.0</Status>
+                <Status tone="excluded">Not included in Core 1.1</Status>
               </li>
               <li className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[0.9375rem] text-ink-1">Cloud Code (functions and hooks)</span>
-                <Status tone="excluded">Not included in Core 1.0</Status>
+                <Status tone="excluded">Not included in Core 1.1</Status>
               </li>
             </ul>
             <p className="mt-3 text-[0.8125rem] text-ink-3">

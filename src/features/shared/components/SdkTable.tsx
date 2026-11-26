@@ -1,13 +1,13 @@
 import { Status } from "@/components/ui/status";
 
 // SDK availability, matched to the registries. Source: Core docs-site/sdks/index.md.
-const sdks: { name: string; pkg?: string; status: "npm" | "pending" | "rest"; version?: string }[] = [
+const sdks: { name: string; pkg?: string; status: "npm" | "pending" | "rest"; version?: string; install?: string }[] = [
   { name: "JavaScript", pkg: "@mozia/js", status: "npm", version: "0.3.0" },
   { name: "React Native", pkg: "@mozia/react-native", status: "npm", version: "0.2.0" },
   { name: "Flutter", status: "pending" },
   { name: "iOS (Swift)", status: "pending" },
   { name: "Android (Kotlin)", status: "pending" },
-  { name: "CLI", status: "pending" },
+  { name: "CLI", pkg: "mozia-cli", status: "npm", version: "0.2.0", install: "npm install -g mozia-cli" },
   { name: "REST API", status: "rest" },
 ];
 
@@ -50,7 +50,7 @@ export function SdkTable() {
               <td className="px-4 py-3">
                 {sdk.status === "npm" ? (
                   <span className="font-mono text-[0.8125rem] whitespace-nowrap text-ink-1">
-                    npm install {sdk.pkg}
+                    {sdk.install ?? `npm install ${sdk.pkg}`}
                   </span>
                 ) : (
                   <span className="text-ink-3">{sdk.status === "rest" ? "Nothing to install" : "Not yet"}</span>
