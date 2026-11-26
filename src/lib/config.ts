@@ -9,18 +9,18 @@ export const siteConfig = {
     sourcePublic: true,
   },
   launchNotice: "Source code and documentation open at public launch.",
-  // Used only when launch.sourcePublic is true. Core's documentation ships in the Core
-  // repository (docs-site/); the former GitHub Pages docs host is not deployed.
+  // Used only when launch.sourcePublic is true. The documentation lives in
+  // Mozia-Platform/mozia-docs; these point at its source on GitHub until a docs host is chosen.
   links: {
-    docs: "https://github.com/Mozia-Platform/mozia-core/tree/main/docs-site",
+    docs: "https://github.com/Mozia-Platform/mozia-docs",
     github: "https://github.com/Mozia-Platform/mozia-core",
     quickStart:
-      "https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/quick-start.md",
+      "https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/quick-start.md",
     exampleApp:
-      "https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/example-app.md",
+      "https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/example-app.md",
     features:
-      "https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/features.md",
-    sdks: "https://github.com/Mozia-Platform/mozia-core/tree/main/docs-site/sdks",
+      "https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/features.md",
+    sdks: "https://github.com/Mozia-Platform/mozia-docs/tree/main/docs/sdks",
   },
   coreCloneUrl: "https://github.com/Mozia-Platform/mozia-core.git",
 } as const;
