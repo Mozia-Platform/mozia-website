@@ -3,7 +3,7 @@ import { Container } from "@/features/shared/components/Container";
 import { LaunchLink } from "@/features/shared/components/LaunchLink";
 import { siteConfig, sourceIsPublic } from "@/lib/config";
 
-// Condensed from Core's Quick Start (docs-site/guide/quick-start.md, steps 1–5).
+// Condensed from the Quick Start (mozia-docs guide/quick-start.md, steps 1–5).
 const steps: { title: string; body: React.ReactNode; code: string; label: string }[] = [
   {
     title: "Build the image from source",

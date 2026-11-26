@@ -79,7 +79,7 @@ cases; these rules apply everywhere:
 - **Mozia Core** is free, open source (Apache-2.0) and self-hosted: the product available
   today.
 - **Mozia Cloud** is "Coming soon". No prices, tiers, quotas, usage numbers or launch dates.
-- **Features** match Core's [feature list](https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/features.md):
+- **Features** match the documentation's [feature list](https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/features.md):
   push, Cloud Code and payments are not available; realtime is Beta; PostgreSQL 16 is the
   supported database.
 - **Versions** match the registries. Unpublished SDKs are labelled as such.

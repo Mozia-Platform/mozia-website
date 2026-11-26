@@ -1,6 +1,6 @@
 import { Status } from "@/components/ui/status";
 
-// SDK availability, matched to the registries. Source: Core docs-site/sdks/index.md.
+// SDK availability, matched to the registries. Source: mozia-docs sdks/index.md.
 const sdks: { name: string; pkg?: string; status: "npm" | "pending" | "rest"; version?: string }[] = [
   { name: "JavaScript", pkg: "@mozia/js", status: "npm", version: "0.3.0" },
   { name: "React Native", pkg: "@mozia/react-native", status: "npm", version: "0.2.0" },

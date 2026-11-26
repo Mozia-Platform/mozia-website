@@ -2,7 +2,7 @@ import { Database, LayoutDashboard, LockKeyhole, Upload, type LucideIcon } from 
 import { Status } from "@/components/ui/status";
 import { Container } from "@/features/shared/components/Container";
 
-// What Mozia Core 1.0.0 ships. Source: Core docs-site/guide/features.md.
+// What Mozia Core 1.0.0 ships. Source: mozia-docs guide/features.md.
 const groups: {
   icon: LucideIcon;
   title: string;
