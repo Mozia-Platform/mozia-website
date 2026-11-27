@@ -116,8 +116,9 @@ export default function PrivacyPage() {
                 <code>_ga_*</code>) and receives the pages you view, the links and buttons you
                 use on this site (for example copying an install command or opening the npm
                 page), documentation search terms, your browser and device type, and an
-                approximate location that Google derives from your IP address. Page addresses
-                are sent without query strings, except campaign parameters. Search terms that
+                approximate location that Google derives from your IP address. Page addresses,
+                including the page you came from, are sent without query strings, except campaign
+                parameters. Search terms that
                 look like keys, tokens or email addresses are replaced with{" "}
                 <code>[redacted]</code> before they are sent.
               </p>
