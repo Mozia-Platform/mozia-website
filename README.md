@@ -64,7 +64,7 @@ src/
   lib/seo.ts              # per-page metadata and structured data
 public/brand/             # logo, social image
 public/mz/measure.js      # consent and measurement layer, shared with /docs/
-deploy/                   # assemble, deploy, roll back and smoke-test the live site
+deploy/                   # assemble, deploy and roll back the live site
 scripts/check-claims.sh   # product-claim guard
 ```
 
@@ -122,16 +122,17 @@ deploy/assemble.sh --docs ../mozia-docs --mode prelaunch     # or --mode launch
 # 2. Upload, verify and sync into the docroot; keeps the 5 newest releases on the server.
 deploy/deploy.sh dist-deploy/mozia-site-<…>.tar.gz
 
-# 3. Check the live site (paced: the host rate-limits bursts and blocks IPs that probe
-#    for secrets, so never add /.env-style probes).
-deploy/smoke.sh prelaunch                                     # or launch
-ssh im-inmotion 'MZ_SMOKE_RESOLVE=192.145.239.39 bash -s prelaunch' < deploy/smoke.sh   # from the server
+# 3. Check the live site by hand in a browser.
 
 # Roll back to a kept release.
 deploy/deploy.sh --list
 deploy/deploy.sh --rollback mozia-site-<…>
 ```
 
+- **No automated tests against the hosting.** Scripted checks of the live site (curl loops,
+  probes, smoke tests) get the client IP blocked by the host's firewall from every site on
+  the account. Verify builds locally (`assemble.sh` checks, `npm run test:measure`) and check
+  the live site by hand in a browser.
 - **`--mode prelaunch`** sends `X-Robots-Tag: noindex, nofollow` on every response, and
   `robots.txt` lists no sitemap. **`--mode launch`** removes both restrictions.
 - **Analytics** stays off unless `MZ_GTM_ID=GTM-…` is set when assembling. Even then,
