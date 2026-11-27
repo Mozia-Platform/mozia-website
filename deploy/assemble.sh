@@ -12,6 +12,10 @@
 # Optional environment (public IDs, never secrets):
 #   MZ_GTM_ID=GTM-XXXXXXX   Google Tag Manager container; empty = no analytics at all
 #   MZ_ADS=1                also offer "advertising measurement" consent (needs MZ_GTM_ID)
+#
+# Google Search Console (HTML-file verification): commit the file Google issues to public/
+# (public/google<token>.html). It is copied to the site root on every build, so a deploy
+# never removes it; a check below verifies its name and content.
 set -euo pipefail
 umask 022
 export COPYFILE_DISABLE=1 NEXT_TELEMETRY_DISABLED=1
@@ -150,6 +154,18 @@ if bad:
 PY
 }
 check "website internal links resolve" website_links_resolve
+
+# A Search Console verification file must reach the site root exactly as Google issued it.
+search_console_files_valid() {
+  local f n
+  for f in "$STAGE"/google*.html; do
+    [ -e "$f" ] || continue
+    n=$(basename "$f")
+    [[ "$n" =~ ^google[0-9a-f]{8,64}\.html$ ]] || { echo "$n: unexpected name" >&2; return 1; }
+    [ "$(cat "$f")" = "google-site-verification: $n" ] || { echo "$n: unexpected content" >&2; return 1; }
+  done
+}
+check "Search Console verification files are well-formed" search_console_files_valid
 
 [ "$fail" = 0 ] || die "checks failed; nothing packaged (stage kept at $STAGE)"
 
