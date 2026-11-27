@@ -136,7 +136,11 @@ deploy/deploy.sh --rollback mozia-site-<…>
 - **`--mode prelaunch`** sends `X-Robots-Tag: noindex, nofollow` on every response, and
   `robots.txt` lists no sitemap. **`--mode launch`** removes both restrictions.
 - **Analytics** stays off unless `MZ_GTM_ID=GTM-…` is set when assembling. Even then,
-  Google Tag Manager loads only after a visitor allows it (`public/mz/measure.js`).
+  Google Tag Manager loads only after a visitor allows it (`public/mz/measure.js`). The layer
+  sends its own page views (`mz_page_view`), so GA4's history-based page views must stay off.
+- **Search Console** (HTML-file verification): commit the file Google issues as
+  `public/google<token>.html`. Every build copies it to the site root, and `assemble.sh`
+  checks its name and content.
 - **Server rules** are in `deploy/htaccess/`: HTTPS and `www` redirects, clean URLs and the
   404 page for `/docs/`, security headers, caching, and maintenance mode.
 
