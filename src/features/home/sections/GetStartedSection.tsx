@@ -1,10 +1,9 @@
 import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/features/shared/components/Container";
-import { LaunchLink } from "@/features/shared/components/LaunchLink";
 import { siteConfig, sourceIsPublic } from "@/lib/config";
 
 // Condensed from the Quick Start (mozia-docs guide/quick-start.md, steps 1–5).
-const steps: { title: string; body: React.ReactNode; code: string; label: string }[] = [
+const steps: { title: string; body: React.ReactNode; code: string; label: string; copyEvent?: string }[] = [
   {
     title: "Build the image from source",
     body: (
@@ -20,6 +19,7 @@ const steps: { title: string; body: React.ReactNode; code: string; label: string
 cd mozia-core
 docker build --file Dockerfile --tag mozia-core:local .`,
     label: "the build commands",
+    copyEvent: "core",
   },
   {
     title: "Start PostgreSQL 16",
@@ -127,7 +127,7 @@ export function GetStartedSection() {
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{step.body}</p>
                 </div>
               </div>
-              <CodeBlock code={step.code} lang="sh" title="shell" copyLabel={step.label} />
+              <CodeBlock code={step.code} lang="sh" title="shell" copyLabel={step.label} copyEvent={step.copyEvent} />
             </li>
           ))}
         </ol>
@@ -136,12 +136,14 @@ export function GetStartedSection() {
           Next, generate a public client key in the dashboard under Settings → Security &amp;
           Keys and connect the SDK. The full Quick Start also covers collections, access rules
           and file uploads.{" "}
-          <LaunchLink
-            href={siteConfig.links.quickStart}
-            fallback="It is part of the Core documentation, which opens at public launch."
+          <a
+            href={siteConfig.docs.quickStart}
+            className="mz-link"
+            data-mz-event="click_get_started"
+            data-mz-placement="get_started_section"
           >
             Read the Quick Start
-          </LaunchLink>
+          </a>
         </p>
       </Container>
     </section>

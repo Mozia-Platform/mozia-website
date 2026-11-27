@@ -9,10 +9,12 @@
   <strong>Your Backend. Your Database. Your Hosting.</strong>
 </p>
 
-This repository holds the public website for Mozia: the home page, pricing (Mozia Core and
-the upcoming Mozia Cloud), examples and the open-source page. It describes the product; the
-product itself, Mozia Core, lives in
-[`Mozia-Platform/mozia-core`](https://github.com/Mozia-Platform/mozia-core).
+This repository holds the public website for Mozia, served at **https://mozia.zossia.com**:
+the home page, pricing (Mozia Core and the upcoming Mozia Cloud), examples, open source,
+sponsorship and privacy. The documentation
+([`Mozia-Platform/mozia-docs`](https://github.com/Mozia-Platform/mozia-docs)) is served on
+the same origin at **/docs/**, and `deploy/` ships both together. The product itself,
+Mozia Core, lives in [`Mozia-Platform/mozia-core`](https://github.com/Mozia-Platform/mozia-core).
 
 ## Stack
 
@@ -20,9 +22,9 @@ product itself, Mozia Core, lives in
 |---|---|
 | Framework | Next.js 16.4.6 (App Router), React 19.2.3, React Compiler |
 | Styling | Tailwind CSS 4, design tokens in `src/app/globals.css` |
-| Fonts | Manrope and JetBrains Mono, via `next/font/google` |
+| Fonts | Manrope and JetBrains Mono, via `next/font/google` (downloaded at build time, served by the site) |
 | Node.js | 22 (the version CI uses) |
-| Rendering | Every route is prerendered at build time; no API routes, no environment variables |
+| Rendering | Static export (`output: "export"`) to `out/`: no Node server, middleware or API routes |
 
 ## Local development
 
@@ -39,25 +41,30 @@ npm run lint
 npm run build        # production build
 ```
 
-`npm run start` serves a production build locally.
+`npm run build` writes the static site to `out/`. Links to `/docs/` resolve only when the
+docs are deployed next to it (or served by `deploy/assemble.sh` output).
 
 ## Project structure
 
 ```text
 src/
   app/
-    (marketing)/          # /, /pricing, /examples, /open-source
-    maintenance/          # /maintenance
-    layout.tsx            # metadata, fonts
+    (marketing)/          # /, /pricing/, /examples/, /open-source/, /sponsor/, /privacy/
+    maintenance/          # served with a 503 while maintenance mode is on
+    not-found.tsx         # exported as 404.html
+    sitemap.ts            # sitemap.xml for the website's pages
+    layout.tsx            # metadata, fonts, measurement layer
     globals.css           # brand tokens and Tailwind theme
   features/
     home/sections/        # home page sections
     pricing/components/   # pricing page
     shared/components/    # Navbar, Footer, Logo, LaunchLink, SdkTable
   components/ui/          # buttons, code blocks
-  lib/config.ts           # siteConfig: launch and maintenance switches, links
-middleware.ts             # maintenance redirect
-public/brand/             # logo
+  lib/config.ts           # siteConfig: launch switches, links, measurement IDs
+  lib/seo.ts              # per-page metadata and structured data
+public/brand/             # logo, social image
+public/mz/measure.js      # consent and measurement layer, shared with /docs/
+deploy/                   # assemble, deploy, roll back and smoke-test the live site
 scripts/check-claims.sh   # product-claim guard
 ```
 
@@ -67,9 +74,14 @@ All site-wide switches live in `siteConfig` in [`src/lib/config.ts`](src/lib/con
 
 | Setting | Effect |
 |---|---|
-| `launch.sourcePublic` | While `false`, GitHub and documentation links render as plain text (`LaunchLink`, Navbar, Footer) with `launchNotice`. Set it to `true` only once `mozia-core` is public. |
-| `maintenance` | When `true`, `middleware.ts` redirects every page to `/maintenance`. |
-| `links`, `coreCloneUrl` | Repository and documentation URLs, all in `mozia-core`. |
+| `launch.sourcePublic` | While `false`, GitHub links render as plain text (`LaunchLink`, Navbar, Footer) with `launchNotice`. Set it to `true` only once `mozia-core` is public. |
+| `launch.sponsorUrl` | A verified, active sponsorship page. While empty, `/sponsor/` says sponsorship isn't open yet and shows no button. |
+| `docs` | Same-origin documentation paths (`/docs/...`). |
+| `links`, `npm`, `coreCloneUrl` | GitHub and npm URLs. |
+| `measurement` | Set by `deploy/assemble.sh` from `MZ_GTM_ID` / `MZ_ADS`; never edit by hand. While empty, no analytics or advertising tag exists, and the Privacy page says so. |
+
+Maintenance mode is a server switch: `touch ~/mozia.zossia.com/.maintenance` on the host
+serves `/maintenance/` with a 503 for every route; remove the file to end it.
 
 ## Content rules
 
@@ -79,7 +91,7 @@ cases; these rules apply everywhere:
 - **Mozia Core** is free, open source (Apache-2.0) and self-hosted: the product available
   today.
 - **Mozia Cloud** is "Coming soon". No prices, tiers, quotas, usage numbers or launch dates.
-- **Features** match the documentation's [feature list](https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/features.md):
+- **Features** match the documentation's [feature list](https://mozia.zossia.com/docs/guide/features):
   push, Cloud Code and payments are not available; realtime is Beta; PostgreSQL 16 is the
   supported database.
 - **Versions** match the registries. Unpublished SDKs are labelled as such.
@@ -100,17 +112,35 @@ Use the existing tokens (`--mz-*` in `globals.css`) rather than new colors.
 
 ## Deployment
 
-The site is not deployed yet and no production domain is configured.
+The site and the docs are static files on the owner's InMotion hosting account (Apache behind
+the host's Nginx cache), in the cPanel subdomain `mozia.zossia.com`. Nothing in CI deploys.
 
-- **Vercel** runs the project as it is, middleware included; no environment variables are
-  needed.
-- **A static host** (Cloudflare Pages, GitHub Pages) needs `output: 'export'` in
-  `next.config.ts` and the maintenance redirect moved from `middleware.ts` to the host.
+```bash
+# 1. Build both and package them with the server rules (both checkouts must be committed).
+deploy/assemble.sh --docs ../mozia-docs --mode prelaunch     # or --mode launch
+
+# 2. Upload, verify and sync into the docroot; keeps the 5 newest releases on the server.
+deploy/deploy.sh dist-deploy/mozia-site-<…>.tar.gz
+
+# 3. Check the live site.
+deploy/smoke.sh prelaunch                                     # or launch
+
+# Roll back to a kept release.
+deploy/deploy.sh --list
+deploy/deploy.sh --rollback mozia-site-<…>
+```
+
+- **`--mode prelaunch`** sends `X-Robots-Tag: noindex, nofollow` on every response, and
+  `robots.txt` lists no sitemap. **`--mode launch`** removes both restrictions.
+- **Analytics** stays off unless `MZ_GTM_ID=GTM-…` is set when assembling. Even then,
+  Google Tag Manager loads only after a visitor allows it (`public/mz/measure.js`).
+- **Server rules** are in `deploy/htaccess/`: HTTPS and `www` redirects, clean URLs and the
+  404 page for `/docs/`, security headers, caching, and maintenance mode.
 
 The build downloads Google Fonts, so it needs network access.
 
-CircleCI runs `check:claims`, lint, TypeScript and the production build on `main` and on
-review branches. Nothing in CI deploys the site.
+CircleCI runs `check:claims`, lint, TypeScript, the production build and checks of the
+exported pages on `main` and on review branches.
 
 ## License
 

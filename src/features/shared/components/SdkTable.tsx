@@ -1,13 +1,21 @@
 import { Status } from "@/components/ui/status";
+import { siteConfig } from "@/lib/config";
 
 // SDK availability, matched to the registries. Source: mozia-docs sdks/index.md.
-const sdks: { name: string; pkg?: string; status: "npm" | "pending" | "rest"; version?: string; install?: string }[] = [
-  { name: "JavaScript", pkg: "@mozia/js", status: "npm", version: "0.3.0" },
-  { name: "React Native", pkg: "@mozia/react-native", status: "npm", version: "0.2.0" },
+const sdks: {
+  name: string;
+  pkg?: string;
+  npm?: string;
+  status: "npm" | "pending" | "rest";
+  version?: string;
+  install?: string;
+}[] = [
+  { name: "JavaScript", pkg: "@mozia/js", npm: siteConfig.npm.js, status: "npm", version: "0.3.0" },
+  { name: "React Native", pkg: "@mozia/react-native", npm: siteConfig.npm.reactNative, status: "npm", version: "0.2.0" },
   { name: "Flutter", status: "pending" },
   { name: "iOS (Swift)", status: "pending" },
   { name: "Android (Kotlin)", status: "pending" },
-  { name: "CLI", pkg: "mozia-cli", status: "npm", version: "0.2.0", install: "npm install -g mozia-cli" },
+  { name: "CLI", pkg: "mozia-cli", npm: siteConfig.npm.cli, status: "npm", version: "0.2.0", install: "npm install -g mozia-cli" },
   { name: "REST API", status: "rest" },
 ];
 
@@ -38,7 +46,18 @@ export function SdkTable() {
             <tr key={sdk.name} className="border-b border-divider last:border-0">
               <th scope="row" className="px-4 py-3 font-semibold whitespace-nowrap text-ink-1">
                 {sdk.name}
-                {sdk.pkg && <div className="font-mono text-[0.8125rem] font-normal whitespace-nowrap text-ink-3">{sdk.pkg}</div>}
+                {sdk.pkg && (
+                  <div className="font-mono text-[0.8125rem] font-normal whitespace-nowrap text-ink-3">
+                    {sdk.npm ? (
+                      <a href={sdk.npm} target="_blank" rel="noopener noreferrer" className="mz-link">
+                        {sdk.pkg}
+                        <span className="sr-only"> on npm (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      sdk.pkg
+                    )}
+                  </div>
+                )}
               </th>
               <td className="px-4 py-3">
                 {sdk.status === "npm" && <Status tone="available">{sdk.version} on npm</Status>}

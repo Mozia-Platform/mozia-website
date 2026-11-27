@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Checks the live site over HTTP(S): routes, status codes, redirects, headers, the
+# pre-launch noindex and the certificate. Read-only; safe to run from cron or a monitor.
+#
+#   deploy/smoke.sh [prelaunch|launch]     (default: prelaunch)
+#
+# Exit 0 when every check passes. The host's firewall rejects curl's default user agent
+# with 406, so requests identify as a monitoring client.
+set -uo pipefail
+
+MODE="${1:-prelaunch}"
+SITE="https://mozia.zossia.com"
+UA="Mozilla/5.0 (compatible; MoziaSmoke/1.0; +https://mozia.zossia.com/)"
+fail=0
+
+req() { curl -sS -A "$UA" --max-time 20 -o /dev/null "$@"; }
+status() { req -w '%{http_code}' "$1"; }
+header() { curl -sS -A "$UA" --max-time 20 -o /dev/null -D - "$1" | tr -d '\r' | grep -i "^$2:" | head -1 | cut -d' ' -f2-; }
+location() { req -w '%{http_code} %{redirect_url}' "$1"; }
+
+expect() {
+  local what="$1" got="$2" want="$3"
+  if [ "$got" = "$want" ]; then echo "ok:   $what ($got)"; else echo "FAIL: $what: got '$got', want '$want'"; fail=1; fi
+}
+
+for path in / /examples/ /pricing/ /open-source/ /sponsor/ /privacy/ /sitemap.xml /robots.txt \
+            /mz/measure.js /brand/mozia-social.png /release.json \
+            /docs/ /docs/guide/quick-start /docs/guide/quick-start-cli /docs/sdks/ /docs/sdks/javascript \
+            /docs/sdks/android /docs/api/records /docs/devtools/time-travel /docs/sitemap.xml; do
+  expect "GET $path" "$(status "$SITE$path")" 200
+done
+
+for path in /no-such-page/ /docs/no-such-page /docs/guide/no-such-page; do
+  expect "GET $path" "$(status "$SITE$path")" 404
+done
+
+# Apache itself refuses .ht* with 403; other dotfiles get the site's 404.
+for path in /.htaccess /docs/.htaccess /.git/config /.env /.maintenance; do
+  code=$(status "$SITE$path")
+  case "$code" in 403|404) expect "GET $path is not served" "$code" "$code" ;; *) expect "GET $path is not served" "$code" "403 or 404" ;; esac
+done
+
+expect "http -> https" "$(location "http://mozia.zossia.com/pricing/")" "301 $SITE/pricing/"
+expect "www -> apex" "$(location "https://www.mozia.zossia.com/")" "301 $SITE/"
+expect "/pricing -> /pricing/" "$(location "$SITE/pricing")" "301 $SITE/pricing/"
+expect "/docs -> /docs/" "$(location "$SITE/docs")" "301 $SITE/docs/"
+expect "/docs/guide/quick-start.html -> clean URL" "$(location "$SITE/docs/guide/quick-start.html")" "301 $SITE/docs/guide/quick-start"
+expect "/docs/sdks/android/ -> /docs/sdks/android" "$(location "$SITE/docs/sdks/android/")" "301 $SITE/docs/sdks/android"
+
+expect "404 page is the site's" "$(curl -sS -A "$UA" --max-time 20 "$SITE/no-such-page/" | grep -c 'This page doesn')" 1
+expect "docs 404 page is the docs'" "$(curl -sS -A "$UA" --max-time 20 "$SITE/docs/no-such-page" | grep -c '/docs/assets/')" 1
+expect "docs assets load" "$(status "$SITE$(curl -sS -A "$UA" --max-time 20 "$SITE/docs/" | grep -oE '/docs/assets/app\.[A-Za-z0-9_-]+\.js' | head -1)")" 200
+expect "directory listing is off" "$(status "$SITE/brand/")" 403
+
+expect "nosniff header" "$(header "$SITE/" x-content-type-options)" nosniff
+expect "referrer policy" "$(header "$SITE/docs/" referrer-policy)" strict-origin-when-cross-origin
+expect "frame policy" "$(header "$SITE/" x-frame-options)" SAMEORIGIN
+if [ "$MODE" = prelaunch ]; then
+  expect "pre-launch noindex (site)" "$(header "$SITE/" x-robots-tag)" "noindex, nofollow"
+  expect "pre-launch noindex (docs)" "$(header "$SITE/docs/guide/quick-start" x-robots-tag)" "noindex, nofollow"
+  expect "robots.txt lists no sitemap" "$(curl -sS -A "$UA" --max-time 20 "$SITE/robots.txt" | grep -ci sitemap)" 0
+else
+  expect "no noindex (site)" "$(header "$SITE/" x-robots-tag)" ""
+  expect "no noindex (docs)" "$(header "$SITE/docs/guide/quick-start" x-robots-tag)" ""
+  expect "robots.txt lists both sitemaps" "$(curl -sS -A "$UA" --max-time 20 "$SITE/robots.txt" | grep -c '^Sitemap:')" 2
+fi
+
+expiry=$(echo | openssl s_client -connect mozia.zossia.com:443 -servername mozia.zossia.com 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+if [ -n "$expiry" ]; then
+  days=$(( ( $(date -j -f '%b %e %T %Y %Z' "$expiry" +%s 2>/dev/null || date -d "$expiry" +%s) - $(date +%s) ) / 86400 ))
+  if [ "$days" -ge 14 ]; then echo "ok:   certificate valid for $days more days ($expiry)"; else echo "FAIL: certificate expires in $days days ($expiry)"; fail=1; fi
+else
+  echo "FAIL: could not read the certificate"; fail=1
+fi
+
+echo
+[ "$fail" = 0 ] && echo "smoke: all checks passed" || echo "smoke: FAILED"
+exit "$fail"

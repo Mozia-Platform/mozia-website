@@ -46,9 +46,11 @@ interface CodeBlockProps {
   className?: string;
   /** Accessible name of the copy action, e.g. "Copy the PostgreSQL command". */
   copyLabel?: string;
+  /** Marks the copy as an install command of this type for measurement ("core", "cli", "sdk"). */
+  copyEvent?: string;
 }
 
-export function CodeBlock({ code, lang, title, className, copyLabel }: CodeBlockProps) {
+export function CodeBlock({ code, lang, title, className, copyLabel, copyEvent }: CodeBlockProps) {
   return (
     <figure
       className={cn(
@@ -58,7 +60,7 @@ export function CodeBlock({ code, lang, title, className, copyLabel }: CodeBlock
     >
       <figcaption className="flex min-h-11 items-center justify-between gap-3 border-b border-white/8 py-1.5 pr-1.5 pl-4">
         <span className="truncate font-mono text-[0.8125rem] text-ink-3">{title}</span>
-        <CopyButton text={code} label={copyLabel} />
+        <CopyButton text={code} label={copyLabel} measureAs={copyEvent} />
       </figcaption>
       <pre
         tabIndex={0}
