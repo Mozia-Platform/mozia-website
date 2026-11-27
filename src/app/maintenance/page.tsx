@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { LaunchLink } from "@/features/shared/components/LaunchLink";
 import { siteConfig } from "@/lib/config";
 
+export const metadata: Metadata = {
+  title: "Maintenance",
+  robots: { index: false },
+};
+
+// Served by the server with a 503 status while ~/mozia.zossia.com/.maintenance exists
+// (deploy/htaccess/root.htaccess). It is not linked from anywhere.
 export default function MaintenancePage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-navy px-4">

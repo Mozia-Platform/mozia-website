@@ -22,7 +22,7 @@ export function Navbar() {
     if (returnFocus) toggleRef.current?.focus();
   };
 
-  const isCurrent = (href: string) => !href.includes("#") && pathname === href;
+  const isCurrent = (href: string) => !href.includes("#") && (pathname === href || `${pathname}/` === href);
 
   return (
     <header
@@ -49,6 +49,12 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
+            <a
+              href={siteConfig.docs.home}
+              className="rounded-sm px-3 py-2 text-[0.9375rem] font-medium text-ink-2 transition-colors duration-150 ease-out hover:text-ink-1"
+            >
+              Docs
+            </a>
             {sourceIsPublic && (
               <a
                 href={siteConfig.links.github}
@@ -60,7 +66,12 @@ export function Navbar() {
                 <Github className="size-5" aria-hidden />
               </a>
             )}
-            <Link href="/#get-started" className={cn(buttonVariants({ size: "sm" }), "ml-3")}>
+            <Link
+              href="/#get-started"
+              className={cn(buttonVariants({ size: "sm" }), "ml-3")}
+              data-mz-event="click_get_started"
+              data-mz-placement="header"
+            >
               Get started
             </Link>
           </div>
@@ -97,11 +108,21 @@ export function Navbar() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={siteConfig.docs.home}
+                className="flex min-h-12 items-center rounded-sm px-1 text-base font-semibold text-ink-1"
+              >
+                Docs
+              </a>
+            </li>
           </ul>
           <Link
             href="/#get-started"
             onClick={() => close()}
             className={cn(buttonVariants(), "mt-3 mb-2 w-full")}
+            data-mz-event="click_get_started"
+            data-mz-placement="mobile_menu"
           >
             Get started
           </Link>

@@ -2,8 +2,8 @@
 #
 # A companion to .github/workflows/build.yml while GitHub Actions is unavailable (the
 # organization's included Actions allowance is exhausted): npm ci, lint and the production
-# build, plus TypeScript, the statically generated pages and a production audit. Nothing
-# here deploys or serves the site.
+# build (a static export to out/), plus TypeScript, the exported pages and a production
+# audit. Nothing here deploys or serves the site; deploy/ is run by hand.
 #
 # Cost controls (CircleCI Free plan, Docker medium = 10 credits/min; `next build` needs more
 # than the 2 GB of small): one automatic job on the branches in the filter; no orbs,
@@ -63,14 +63,21 @@ jobs:
           name: Production build (npm run build)
           command: npm run build 2>&1 | tee test-results/build.txt
       - run:
-          name: The statically generated pages exist
+          name: The static export is complete (out/)
           command: |
             set -euo pipefail
-            test -s .next/BUILD_ID
-            for page in index examples open-source pricing maintenance; do
-              test -s ".next/server/app/${page}.html" || { echo "missing prerendered page: ${page}"; exit 1; }
+            test -s out/index.html && test -s out/404.html && test -s out/sitemap.xml && test -s out/mz/measure.js
+            for page in examples open-source pricing sponsor privacy maintenance; do
+              test -s "out/${page}/index.html" || { echo "missing exported page: ${page}"; exit 1; }
             done
-            echo "ok: build $(cat .next/BUILD_ID), 5 prerendered pages"
+            grep -q '<link rel="canonical" href="https://mozia.zossia.com/pricing/"' out/pricing/index.html \
+              || { echo "missing canonical URL"; exit 1; }
+            if grep -o '<loc>[^<]*</loc>' out/sitemap.xml | grep -v '<loc>https://mozia.zossia.com/'; then
+              echo "sitemap URLs outside https://mozia.zossia.com/"; exit 1
+            fi
+            grep -q '__MZ_GTM_ID__' out/mz/measure.js || { echo "measure.js lost its deploy-time placeholder"; exit 1; }
+            node --check out/mz/measure.js
+            echo "ok: home, 404, sitemap, measurement layer and 6 exported pages"
       - run:
           name: Production dependency audit
           command: npm audit --omit=dev --audit-level=low

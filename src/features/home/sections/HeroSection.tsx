@@ -2,6 +2,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/features/shared/components/Container";
+import { siteConfig } from "@/lib/config";
 
 // Matches the @mozia/js 0.3.0 API on npm. Only a public client key belongs in client code.
 const sdkSnippet = `import { Mozia } from '@mozia/js';
@@ -54,12 +55,17 @@ export function HeroSection() {
               Self-host with Mozia Core. Mozia Cloud is coming soon.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="#get-started" className={buttonVariants()}>
+              <Link
+                href="#get-started"
+                className={buttonVariants()}
+                data-mz-event="click_get_started"
+                data-mz-placement="hero"
+              >
                 Get started
               </Link>
-              <Link href="#features" className={buttonVariants({ variant: "secondary" })}>
-                What&apos;s in Core 1.0
-              </Link>
+              <a href={siteConfig.docs.home} className={buttonVariants({ variant: "secondary" })}>
+                Documentation
+              </a>
             </div>
           </div>
 

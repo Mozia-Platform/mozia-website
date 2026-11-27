@@ -3,12 +3,16 @@ import { Container } from "@/features/shared/components/Container";
 import { LaunchLink } from "@/features/shared/components/LaunchLink";
 import { PageHeader } from "@/features/shared/components/PageHeader";
 import { SdkTable } from "@/features/shared/components/SdkTable";
+import { JsonLd } from "@/features/shared/components/JsonLd";
 import { siteConfig, sourceIsPublic } from "@/lib/config";
+import { breadcrumbJsonLd, pageMetadata, sourceCodeJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Open source",
-  description: "Mozia Core is open source under the Apache License 2.0. SDK availability and source status.",
-};
+  description:
+    "Mozia Core is open source under the Apache License 2.0: what the licence lets you do, where the source lives, and which SDKs and tools are on npm.",
+  path: "/open-source/",
+});
 
 const licence = [
   {
@@ -32,6 +36,12 @@ const licence = [
 export default function OpenSourcePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: "Open source", path: "/open-source/" }]),
+          ...(sourceIsPublic ? [sourceCodeJsonLd()] : []),
+        ]}
+      />
       <PageHeader title="Open source">
         <p>
           Mozia Core is licensed under the Apache License 2.0. You can run it, change it and ship
@@ -51,7 +61,11 @@ export default function OpenSourcePage() {
             ) : (
               <>
                 The Mozia repositories are private for now. {siteConfig.launchNotice} Until then,
-                issues and contributions can&apos;t be opened.
+                issues and contributions can&apos;t be opened. The{" "}
+                <a href={siteConfig.docs.home} className="mz-link">
+                  documentation
+                </a>{" "}
+                is available now.
               </>
             )}
           </p>
@@ -83,12 +97,12 @@ export default function OpenSourcePage() {
               SDKs and tools
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              The JavaScript and React Native SDKs are on npm. The other SDKs and the CLI exist,
-              but their distribution is still being finalized. The REST API works with any HTTP
-              client.
+              The JavaScript and React Native SDKs and the CLI are on npm. The Flutter, iOS and
+              Android SDKs exist, but their distribution is still being finalized. The REST API
+              works with any HTTP client.
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              Push and Cloud Code are not in Core 1.0 and need a server key, so the client SDKs
+              Push and Cloud Code are not in Core 1.1 and need a server key, so the client SDKs
               refuse them locally with <code>CLIENT_UNSUPPORTED</code>.
             </p>
           </div>

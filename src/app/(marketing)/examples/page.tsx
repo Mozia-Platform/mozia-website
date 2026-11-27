@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { Status } from "@/components/ui/status";
 import { Container } from "@/features/shared/components/Container";
-import { LaunchLink } from "@/features/shared/components/LaunchLink";
+import { JsonLd } from "@/features/shared/components/JsonLd";
 import { PageHeader } from "@/features/shared/components/PageHeader";
 import { siteConfig } from "@/lib/config";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Examples",
-  description: "Data models that fit Mozia Core 1.0: the collections you create and the access you grant.",
-};
+  description:
+    "Example data models for Mozia Core 1.1: the collections, access rules and realtime queries you would set up for a blog, a chat app, a store and more.",
+  path: "/examples/",
+});
 
 // Illustrative data models. They are not published sample apps: the only worked example
-// is the one in Core's docs (siteConfig.links.exampleApp).
+// is the one in the docs (siteConfig.docs.exampleApp).
 const examples = [
   {
     title: "Blog",
@@ -29,7 +32,7 @@ const examples = [
   },
   {
     title: "Catalog and orders",
-    description: "Products, carts and orders. Payment processing is not part of Core 1.0.",
+    description: "Products, carts and orders. Payment processing is not part of Core 1.1.",
     collections: ["products", "cart_items", "orders"],
     access: "Products are readable by every app user; each order is readable only by the user who placed it.",
     realtime: "Order status changes",
@@ -46,9 +49,10 @@ const examples = [
 export default function ExamplesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Examples", path: "/examples/" }])} />
       <PageHeader title="Examples">
         <p>
-          Data models that fit Mozia Core 1.0: the collections you would create and the access
+          Data models that fit Mozia Core 1.1: the collections you would create and the access
           you would grant. They are illustrations, not published sample apps.
         </p>
       </PageHeader>
@@ -90,12 +94,14 @@ export default function ExamplesPage() {
 
         <p className="mt-10 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
           Realtime needs a Pusher-protocol server such as Laravel Reverb.{" "}
-          <LaunchLink
-            href={siteConfig.links.exampleApp}
-            fallback="A complete, runnable example app is part of the Core documentation, which opens at public launch."
+          <a
+            href={siteConfig.docs.exampleApp}
+            className="mz-link"
+            data-mz-event="click_get_started"
+            data-mz-placement="examples"
           >
-            Follow the runnable example app in the Core docs
-          </LaunchLink>
+            Follow the runnable example app in the docs
+          </a>
         </p>
       </Container>
     </>

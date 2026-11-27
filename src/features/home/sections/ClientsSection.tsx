@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/features/shared/components/Container";
 import { SdkTable } from "@/features/shared/components/SdkTable";
+import { siteConfig } from "@/lib/config";
 
 export function ClientsSection() {
   return (
@@ -12,13 +13,16 @@ export function ClientsSection() {
               Connect from your app
             </h2>
             <p className="t-lede mt-4 text-ink-2">
-              Use the JavaScript or React Native SDK today, or call the REST API from any
-              language.
+              Use the JavaScript or React Native SDK today, manage Core from your terminal with the
+              CLI, or call the REST API from any language.
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              The Flutter, iOS and Android SDKs and the CLI exist, but their distribution is still
-              being finalized, so there is nothing to install from a registry yet.
+              The Flutter, iOS and Android SDKs exist, but their distribution is still being
+              finalized, so there is nothing to install from a registry yet.
             </p>
+            <a href={siteConfig.docs.sdks} className="mz-link mt-4 inline-block">
+              SDK documentation
+            </a>
           </div>
           <SdkTable />
         </div>
@@ -31,7 +35,7 @@ export function ClientsSection() {
               infrastructure. Mozia Cloud, a hosted way to use Mozia, is coming soon. Its pricing
               and launch date haven&apos;t been announced.
             </p>
-            <Link href="/pricing" className="mz-link mt-4 inline-block">
+            <Link href="/pricing/" className="mz-link mt-4 inline-block">
               How Core and Cloud differ
             </Link>
           </div>

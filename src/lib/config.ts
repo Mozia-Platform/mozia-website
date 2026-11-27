@@ -1,28 +1,62 @@
-// Single launch switch. Every Mozia repository is private until public launch, and the
-// Core documentation is not hosted publicly yet. While `launch.sourcePublic` is false,
-// nothing on the site may present GitHub source or docs as reachable: those mentions
-// render as plain text (see SourceStatus / LaunchLink). Flip it at launch.
+// The website and the documentation share one origin: this site at /, the VitePress docs
+// (Mozia-Platform/mozia-docs, built with DOCS_BASE=/docs/) at /docs/. Docs links are
+// same-origin paths, reachable as soon as both are deployed.
+//
+// Launch switch: every Mozia repository is private until public launch. While
+// `launch.sourcePublic` is false, nothing on the site may present GitHub source as
+// reachable: those mentions render as plain text (see LaunchLink). Flip it at launch.
 export const siteConfig = {
-  maintenance: false,
+  url: "https://mozia.zossia.com",
+  name: "Mozia",
+  tagline: "Your Backend. Your Database. Your Hosting.",
+  description:
+    "Mozia is an open-source, self-hosted Backend-as-a-Service built on Laravel and PostgreSQL: apps, collections, typed records, authentication, file storage and a REST API on infrastructure you control.",
+  owner: "Mokhlas Hussein",
+  contactEmail: "contact@imokhles.com",
   maintenanceEta: "Back in a few hours",
   launch: {
     sourcePublic: false,
+    // A verified, active sponsorship page. Empty until one exists: the Sponsor page then
+    // says that no funding channel is open yet, and no sponsor button is shown.
+    sponsorUrl: "",
   },
-  launchNotice: "Source code and documentation open at public launch.",
-  // Used only when launch.sourcePublic is true. The documentation lives in
-  // Mozia-Platform/mozia-docs; these point at its source on GitHub until a docs host is chosen.
+  launchNotice: "Source code opens at public launch.",
+  // Public measurement IDs, set at build time by deploy/assemble.sh (the same values are
+  // written into public/mz/measure.js). Empty means no analytics or advertising tag exists
+  // on the site, and the Privacy page says so.
+  measurement: {
+    gtmId: process.env.NEXT_PUBLIC_MZ_GTM_ID ?? "",
+    ads: process.env.NEXT_PUBLIC_MZ_ADS === "1",
+  },
+  // Same-origin documentation paths.
+  docs: {
+    home: "/docs/",
+    quickStart: "/docs/guide/quick-start",
+    exampleApp: "/docs/guide/example-app",
+    features: "/docs/guide/features",
+    sdks: "/docs/sdks/",
+    cli: "/docs/sdks/cli",
+  },
+  // GitHub source. Rendered as links only when launch.sourcePublic is true.
   links: {
-    docs: "https://github.com/Mozia-Platform/mozia-docs",
     github: "https://github.com/Mozia-Platform/mozia-core",
-    quickStart:
-      "https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/quick-start.md",
-    exampleApp:
-      "https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/example-app.md",
-    features:
-      "https://github.com/Mozia-Platform/mozia-docs/blob/main/docs/guide/features.md",
-    sdks: "https://github.com/Mozia-Platform/mozia-docs/tree/main/docs/sdks",
+    release: "https://github.com/Mozia-Platform/mozia-core/releases/tag/v1.1.0",
+  },
+  // Public npm pages: reachable now, independent of the launch switch.
+  npm: {
+    cli: "https://www.npmjs.com/package/mozia-cli",
+    js: "https://www.npmjs.com/package/@mozia/js",
+    reactNative: "https://www.npmjs.com/package/@mozia/react-native",
   },
   coreCloneUrl: "https://github.com/Mozia-Platform/mozia-core.git",
 } as const;
 
 export const sourceIsPublic: boolean = siteConfig.launch.sourcePublic;
+export const sponsorIsActive: boolean = siteConfig.launch.sponsorUrl.length > 0;
+export const analyticsIsActive: boolean = /^GTM-[A-Z0-9]{4,12}$/.test(siteConfig.measurement.gtmId);
+export const adsAreActive: boolean = analyticsIsActive && siteConfig.measurement.ads;
+
+/** An absolute URL on the production origin, for canonical links, sitemaps and Open Graph. */
+export function absoluteUrl(path: string): string {
+  return new URL(path, siteConfig.url).toString();
+}

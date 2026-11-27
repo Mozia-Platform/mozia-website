@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails when the site repeats a claim that contradicts Mozia Core 1.0 or invents a fact.
+# Fails when the site repeats a claim that contradicts Mozia Core 1.1 or invents a fact.
 # Each rule is a pattern that must not appear in the site source or README.
 #
 # Usage: scripts/check-claims.sh [root]   (default: the repository root)
@@ -33,6 +33,9 @@ check 'unresolvable Android coordinates'             'io\.mozia:android:'
 check 'unresolvable SwiftPM version'                 'from: *"0\.1\.0"'
 check 'records.* with a quoted collection name'      'records\.(create|query|get|update|patch|delete)\([^,]+, *['"'"'"`]'
 check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Functions"|Push Notifications", description'
+check 'superseded site or docs domain'               'mozia\.imokhles\.com|docs\.mozia\.'
+check 'docs linked on GitHub instead of /docs/'      'github\.com/Mozia-Platform/mozia-docs/(blob|tree)/'
+check 'invented ratings, reviews or user counts'     'aggregateRating|"Review"|ratingValue|reviewCount'
 
 if [[ "$fail" -ne 0 ]]; then
   echo "check-claims: FAILED"
