@@ -15,7 +15,7 @@ export const siteConfig = {
   contactEmail: "contact@imokhles.com",
   maintenanceEta: "Back in a few hours",
   launch: {
-    sourcePublic: false,
+    sourcePublic: true,
     // A verified, active sponsorship page. Empty until one exists: the Sponsor page then
     // says that no funding channel is open yet, and no sponsor button is shown.
     sponsorUrl: "",
