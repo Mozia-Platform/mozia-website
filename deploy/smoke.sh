@@ -23,7 +23,7 @@ if [ -n "${MZ_SMOKE_RESOLVE:-}" ]; then
 fi
 
 # The host's Nginx rate-limits each client (429 after a burst), so requests are paced.
-pace() { sleep 0.4; }
+pace() { sleep 1; }
 req() { pace; curl -sS -A "$UA" --max-time 20 ${RESOLVE[@]+"${RESOLVE[@]}"} -o /dev/null "$@"; }
 status() { req -w '%{http_code}' "$1"; }
 header() { pace; curl -sS -A "$UA" --max-time 20 ${RESOLVE[@]+"${RESOLVE[@]}"} -o /dev/null -D - "$1" | tr -d '\r' | grep -i "^$2:" | head -1 | cut -d' ' -f2-; }
