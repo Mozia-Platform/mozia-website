@@ -36,6 +36,7 @@ check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Fun
 check 'superseded site or docs domain'               'mozia\.imokhles\.com|docs\.mozia\.'
 check 'docs linked on GitHub instead of /docs/'      'github\.com/Mozia-Platform/mozia-docs/(blob|tree)/'
 check 'invented ratings, reviews or user counts'     'aggregateRating|"Review"|ratingValue|reviewCount'
+check 'ambiguous "Mozia 1.x" (say Mozia Platform or Mozia Core)' 'Mozia 1\.[0-9]'
 
 if [[ "$fail" -ne 0 ]]; then
   echo "check-claims: FAILED"

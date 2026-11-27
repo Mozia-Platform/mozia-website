@@ -97,6 +97,15 @@ export default function OpenSourcePage() {
               SDKs and tools
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
+              <strong className="text-ink-1">Mozia Platform 1.0.0</strong> is the first public
+              release: Mozia Core 1.1.0, the CLI 0.2.0, <code>@mozia/js</code> 0.3.0 and{" "}
+              <code>@mozia/react-native</code> 0.2.0. The platform number names that set; each
+              component keeps its own version.{" "}
+              <a href={siteConfig.docs.platformReleases} className="mz-link">
+                Platform releases
+              </a>
+            </p>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
               The JavaScript and React Native SDKs and the CLI are on npm. The Flutter, iOS and
               Android SDKs exist, but their distribution is still being finalized. The REST API
               works with any HTTP client.

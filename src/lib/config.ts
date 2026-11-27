@@ -36,6 +36,7 @@ export const siteConfig = {
     features: "/docs/guide/features",
     sdks: "/docs/sdks/",
     cli: "/docs/sdks/cli",
+    platformReleases: "/docs/guide/compatibility#mozia-platform-releases",
   },
   // GitHub source. Rendered as links only when launch.sourcePublic is true.
   links: {
