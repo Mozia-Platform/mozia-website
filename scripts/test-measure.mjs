@@ -11,6 +11,7 @@ function makeEnv({ gtm = '', ads = '0', path = '/', search = '', referrer = '', 
   const ss = new Map();
   const listeners = {};
   const appended = [];
+  const openers = [];
   const store = (m) => ({ getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) });
   class El {
     constructor(tag) { this.tagName = tag.toUpperCase(); this.attrs = {}; this.children = []; this.classList = { contains: () => false }; this.listeners = {}; }
@@ -30,7 +31,7 @@ function makeEnv({ gtm = '', ads = '0', path = '/', search = '', referrer = '', 
     head: new El('head'), body: new El('body'),
     createElement: (t) => new El(t), createTextNode: (t) => ({ t }),
     getElementById: (id) => appended.find((e) => e.id === id) || null,
-    querySelector: () => null, querySelectorAll: () => [],
+    querySelector: () => null, querySelectorAll: (sel) => (sel === '[data-mz-consent-open]' ? openers : []),
     addEventListener: (t, f) => { listeners[t] = f; },
   };
   const loc = new URL('https://mozia.zossia.com' + path + search);
@@ -41,7 +42,7 @@ function makeEnv({ gtm = '', ads = '0', path = '/', search = '', referrer = '', 
   const banner = () => appended.find((e) => e.id === 'mz-consent' && !e.removed);
   const buttons = () => { const out = []; const walk = (e) => { if (e.tagName === 'BUTTON') out.push(e); (e.children || []).forEach(walk); }; const b = banner(); if (b) walk(b); return out; };
   const anchor = (href, attrs = {}) => { const a = new El('a'); a.href = new URL(href, loc).href; Object.assign(a.attrs, attrs); return a; };
-  return { win, ls, ss, appended, click, banner, buttons, anchor, El };
+  return { win, ls, ss, appended, openers, click, banner, buttons, anchor, El };
 }
 
 let pass = 0, fail = 0;
@@ -90,7 +91,7 @@ w.click(w.anchor('mailto:contact@imokhles.com'));
 w.click(w.anchor('https://github.com/sponsors/iMokhles'));
 w.click(w.anchor('/#get-started', { 'data-mz-event': 'click_get_started', 'data-mz-placement': 'hero' }));
 w.click(w.anchor('/pricing/'));
-const ev = (w.win.dataLayer || []).filter((x) => x && x.event && /^(click|copy|view|docs)/.test(x.event));
+const ev = (w.win.dataLayer || []).filter((x) => x && x.event && /^(click|copy)/.test(x.event));
 t('accept: exactly one event per tracked click', JSON.stringify(ev.map((e) => e.event)) === JSON.stringify(['click_npm', 'click_github', 'click_contact', 'click_sponsor', 'click_get_started']));
 t('accept: link_url has no query string', ev[1].link_url === 'https://github.com/Mozia-Platform/mozia-core');
 t('accept: mailto address not sent', ev[2].link_url === 'mailto:');
@@ -128,6 +129,55 @@ w = makeEnv({ gtm: 'GTM-ABC1234', ads: '1' });
 const [save] = w.buttons();
 save.listeners.click();
 t('ads: saving with nothing checked loads nothing', gtmScripts(w).length === 0 && JSON.parse(w.ls.get('mz_consent')).ads === false);
+
+// 8. First visit: allowing analytics records the page the visitor is on, once.
+const count = (w, name) => events(w).filter((e) => e === name).length;
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', referrer: 'https://www.google.com/search?q=x' });
+[allow] = w.buttons();
+allow.listeners.click();
+t('first visit: page view and view_home recorded once on allow', count(w, 'mz_page_view') === 1 && count(w, 'view_home') === 1);
+w.win.mzMeasure.page();
+t('first visit: no repeat after allow', count(w, 'mz_page_view') === 1 && count(w, 'view_home') === 1);
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/docs/guide/quick-start' });
+[allow] = w.buttons();
+allow.listeners.click();
+t('first visit: docs entry recorded on allow', count(w, 'view_docs') === 1 && count(w, 'docs_navigation') === 0);
+
+// 9. Page views: one mz_page_view per page, sanitized, only with consent.
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/docs/guide/quick-start', search: '?token=secret&utm_source=gh', referrer: 'https://news.example/item?id=1', stored: { v: 1, analytics: true, ads: false, ts: Date.now() } });
+let views = () => (w.win.dataLayer || []).filter((x) => x && x.event === 'mz_page_view');
+t('page view: one on load', views().length === 1);
+t('page view: location sanitized', views()[0]?.mz_page_location === 'https://mozia.zossia.com/docs/guide/quick-start?utm_source=gh');
+t('page view: external referrer without query', views()[0]?.mz_page_referrer === 'https://news.example/item');
+w.win.location.pathname = '/docs/api/records';
+w.win.location.search = '';
+w.win.mzMeasure.page();
+w.win.mzMeasure.page();
+t('page view: one per client-side route change', views().length === 2 && views()[1]?.mz_page_location === 'https://mozia.zossia.com/docs/api/records');
+t('page view: SPA referrer is the previous page', views()[1]?.mz_page_referrer === 'https://mozia.zossia.com/docs/guide/quick-start');
+w.win.mzMeasure.openPreferences();
+w.buttons()[1].listeners.click();
+w.win.location.pathname = '/docs/sdks/';
+w.win.mzMeasure.page();
+t('page view: none after consent is withdrawn', views().length === 2 && count(w, 'docs_navigation') === 1);
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/' });
+t('page view: none before consent', count(w, 'mz_page_view') === 0);
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/pricing/', stored: { v: 1, analytics: true, ads: false, ts: Date.now() } });
+views = () => (w.win.dataLayer || []).filter((x) => x && x.event === 'mz_page_view');
+t('page view: no referrer sent for a direct visit', views().length === 1 && !('mz_page_referrer' in views()[0]));
+
+// 10. "Cookie preferences" controls rendered after a client-side route change are revealed too.
+const opener = (w) => { const b = new w.El('button'); b.setAttribute('data-mz-consent-open', ''); b.setAttribute('hidden', ''); w.openers.push(b); return b; };
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/docs/guide/quick-start', stored: { v: 1, analytics: false, ads: false, ts: Date.now() } });
+let late = opener(w);
+w.win.location.pathname = '/docs/guide/data';
+w.win.mzMeasure.page();
+t('preferences control rendered after a route change is shown', !late.hasAttribute('hidden'));
+w = makeEnv({ path: '/docs/guide/quick-start' });
+late = opener(w);
+w.win.location.pathname = '/docs/guide/data';
+w.win.mzMeasure.page();
+t('unconfigured: preferences control stays hidden', late.hasAttribute('hidden'));
 
 console.log(`measure.js harness: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

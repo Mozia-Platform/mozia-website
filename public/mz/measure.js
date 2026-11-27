@@ -8,6 +8,9 @@
  *   (Google Consent Mode, basic implementation). Before that, events are dropped, not queued.
  * - Events carry no personal data: paths without query strings, redacted search terms, and
  *   first-touch campaign parameters (utm_*) only after consent.
+ * - Page views come from here too (mz_page_view, one per page, sanitized URLs), so GA4's
+ *   own history-based page views must stay off. A page viewed before the visitor allowed
+ *   analytics is recorded once when they allow it.
  *
  * Debug: add ?mz_debug=1 to any URL. The banner then appears without loading any vendor
  * script, and events are recorded in window.mzMeasure.log and the console instead of sent.
@@ -25,13 +28,13 @@
   var ATTRIBUTION_KEY = "mz_attribution";
   var CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000;
   var EVENTS = [
-    "view_home", "view_docs", "view_release",
+    "mz_page_view", "view_home", "view_docs", "view_release",
     "click_get_started", "click_github", "click_npm", "click_sponsor", "click_contact",
     "copy_install_command", "docs_search", "docs_navigation",
   ];
   var PARAMS = [
     "cta_placement", "link_url", "link_domain", "command_type",
-    "search_term", "docs_section", "from_path",
+    "search_term", "docs_section", "from_path", "mz_page_referrer",
   ];
   var SPONSOR_HOSTS = /(^|\.)(opencollective\.com|ko-fi\.com|buymeacoffee\.com|liberapay\.com|polar\.sh|patreon\.com)$/;
 
@@ -178,6 +181,7 @@
     if (EVENTS.indexOf(name) === -1) return;
     var path = location.pathname;
     var payload = { event: name, page_category: pageCategory(path), page_path: path };
+    if (name === "mz_page_view") payload.mz_page_location = cleanLocation();
     params = params || {};
     PARAMS.forEach(function (k) {
       if (params[k] !== undefined && params[k] !== null && params[k] !== "") {
@@ -193,13 +197,18 @@
       if (window.console) console.debug("[mz] " + (allowed ? "event" : "dropped (no consent)"), payload);
     }
     if (allowed && gtmId) window.dataLayer.push(payload);
+    return allowed && gtmId !== "";
   }
 
+  // The current page's events that were dropped for lack of consent; allowing analytics
+  // on this page sends them once.
+  var unsent = [];
   var lastPath = null;
   function page() {
     var path = location.pathname;
     if (path === lastPath) return;
     var previous = lastPath;
+    var referrer = previous !== null ? location.origin + previous : document.referrer ? cleanUrl(document.referrer) : "";
     if (previous === null) {
       try {
         var ref = document.referrer ? new URL(document.referrer) : null;
@@ -207,17 +216,19 @@
       } catch { /* none */ }
     }
     lastPath = path;
-    if (gtmLoaded) window.dataLayer.push({ mz_page_location: cleanLocation() });
+    revealOpeners();
 
-    if (path === "/") track("view_home");
-    if (document.querySelector('[data-mz-page="release"]')) track("view_release");
+    var events = [["mz_page_view", { mz_page_referrer: referrer }]];
+    if (path === "/") events.push(["view_home"]);
+    if (document.querySelector('[data-mz-page="release"]')) events.push(["view_release"]);
     if (path.indexOf("/docs/") === 0) {
       if (previous && previous.indexOf("/docs/") === 0) {
-        track("docs_navigation", { from_path: previous, docs_section: docsSection(path) });
+        events.push(["docs_navigation", { from_path: previous, docs_section: docsSection(path) }]);
       } else {
-        track("view_docs", { docs_section: docsSection(path) });
+        events.push(["view_docs", { docs_section: docsSection(path) }]);
       }
     }
+    unsent = events.filter(function (e) { return !track(e[0], e[1]); });
   }
 
   // ---- automatic instrumentation -----------------------------------------------------
@@ -320,6 +331,11 @@
     if (before && before.analytics && !consent.analytics) clearAnalyticsCookies();
     if (consent.analytics) persistAttribution();
     applyConsent(consent);
+    if (consent.analytics) {
+      var replay = unsent;
+      unsent = [];
+      replay.forEach(function (e) { track(e[0], e[1]); });
+    }
     hideBanner();
     if (debug) log.push({ consent: consent });
   }
@@ -377,13 +393,16 @@
     if (first) first.focus();
   }
 
-  function init() {
-    // "Cookie preferences" controls exist in the markup but stay hidden unless there is
-    // something to choose.
+  // "Cookie preferences" controls exist in the markup but stay hidden unless there is
+  // something to choose. Client-side route changes can render new ones, so page() calls
+  // this again.
+  function revealOpeners() {
+    if (!configured) return;
     var openers = document.querySelectorAll("[data-mz-consent-open]");
-    for (var i = 0; i < openers.length; i++) {
-      if (configured) openers[i].removeAttribute("hidden");
-    }
+    for (var i = 0; i < openers.length; i++) openers[i].removeAttribute("hidden");
+  }
+
+  function init() {
     if (configured && !consent) showBanner();
     if (consent) {
       if (consent.analytics) persistAttribution();
