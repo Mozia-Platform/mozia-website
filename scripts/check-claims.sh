@@ -31,6 +31,7 @@ check 'dead docs host (Pages not deployed)'          'mozia-platform\.github\.io
 check 'wrong Core repository (Mozia-Platform/mozia)' 'github\.com/Mozia-Platform/mozia([^-A-Za-z0-9_.]|\.git|$)'
 check 'unresolvable Android coordinates'             'io\.mozia:android:'
 check 'unresolvable SwiftPM version'                 'from: *"0\.1\.0"'
+check 'CLI described as unpublished (0.2.0 is on npm)' 'command-line tool for Mozia\. Its distribution'
 check 'records.* with a quoted collection name'      'records\.(create|query|get|update|patch|delete)\([^,]+, *['"'"'"`]'
 check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Functions"|Push Notifications", description'
 check 'superseded site or docs domain'               'mozia\.imokhles\.com|docs\.mozia\.'
