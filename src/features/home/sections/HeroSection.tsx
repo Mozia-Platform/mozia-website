@@ -58,7 +58,7 @@ export function HeroSection() {
                 Get started
               </Link>
               <Link href="#features" className={buttonVariants({ variant: "secondary" })}>
-                What&apos;s in Core 1.0
+                What&apos;s in Core 1.1
               </Link>
             </div>
           </div>

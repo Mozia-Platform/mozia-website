@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Examples",
-  description: "Data models that fit Mozia Core 1.0: the collections you create and the access you grant.",
+  description: "Data models that fit Mozia Core 1.1: the collections you create and the access you grant.",
 };
 
 // Illustrative data models. They are not published sample apps: the only worked example
@@ -29,7 +29,7 @@ const examples = [
   },
   {
     title: "Catalog and orders",
-    description: "Products, carts and orders. Payment processing is not part of Core 1.0.",
+    description: "Products, carts and orders. Payment processing is not part of Core 1.1.",
     collections: ["products", "cart_items", "orders"],
     access: "Products are readable by every app user; each order is readable only by the user who placed it.",
     realtime: "Order status changes",
@@ -48,7 +48,7 @@ export default function ExamplesPage() {
     <>
       <PageHeader title="Examples">
         <p>
-          Data models that fit Mozia Core 1.0: the collections you would create and the access
+          Data models that fit Mozia Core 1.1: the collections you would create and the access
           you would grant. They are illustrations, not published sample apps.
         </p>
       </PageHeader>

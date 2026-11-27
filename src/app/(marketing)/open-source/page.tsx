@@ -88,7 +88,7 @@ export default function OpenSourcePage() {
               client.
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              Push and Cloud Code are not in Core 1.0 and need a server key, so the client SDKs
+              Push and Cloud Code are not in Core 1.1 and need a server key, so the client SDKs
               refuse them locally with <code>CLIENT_UNSUPPORTED</code>.
             </p>
           </div>

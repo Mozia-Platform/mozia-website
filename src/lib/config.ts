@@ -6,7 +6,7 @@ export const siteConfig = {
   maintenance: false,
   maintenanceEta: "Back in a few hours",
   launch: {
-    sourcePublic: false,
+    sourcePublic: true,
   },
   launchNotice: "Source code and documentation open at public launch.",
   // Used only when launch.sourcePublic is true. The documentation lives in

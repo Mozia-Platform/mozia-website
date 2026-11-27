@@ -16,7 +16,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "What do I need to run Mozia Core?",
-    a: "Docker to build and run the image, or PHP 8.2 or newer without Docker, plus PostgreSQL 16, the version Core 1.0.0 was qualified on. Redis, S3-compatible storage and a Pusher-protocol server such as Laravel Reverb are optional. Reverb is needed only for realtime, which is in Beta.",
+    a: "Docker to build and run the image, or PHP 8.2 or newer without Docker, plus PostgreSQL 16, the version Core 1.1.0 was qualified on. Redis, S3-compatible storage and a Pusher-protocol server such as Laravel Reverb are optional. Reverb is needed only for realtime, which is in Beta.",
   },
   {
     q: "Can I use Mozia Core commercially?",
