@@ -6,6 +6,9 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 ErrorDocument 503 /maintenance/index.html
 
+# /docs -> /docs/ (the docs turn off Apache's automatic slash redirect; see docs/.htaccess).
+RedirectMatch 301 ^/docs$ https://mozia.zossia.com/docs/
+
 RewriteEngine On
 
 # HTTP -> HTTPS (Apache sees HTTPS=on for proxied HTTPS requests, so this cannot loop).
