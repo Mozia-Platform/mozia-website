@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // deploy/assemble.sh output.
+    "dist-deploy/**",
   ]),
 ]);
 
