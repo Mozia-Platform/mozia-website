@@ -122,8 +122,10 @@ deploy/assemble.sh --docs ../mozia-docs --mode prelaunch     # or --mode launch
 # 2. Upload, verify and sync into the docroot; keeps the 5 newest releases on the server.
 deploy/deploy.sh dist-deploy/mozia-site-<…>.tar.gz
 
-# 3. Check the live site.
+# 3. Check the live site (paced: the host rate-limits bursts and blocks IPs that probe
+#    for secrets, so never add /.env-style probes).
 deploy/smoke.sh prelaunch                                     # or launch
+ssh im-inmotion 'MZ_SMOKE_RESOLVE=192.145.239.39 bash -s prelaunch' < deploy/smoke.sh   # from the server
 
 # Roll back to a kept release.
 deploy/deploy.sh --list
