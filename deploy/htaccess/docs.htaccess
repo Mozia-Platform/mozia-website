@@ -4,9 +4,21 @@
 
 ErrorDocument 404 /docs/404.html
 
+# Apache's automatic trailing-slash redirect runs before the rules below and would send
+# /docs/sdks/android (a page next to a sdks/android/ directory) to /docs/sdks/android/ and
+# back. Slashes are added here instead, only for directories that have an index.html.
+DirectorySlash Off
+
 RewriteEngine On
 RewriteOptions InheritBefore
 RewriteBase /docs/
+
+RewriteCond %{REQUEST_URI} ^/docs$
+RewriteRule ^ /docs/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*[^/])$ /docs/$1/ [R=301,L]
 
 # VitePress links use clean URLs. A request for the .html file redirects to the clean URL,
 # so each page has one address.

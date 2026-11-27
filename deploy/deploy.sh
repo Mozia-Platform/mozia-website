@@ -26,7 +26,7 @@ remote() {
   ssh -o BatchMode=yes "$HOST" bash -s -- "$1" "${2:-}" <<'REMOTE'
 set -euo pipefail
 umask 022
-ACTION="$1"; ARG="$2"
+ACTION="$1"; ARG="${2:-}"
 DOMAIN=mozia.zossia.com
 DOCROOT="$HOME/mozia.zossia.com"
 BASE="$HOME/mozia-deploy"

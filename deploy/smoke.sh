@@ -34,10 +34,11 @@ for path in /no-such-page/ /docs/no-such-page /docs/guide/no-such-page; do
   expect "GET $path" "$(status "$SITE$path")" 404
 done
 
-# Apache itself refuses .ht* with 403; other dotfiles get the site's 404.
-for path in /.htaccess /docs/.htaccess /.git/config /.env /.maintenance; do
+# Apache refuses .ht* with 403, the host's firewall answers probes such as /.env with 406,
+# and other dotfiles get the site's 404. Any of these means the file is not served.
+for path in /.htaccess /docs/.htaccess /.git/config /.env /.maintenance /docs/.vitepress/config.ts; do
   code=$(status "$SITE$path")
-  case "$code" in 403|404) expect "GET $path is not served" "$code" "$code" ;; *) expect "GET $path is not served" "$code" "403 or 404" ;; esac
+  case "$code" in 403|404|406) expect "GET $path is not served" "$code" "$code" ;; *) expect "GET $path is not served" "$code" "403, 404 or 406" ;; esac
 done
 
 expect "http -> https" "$(location "http://mozia.zossia.com/pricing/")" "301 $SITE/pricing/"
@@ -47,8 +48,10 @@ expect "/docs -> /docs/" "$(location "$SITE/docs")" "301 $SITE/docs/"
 expect "/docs/guide/quick-start.html -> clean URL" "$(location "$SITE/docs/guide/quick-start.html")" "301 $SITE/docs/guide/quick-start"
 expect "/docs/sdks/android/ -> /docs/sdks/android" "$(location "$SITE/docs/sdks/android/")" "301 $SITE/docs/sdks/android"
 
-expect "404 page is the site's" "$(curl -sS -A "$UA" --max-time 20 "$SITE/no-such-page/" | grep -c 'This page doesn')" 1
-expect "docs 404 page is the docs'" "$(curl -sS -A "$UA" --max-time 20 "$SITE/docs/no-such-page" | grep -c '/docs/assets/')" 1
+expect "404 page is the site's" "$(curl -sS -A "$UA" --max-time 20 "$SITE/no-such-page/" | grep -q 'This page doesn' && echo yes)" yes
+expect "docs 404 page is the docs'" "$(curl -sS -A "$UA" --max-time 20 "$SITE/docs/no-such-page" | grep -q '/docs/assets/' && echo yes)" yes
+expect "/docs/sdks/ keeps its slash" "$(status "$SITE/docs/sdks/")" 200
+expect "/docs/sdks -> /docs/sdks/" "$(location "$SITE/docs/sdks")" "301 $SITE/docs/sdks/"
 expect "docs assets load" "$(status "$SITE$(curl -sS -A "$UA" --max-time 20 "$SITE/docs/" | grep -oE '/docs/assets/app\.[A-Za-z0-9_-]+\.js' | head -1)")" 200
 expect "directory listing is off" "$(status "$SITE/brand/")" 403
 
