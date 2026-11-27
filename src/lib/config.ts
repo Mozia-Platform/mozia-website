@@ -49,6 +49,12 @@ export const siteConfig = {
     js: "https://www.npmjs.com/package/@mozia/js",
     reactNative: "https://www.npmjs.com/package/@mozia/react-native",
   },
+  // Native SDK registry pages: set only once each 1.0.0 is verified on its registry.
+  registries: {
+    flutter: "https://pub.dev/packages/mozia_flutter",
+    ios: "https://github.com/Mozia-Platform/mozia-ios",
+    android: "https://central.sonatype.com/artifact/io.github.mozia-platform/mozia-android",
+  },
   coreCloneUrl: "https://github.com/Mozia-Platform/mozia-core.git",
 } as const;
 

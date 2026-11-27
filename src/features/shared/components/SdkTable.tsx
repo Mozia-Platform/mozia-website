@@ -1,20 +1,22 @@
 import { Status } from "@/components/ui/status";
 import { siteConfig } from "@/lib/config";
 
-// SDK availability, matched to the registries. Source: mozia-docs sdks/index.md.
+// SDK availability, matched to the registries (npm, pub.dev, the SwiftPM tag, Maven Central).
+// Source: mozia-docs sdks/index.md.
 const sdks: {
   name: string;
   pkg?: string;
   npm?: string;
-  status: "npm" | "pending" | "rest";
+  status: "npm" | "registry" | "pending" | "rest";
+  registry?: string;
   version?: string;
   install?: string;
 }[] = [
   { name: "JavaScript", pkg: "@mozia/js", npm: siteConfig.npm.js, status: "npm", version: "0.3.0" },
   { name: "React Native", pkg: "@mozia/react-native", npm: siteConfig.npm.reactNative, status: "npm", version: "0.2.0" },
-  { name: "Flutter", status: "pending" },
-  { name: "iOS (Swift)", status: "pending" },
-  { name: "Android (Kotlin)", status: "pending" },
+  { name: "Flutter", pkg: "mozia_flutter", npm: siteConfig.registries.flutter, status: "registry", registry: "pub.dev", version: "1.0.0", install: "flutter pub add mozia_flutter" },
+  { name: "iOS (Swift)", pkg: "Mozia-Platform/mozia-ios", npm: siteConfig.registries.ios, status: "registry", registry: "SwiftPM", version: "1.0.0", install: "from: \"1.0.0\" (Swift Package Manager)" },
+  { name: "Android (Kotlin)", pkg: "io.github.mozia-platform:mozia-android", npm: siteConfig.registries.android, status: "registry", registry: "Maven Central", version: "1.0.0", install: "io.github.mozia-platform:mozia-android:1.0.0" },
   { name: "CLI", pkg: "mozia-cli", npm: siteConfig.npm.cli, status: "npm", version: "0.2.0", install: "npm install -g mozia-cli" },
   { name: "REST API", status: "rest" },
 ];
@@ -51,7 +53,7 @@ export function SdkTable() {
                     {sdk.npm ? (
                       <a href={sdk.npm} target="_blank" rel="noopener noreferrer" className="mz-link">
                         {sdk.pkg}
-                        <span className="sr-only"> on npm (opens in a new tab)</span>
+                        <span className="sr-only"> on {sdk.registry ?? "npm"} (opens in a new tab)</span>
                       </a>
                     ) : (
                       sdk.pkg
@@ -61,13 +63,18 @@ export function SdkTable() {
               </th>
               <td className="px-4 py-3">
                 {sdk.status === "npm" && <Status tone="available">{sdk.version} on npm</Status>}
+                {sdk.status === "registry" && (
+                  <Status tone="available">
+                    {sdk.version} on {sdk.registry}
+                  </Status>
+                )}
                 {sdk.status === "pending" && (
                   <span className="whitespace-nowrap text-ink-2">Distribution being finalized</span>
                 )}
                 {sdk.status === "rest" && <span className="text-ink-2">Any HTTP client</span>}
               </td>
               <td className="px-4 py-3">
-                {sdk.status === "npm" ? (
+                {sdk.status === "npm" || sdk.status === "registry" ? (
                   <span className="font-mono text-[0.8125rem] whitespace-nowrap text-ink-1">
                     {sdk.install ?? `npm install ${sdk.pkg}`}
                   </span>
