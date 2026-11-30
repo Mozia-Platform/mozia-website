@@ -85,7 +85,7 @@ const groups: {
       },
       {
         term: "CLI",
-        detail: "A command-line tool for Mozia; mozia-cli publishes to npm at launch.",
+        detail: "A command-line tool for Mozia; mozia-cli is published on npm.",
       },
     ],
   },

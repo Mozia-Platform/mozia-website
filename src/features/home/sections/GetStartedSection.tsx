@@ -15,7 +15,7 @@ const steps: { title: string; body: React.ReactNode; code: string; label: string
         )}
       </>
     ),
-    code: `git clone --branch v1.1.0 ${siteConfig.coreCloneUrl}
+    code: `git clone --branch v1.2.0 ${siteConfig.coreCloneUrl}
 cd mozia-core
 docker build --file Dockerfile --tag mozia-core:local .`,
     label: "the build commands",

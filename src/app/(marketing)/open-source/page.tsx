@@ -10,7 +10,7 @@ import { breadcrumbJsonLd, pageMetadata, sourceCodeJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Open source",
   description:
-    "Mozia Core is open source under the Apache License 2.0: what the licence lets you do, where the source lives, and which SDKs and tools publish at launch.",
+    "Mozia Core is open source under the Apache License 2.0: what the licence lets you do, where the source lives, and which SDKs and tools are published.",
   path: "/open-source/",
 });
 
@@ -97,19 +97,19 @@ export default function OpenSourcePage() {
               SDKs and tools
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              <strong className="text-ink-1">Mozia Core 1.2.0</strong> is the upcoming release.
-              Publishing at launch alongside it: the CLI 0.2.0, <code>@mozia/js</code> 0.4.0,{" "}
+              <strong className="text-ink-1">Mozia Core 1.2.0</strong> is the current release.
+              Published alongside it: the CLI 0.2.0, <code>@mozia/js</code> 0.4.0,{" "}
               <code>@mozia/react-native</code> 0.3.0 and the Flutter, iOS and Android SDKs 1.1.0.
-              None of these are on a public registry yet; each component keeps its own version.{" "}
+              Each component keeps its own version.{" "}
               <a href={siteConfig.docs.platformReleases} className="mz-link">
                 Platform releases
               </a>
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              At launch the JavaScript and React Native SDKs and the CLI publish to npm, the
-              Flutter SDK to pub.dev, the Android SDK to Maven Central, and the iOS SDK installs
-              with Swift Package Manager from its <code>1.1.0</code> tag. None are on those
-              registries yet. The REST API works with any HTTP client.
+              The JavaScript and React Native SDKs and the CLI are on npm, the Flutter SDK on
+              pub.dev, the Android SDK on Maven Central, and the iOS SDK installs with Swift
+              Package Manager from its <code>1.1.0</code> tag. The REST API works with any HTTP
+              client. The source repositories open at public launch.
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
               Push and Cloud Code are not in Core 1.2 and need a server key, so the client SDKs

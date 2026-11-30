@@ -41,7 +41,7 @@ export const siteConfig = {
   // GitHub source. Rendered as links only when launch.sourcePublic is true.
   links: {
     github: "https://github.com/Mozia-Platform/mozia-core",
-    release: "https://github.com/Mozia-Platform/mozia-core/releases/tag/v1.1.0",
+    release: "https://github.com/Mozia-Platform/mozia-core/releases/tag/v1.2.0",
   },
   // Public npm pages: reachable now, independent of the launch switch.
   npm: {

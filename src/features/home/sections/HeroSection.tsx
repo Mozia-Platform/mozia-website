@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/features/shared/components/Container";
 import { siteConfig } from "@/lib/config";
 
-// Matches the @mozia/js 0.4.0 API (publishing at launch). Only a public client key belongs in client code.
+// Matches the @mozia/js 0.4.0 API (published on npm). Only a public client key belongs in client code.
 const sdkSnippet = `import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({

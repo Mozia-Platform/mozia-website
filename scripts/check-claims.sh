@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Fails when the site repeats a claim that contradicts the upcoming Mozia Core 1.2.0 launch set
+# Fails when the site repeats a claim that contradicts the released Mozia Core 1.2.0 set
 # (Core 1.2.0; @mozia/js 0.4.0, @mozia/react-native 0.3.0, Flutter/iOS/Android 1.1.0, mozia-cli
-# 0.2.0) or invents a fact. 1.2.0 and the bumped SDKs publish AT LAUNCH (not yet on registries).
+# 0.2.0) or invents a fact. These versions are published on their registries; the source
+# repositories open at public launch.
 # Each rule is a pattern that must not appear in the site source or README.
 #
 # Usage: scripts/check-claims.sh [root]   (default: the repository root)

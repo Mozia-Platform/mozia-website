@@ -2,6 +2,7 @@ import { Status } from "@/components/ui/status";
 import { siteConfig } from "@/lib/config";
 
 // SDK availability, matched to the registries (npm, pub.dev, the SwiftPM tag, Maven Central).
+// All are published and installable now; the source repositories open at public launch.
 // Source: mozia-docs sdks/index.md.
 const sdks: {
   name: string;
@@ -64,11 +65,11 @@ export function SdkTable() {
               </th>
               <td className="px-4 py-3">
                 {sdk.status === "npm" && (
-                  <Status tone="beta">{sdk.version} — publishing to npm at launch</Status>
+                  <Status tone="available">{sdk.version} — published on npm</Status>
                 )}
                 {sdk.status === "registry" && (
-                  <Status tone="beta">
-                    {sdk.version} — publishing to {sdk.registry} at launch
+                  <Status tone="available">
+                    {sdk.version} — published on {sdk.registry}
                   </Status>
                 )}
                 {sdk.status === "pending" && (
@@ -91,8 +92,8 @@ export function SdkTable() {
         </table>
       </div>
       <p className="mt-3 text-[0.8125rem] text-ink-3">
-        Android 1.0.0 → 1.1.0 is a minor bump that fixes the record-receipt NPE; review binary
-        compatibility before release.
+        Android 1.1.0 fixes a record-receipt null-pointer error. It is a source-compatible
+        update; re-resolve dependencies and rebuild to pick it up.
       </p>
     </div>
   );
