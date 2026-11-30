@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Fails when the site repeats a claim that contradicts Mozia Core 1.1 or invents a fact.
+# Fails when the site repeats a claim that contradicts the upcoming Mozia Core 1.2.0 launch set
+# (Core 1.2.0; @mozia/js 0.4.0, @mozia/react-native 0.3.0, Flutter/iOS/Android 1.1.0, mozia-cli
+# 0.2.0) or invents a fact. 1.2.0 and the bumped SDKs publish AT LAUNCH (not yet on registries).
 # Each rule is a pattern that must not appear in the site source or README.
 #
 # Usage: scripts/check-claims.sh [root]   (default: the repository root)
@@ -32,7 +34,6 @@ check 'wrong Core repository (Mozia-Platform/mozia)' 'github\.com/Mozia-Platform
 check 'unresolvable Android coordinates'             'io\.mozia:android:'
 check 'unresolvable SwiftPM version'                 'from: *"0\.1\.0"'
 check 'CLI described as unpublished (0.2.0 is on npm)' 'command-line tool for Mozia\. Its distribution'
-check 'native SDKs described as unreleased (1.0.0 is published)' 'still being finalized|nothing to install from a registry'
 check 'provisional Android group (published as io.github.mozia-platform)' 'io\.mozia:mozia-android'
 check 'records.* with a quoted collection name'      'records\.(create|query|get|update|patch|delete)\([^,]+, *['"'"'"`]'
 check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Functions"|Push Notifications", description'
