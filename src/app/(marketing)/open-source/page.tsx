@@ -10,7 +10,7 @@ import { breadcrumbJsonLd, pageMetadata, sourceCodeJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Open source",
   description:
-    "Mozia Core is open source under the Apache License 2.0: what the licence lets you do, where the source lives, and which SDKs and tools are on npm.",
+    "Mozia Core is open source under the Apache License 2.0: what the licence lets you do, where the source lives, and which SDKs and tools are published.",
   path: "/open-source/",
 });
 
@@ -97,12 +97,22 @@ export default function OpenSourcePage() {
               SDKs and tools
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              The JavaScript and React Native SDKs and the CLI are on npm. The Flutter, iOS and
-              Android SDKs exist, but their distribution is still being finalized. The REST API
-              works with any HTTP client.
+              <strong className="text-ink-1">Mozia Core 1.2.0</strong> is the current release.
+              Published alongside it: the CLI 0.2.0, <code>@mozia/js</code> 0.4.0,{" "}
+              <code>@mozia/react-native</code> 0.3.0 and the Flutter, iOS and Android SDKs 1.1.0.
+              Each component keeps its own version.{" "}
+              <a href={siteConfig.docs.platformReleases} className="mz-link">
+                Platform releases
+              </a>
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              Push and Cloud Code are not in Core 1.1 and need a server key, so the client SDKs
+              The JavaScript and React Native SDKs and the CLI are on npm, the Flutter SDK on
+              pub.dev, the Android SDK on Maven Central, and the iOS SDK installs with Swift
+              Package Manager from its <code>1.1.0</code> tag. The REST API works with any HTTP
+              client. The source repositories open at public launch.
+            </p>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
+              Push and Cloud Code are not in Core 1.2 and need a server key, so the client SDKs
               refuse them locally with <code>CLIENT_UNSUPPORTED</code>.
             </p>
           </div>

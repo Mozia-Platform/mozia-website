@@ -36,17 +36,24 @@ export const siteConfig = {
     features: "/docs/guide/features",
     sdks: "/docs/sdks/",
     cli: "/docs/sdks/cli",
+    platformReleases: "/docs/guide/compatibility#mozia-platform-releases",
   },
   // GitHub source. Rendered as links only when launch.sourcePublic is true.
   links: {
     github: "https://github.com/Mozia-Platform/mozia-core",
-    release: "https://github.com/Mozia-Platform/mozia-core/releases/tag/v1.1.0",
+    release: "https://github.com/Mozia-Platform/mozia-core/releases/tag/v1.2.0",
   },
   // Public npm pages: reachable now, independent of the launch switch.
   npm: {
     cli: "https://www.npmjs.com/package/mozia-cli",
     js: "https://www.npmjs.com/package/@mozia/js",
     reactNative: "https://www.npmjs.com/package/@mozia/react-native",
+  },
+  // Native SDK registry pages: set only once each 1.1.0 is verified on its registry.
+  registries: {
+    flutter: "https://pub.dev/packages/mozia_flutter",
+    ios: "https://github.com/Mozia-Platform/mozia-ios",
+    android: "https://central.sonatype.com/artifact/io.github.mozia-platform/mozia-android",
   },
   coreCloneUrl: "https://github.com/Mozia-Platform/mozia-core.git",
 } as const;

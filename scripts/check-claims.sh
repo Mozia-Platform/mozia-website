@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Fails when the site repeats a claim that contradicts Mozia Core 1.1 or invents a fact.
+# Fails when the site repeats a claim that contradicts the released Mozia Core 1.2.0 set
+# (Core 1.2.0; @mozia/js 0.4.0, @mozia/react-native 0.3.0, Flutter/iOS/Android 1.1.0, mozia-cli
+# 0.2.0) or invents a fact. These versions are published on their registries; the source
+# repositories open at public launch.
 # Each rule is a pattern that must not appear in the site source or README.
 #
 # Usage: scripts/check-claims.sh [root]   (default: the repository root)
@@ -31,11 +34,14 @@ check 'dead docs host (Pages not deployed)'          'mozia-platform\.github\.io
 check 'wrong Core repository (Mozia-Platform/mozia)' 'github\.com/Mozia-Platform/mozia([^-A-Za-z0-9_.]|\.git|$)'
 check 'unresolvable Android coordinates'             'io\.mozia:android:'
 check 'unresolvable SwiftPM version'                 'from: *"0\.1\.0"'
+check 'CLI described as unpublished (0.2.0 is on npm)' 'command-line tool for Mozia\. Its distribution'
+check 'provisional Android group (published as io.github.mozia-platform)' 'io\.mozia:mozia-android'
 check 'records.* with a quoted collection name'      'records\.(create|query|get|update|patch|delete)\([^,]+, *['"'"'"`]'
 check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Functions"|Push Notifications", description'
 check 'superseded site or docs domain'               'mozia\.imokhles\.com|docs\.mozia\.'
 check 'docs linked on GitHub instead of /docs/'      'github\.com/Mozia-Platform/mozia-docs/(blob|tree)/'
 check 'invented ratings, reviews or user counts'     'aggregateRating|"Review"|ratingValue|reviewCount'
+check 'ambiguous "Mozia 1.x" (say Mozia Platform or Mozia Core)' 'Mozia 1\.[0-9]'
 
 if [[ "$fail" -ne 0 ]]; then
   echo "check-claims: FAILED"

@@ -80,7 +80,7 @@ export function softwareJsonLd() {
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "Backend-as-a-Service",
     operatingSystem: "Linux (Docker), or any OS with PHP 8.2+ and PostgreSQL 16",
-    softwareVersion: "1.1.0",
+    softwareVersion: "1.2.0",
     description: siteConfig.description,
     url: absoluteUrl("/"),
     license: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -99,7 +99,7 @@ export function sourceCodeJsonLd() {
     programmingLanguage: ["PHP", "TypeScript"],
     runtimePlatform: "PHP 8.2+",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
-    version: "1.1.0",
+    version: "1.2.0",
     publisher: { "@id": organizationId },
   };
 }
