@@ -13,12 +13,8 @@ export function ClientsSection() {
               Connect from your app
             </h2>
             <p className="t-lede mt-4 text-ink-2">
-              Use the JavaScript or React Native SDK today, manage Core from your terminal with the
-              CLI, or call the REST API from any language.
-            </p>
-            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              The Flutter, iOS and Android SDKs exist, but their distribution is still being
-              finalized, so there is nothing to install from a registry yet.
+              Use the JavaScript, React Native, Flutter, iOS or Android SDK, manage Core from your
+              terminal with the CLI, or call the REST API from any language.
             </p>
             <a href={siteConfig.docs.sdks} className="mz-link mt-4 inline-block">
               SDK documentation

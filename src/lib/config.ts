@@ -15,7 +15,7 @@ export const siteConfig = {
   contactEmail: "contact@imokhles.com",
   maintenanceEta: "Back in a few hours",
   launch: {
-    sourcePublic: false,
+    sourcePublic: true,
     // A verified, active sponsorship page. Empty until one exists: the Sponsor page then
     // says that no funding channel is open yet, and no sponsor button is shown.
     sponsorUrl: "",
@@ -36,6 +36,7 @@ export const siteConfig = {
     features: "/docs/guide/features",
     sdks: "/docs/sdks/",
     cli: "/docs/sdks/cli",
+    platformReleases: "/docs/guide/compatibility#mozia-platform-releases",
   },
   // GitHub source. Rendered as links only when launch.sourcePublic is true.
   links: {
@@ -47,6 +48,12 @@ export const siteConfig = {
     cli: "https://www.npmjs.com/package/mozia-cli",
     js: "https://www.npmjs.com/package/@mozia/js",
     reactNative: "https://www.npmjs.com/package/@mozia/react-native",
+  },
+  // Native SDK registry pages: set only once each 1.0.0 is verified on its registry.
+  registries: {
+    flutter: "https://pub.dev/packages/mozia_flutter",
+    ios: "https://github.com/Mozia-Platform/mozia-ios",
+    android: "https://central.sonatype.com/artifact/io.github.mozia-platform/mozia-android",
   },
   coreCloneUrl: "https://github.com/Mozia-Platform/mozia-core.git",
 } as const;

@@ -85,7 +85,7 @@ const groups: {
       },
       {
         term: "CLI",
-        detail: "A command-line tool for Mozia. Its distribution is still being finalized.",
+        detail: "A command-line tool for Mozia, on npm as mozia-cli.",
       },
     ],
   },

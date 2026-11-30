@@ -31,11 +31,15 @@ check 'dead docs host (Pages not deployed)'          'mozia-platform\.github\.io
 check 'wrong Core repository (Mozia-Platform/mozia)' 'github\.com/Mozia-Platform/mozia([^-A-Za-z0-9_.]|\.git|$)'
 check 'unresolvable Android coordinates'             'io\.mozia:android:'
 check 'unresolvable SwiftPM version'                 'from: *"0\.1\.0"'
+check 'CLI described as unpublished (0.2.0 is on npm)' 'command-line tool for Mozia\. Its distribution'
+check 'native SDKs described as unreleased (1.0.0 is published)' 'still being finalized|nothing to install from a registry'
+check 'provisional Android group (published as io.github.mozia-platform)' 'io\.mozia:mozia-android'
 check 'records.* with a quoted collection name'      'records\.(create|query|get|update|patch|delete)\([^,]+, *['"'"'"`]'
 check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Functions"|Push Notifications", description'
 check 'superseded site or docs domain'               'mozia\.imokhles\.com|docs\.mozia\.'
 check 'docs linked on GitHub instead of /docs/'      'github\.com/Mozia-Platform/mozia-docs/(blob|tree)/'
 check 'invented ratings, reviews or user counts'     'aggregateRating|"Review"|ratingValue|reviewCount'
+check 'ambiguous "Mozia 1.x" (say Mozia Platform or Mozia Core)' 'Mozia 1\.[0-9]'
 
 if [[ "$fail" -ne 0 ]]; then
   echo "check-claims: FAILED"
