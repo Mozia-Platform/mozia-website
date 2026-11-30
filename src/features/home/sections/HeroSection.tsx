@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/features/shared/components/Container";
 import { siteConfig } from "@/lib/config";
 
-// Matches the @mozia/js 0.3.0 API on npm. Only a public client key belongs in client code.
+// Matches the @mozia/js 0.4.0 API (publishing at launch). Only a public client key belongs in client code.
 const sdkSnippet = `import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
@@ -73,7 +73,7 @@ export function HeroSection() {
             <CodeBlock
               code={sdkSnippet}
               lang="js"
-              title="app.ts · @mozia/js 0.3.0"
+              title="app.ts · @mozia/js 0.4.0"
               copyLabel="the JavaScript SDK example"
               className="rounded-xl border-[#2b3f6b] shadow-[0_8px_24px_rgb(0_0_0/0.35)]"
             />

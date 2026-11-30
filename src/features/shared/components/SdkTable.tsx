@@ -12,23 +12,24 @@ const sdks: {
   version?: string;
   install?: string;
 }[] = [
-  { name: "JavaScript", pkg: "@mozia/js", npm: siteConfig.npm.js, status: "npm", version: "0.3.0" },
-  { name: "React Native", pkg: "@mozia/react-native", npm: siteConfig.npm.reactNative, status: "npm", version: "0.2.0" },
-  { name: "Flutter", pkg: "mozia_flutter", npm: siteConfig.registries.flutter, status: "registry", registry: "pub.dev", version: "1.0.0", install: "flutter pub add mozia_flutter" },
-  { name: "iOS (Swift)", pkg: "Mozia-Platform/mozia-ios", npm: siteConfig.registries.ios, status: "registry", registry: "SwiftPM", version: "1.0.0", install: "from: \"1.0.0\" (Swift Package Manager)" },
-  { name: "Android (Kotlin)", pkg: "io.github.mozia-platform:mozia-android", npm: siteConfig.registries.android, status: "registry", registry: "Maven Central", version: "1.0.0", install: "io.github.mozia-platform:mozia-android:1.0.0" },
+  { name: "JavaScript", pkg: "@mozia/js", npm: siteConfig.npm.js, status: "npm", version: "0.4.0" },
+  { name: "React Native", pkg: "@mozia/react-native", npm: siteConfig.npm.reactNative, status: "npm", version: "0.3.0" },
+  { name: "Flutter", pkg: "mozia_flutter", npm: siteConfig.registries.flutter, status: "registry", registry: "pub.dev", version: "1.1.0", install: "flutter pub add mozia_flutter" },
+  { name: "iOS (Swift)", pkg: "Mozia-Platform/mozia-ios", npm: siteConfig.registries.ios, status: "registry", registry: "SwiftPM", version: "1.1.0", install: "from: \"1.1.0\" (Swift Package Manager)" },
+  { name: "Android (Kotlin)", pkg: "io.github.mozia-platform:mozia-android", npm: siteConfig.registries.android, status: "registry", registry: "Maven Central", version: "1.1.0", install: "io.github.mozia-platform:mozia-android:1.1.0" },
   { name: "CLI", pkg: "mozia-cli", npm: siteConfig.npm.cli, status: "npm", version: "0.2.0", install: "npm install -g mozia-cli" },
   { name: "REST API", status: "rest" },
 ];
 
 export function SdkTable() {
   return (
-    <div
-      className="overflow-x-auto rounded-lg border border-line bg-surface"
-      role="region"
-      aria-label="SDK availability"
-      tabIndex={0}
-    >
+    <div>
+      <div
+        className="overflow-x-auto rounded-lg border border-line bg-surface"
+        role="region"
+        aria-label="SDK availability"
+        tabIndex={0}
+      >
       <table className="w-full min-w-[40rem] text-left text-[0.9375rem]">
         <thead>
           <tr className="border-b border-line bg-bg-alt text-sm text-ink-2">
@@ -62,10 +63,12 @@ export function SdkTable() {
                 )}
               </th>
               <td className="px-4 py-3">
-                {sdk.status === "npm" && <Status tone="available">{sdk.version} on npm</Status>}
+                {sdk.status === "npm" && (
+                  <Status tone="beta">{sdk.version} — publishing to npm at launch</Status>
+                )}
                 {sdk.status === "registry" && (
-                  <Status tone="available">
-                    {sdk.version} on {sdk.registry}
+                  <Status tone="beta">
+                    {sdk.version} — publishing to {sdk.registry} at launch
                   </Status>
                 )}
                 {sdk.status === "pending" && (
@@ -85,7 +88,12 @@ export function SdkTable() {
             </tr>
           ))}
         </tbody>
-      </table>
+        </table>
+      </div>
+      <p className="mt-3 text-[0.8125rem] text-ink-3">
+        Android 1.0.0 → 1.1.0 is a minor bump that fixes the record-receipt NPE; review binary
+        compatibility before release.
+      </p>
     </div>
   );
 }

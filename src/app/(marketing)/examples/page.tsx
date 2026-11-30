@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Examples",
   description:
-    "Example data models for Mozia Core 1.1: the collections, access rules and realtime queries you would set up for a blog, a chat app, a store and more.",
+    "Example data models for Mozia Core 1.2: the collections, access rules and realtime queries you would set up for a blog, a chat app, a store and more.",
   path: "/examples/",
 });
 
@@ -32,7 +32,7 @@ const examples = [
   },
   {
     title: "Catalog and orders",
-    description: "Products, carts and orders. Payment processing is not part of Core 1.1.",
+    description: "Products, carts and orders. Payment processing is not part of Core 1.2.",
     collections: ["products", "cart_items", "orders"],
     access: "Products are readable by every app user; each order is readable only by the user who placed it.",
     realtime: "Order status changes",
@@ -52,7 +52,7 @@ export default function ExamplesPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Examples", path: "/examples/" }])} />
       <PageHeader title="Examples">
         <p>
-          Data models that fit Mozia Core 1.1: the collections you would create and the access
+          Data models that fit Mozia Core 1.2: the collections you would create and the access
           you would grant. They are illustrations, not published sample apps.
         </p>
       </PageHeader>
