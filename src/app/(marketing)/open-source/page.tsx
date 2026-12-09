@@ -97,10 +97,10 @@ export default function OpenSourcePage() {
               SDKs and tools
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              <strong className="text-ink-1">Mozia Core 1.2.0</strong> is the current release.
-              Published alongside it: the CLI 0.2.0, <code>@mozia/js</code> 0.4.0,{" "}
-              <code>@mozia/react-native</code> 0.3.0 and the Flutter, iOS and Android SDKs 1.1.0.
-              Each component keeps its own version.{" "}
+              <strong className="text-ink-1">Mozia Core 1.3.0</strong> is the current release, adding
+              push notifications (BETA) and first-class MySQL and MariaDB support. Published alongside it:
+              the CLI 0.3.0, <code>@mozia/js</code> 0.5.0, <code>@mozia/react-native</code> 0.4.0, and the
+              Flutter, iOS and Android SDKs 1.2.0. Each component keeps its own version.{" "}
               <a href={siteConfig.docs.platformReleases} className="mz-link">
                 Platform releases
               </a>

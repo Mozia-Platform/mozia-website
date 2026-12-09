@@ -13,12 +13,12 @@ const sdks: {
   version?: string;
   install?: string;
 }[] = [
-  { name: "JavaScript", pkg: "@mozia/js", npm: siteConfig.npm.js, status: "npm", version: "0.4.0" },
-  { name: "React Native", pkg: "@mozia/react-native", npm: siteConfig.npm.reactNative, status: "npm", version: "0.3.0" },
-  { name: "Flutter", pkg: "mozia_flutter", npm: siteConfig.registries.flutter, status: "registry", registry: "pub.dev", version: "1.1.0", install: "flutter pub add mozia_flutter" },
-  { name: "iOS (Swift)", pkg: "Mozia-Platform/mozia-ios", npm: siteConfig.registries.ios, status: "registry", registry: "SwiftPM", version: "1.1.0", install: "from: \"1.1.0\" (Swift Package Manager)" },
-  { name: "Android (Kotlin)", pkg: "io.github.mozia-platform:mozia-android", npm: siteConfig.registries.android, status: "registry", registry: "Maven Central", version: "1.1.0", install: "io.github.mozia-platform:mozia-android:1.1.0" },
-  { name: "CLI", pkg: "mozia-cli", npm: siteConfig.npm.cli, status: "npm", version: "0.2.0", install: "npm install -g mozia-cli" },
+  { name: "JavaScript", pkg: "@mozia/js", npm: siteConfig.npm.js, status: "npm", version: "0.5.0" },
+  { name: "React Native", pkg: "@mozia/react-native", npm: siteConfig.npm.reactNative, status: "npm", version: "0.4.0" },
+  { name: "Flutter", pkg: "mozia_flutter", npm: siteConfig.registries.flutter, status: "registry", registry: "pub.dev", version: "1.2.0", install: "flutter pub add mozia_flutter" },
+  { name: "iOS (Swift)", pkg: "Mozia-Platform/mozia-ios", npm: siteConfig.registries.ios, status: "registry", registry: "SwiftPM", version: "1.2.0", install: "from: \"1.2.0\" (Swift Package Manager)" },
+  { name: "Android (Kotlin)", pkg: "io.github.mozia-platform:mozia-android", npm: siteConfig.registries.android, status: "registry", registry: "Maven Central", version: "1.2.0", install: "io.github.mozia-platform:mozia-android:1.2.0" },
+  { name: "CLI", pkg: "mozia-cli", npm: siteConfig.npm.cli, status: "npm", version: "0.3.0", install: "npm install -g mozia-cli" },
   { name: "REST API", status: "rest" },
 ];
 
