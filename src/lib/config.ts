@@ -14,7 +14,7 @@ export const siteConfig = {
   name: "Mozia",
   tagline: "Your Backend. Your Database. Your Hosting.",
   description:
-    "Mozia is an open-source, self-hosted Backend-as-a-Service built on Laravel and PostgreSQL: apps, collections, typed records, authentication, file storage and a REST API on infrastructure you control.",
+    "Mozia is an open-source, self-hosted Backend-as-a-Service built on Laravel: apps, collections, typed records, authentication, file storage and a REST API — on your own server and your own PostgreSQL, MySQL or MariaDB.",
   owner: "Mokhlas Hussein",
   contactEmail: "contact@imokhles.com",
   maintenanceEta: "Back in a few hours",

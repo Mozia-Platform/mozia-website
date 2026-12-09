@@ -100,7 +100,7 @@ export function GetStartedSection() {
           </div>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-[0.9375rem]">
             <dt className="font-semibold text-ink-1">You need</dt>
-            <dd className="text-ink-2">Docker (or PHP 8.2+), PostgreSQL 16</dd>
+            <dd className="text-ink-2">Docker (or PHP 8.2+) and PostgreSQL, MySQL or MariaDB</dd>
             <dt className="font-semibold text-ink-1">Optional</dt>
             <dd className="text-ink-2">Redis, S3-compatible storage, Laravel Reverb for realtime</dd>
           </dl>

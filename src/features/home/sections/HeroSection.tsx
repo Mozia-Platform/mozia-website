@@ -48,8 +48,9 @@ export function HeroSection() {
               <span className="block">Your Hosting.</span>
             </h1>
             <p className="t-lede mt-7 max-w-[36rem] text-ink-2">
-              Build powerful applications with an open-source Backend-as-a-Service. Manage your
-              data, authentication, APIs, and more — on infrastructure you control.
+              An open-source backend for your apps: collections and typed records,
+              authentication, file storage and a REST API — running on your own server and your
+              own PostgreSQL, MySQL or MariaDB.
             </p>
             <p className="mt-4 text-[0.9375rem] font-semibold text-ink-1">
               Self-host with Mozia Core. Mozia Cloud is coming soon.
