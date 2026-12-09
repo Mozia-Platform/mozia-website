@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl, siteConfig, sourceIsPublic } from "@/lib/config";
+import { releaseManifest } from "@/lib/release-manifest";
 
 // Metadata and structured data for the marketing pages. Every value here is something the
 // site can back up: no ratings, reviews, user counts or prices beyond "free".
@@ -80,7 +81,7 @@ export function softwareJsonLd() {
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "Backend-as-a-Service",
     operatingSystem: "Linux (Docker), or any OS with PHP 8.2+ and PostgreSQL 16",
-    softwareVersion: "1.3.0",
+    softwareVersion: releaseManifest.core.version,
     description: siteConfig.description,
     url: absoluteUrl("/"),
     license: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -99,7 +100,7 @@ export function sourceCodeJsonLd() {
     programmingLanguage: ["PHP", "TypeScript"],
     runtimePlatform: "PHP 8.2+",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
-    version: "1.3.0",
+    version: releaseManifest.core.version,
     publisher: { "@id": organizationId },
   };
 }

@@ -5,6 +5,10 @@
 // Launch switch: every Mozia repository is private until public launch. While
 // `launch.sourcePublic` is false, nothing on the site may present GitHub source as
 // reachable: those mentions render as plain text (see LaunchLink). Flip it at launch.
+import { releaseManifest } from "@/lib/release-manifest";
+
+const coreRepoUrl = `https://github.com/${releaseManifest.core.repo}`;
+
 export const siteConfig = {
   url: "https://mozia.zossia.com",
   name: "Mozia",
@@ -39,9 +43,10 @@ export const siteConfig = {
     platformReleases: "/docs/guide/compatibility#mozia-platform-releases",
   },
   // GitHub source. Rendered as links only when launch.sourcePublic is true.
+  // The current-release tag comes from the release manifest (single source of truth).
   links: {
-    github: "https://github.com/Mozia-Platform/mozia-core",
-    release: "https://github.com/Mozia-Platform/mozia-core/releases/tag/v1.3.0",
+    github: coreRepoUrl,
+    release: `${coreRepoUrl}/releases/tag/${releaseManifest.core.tag}`,
   },
   // Public npm pages: reachable now, independent of the launch switch.
   npm: {
@@ -49,13 +54,13 @@ export const siteConfig = {
     js: "https://www.npmjs.com/package/@mozia/js",
     reactNative: "https://www.npmjs.com/package/@mozia/react-native",
   },
-  // Native SDK registry pages: set only once each 1.1.0 is verified on its registry.
+  // Native SDK registry pages: each points at the package's published listing.
   registries: {
     flutter: "https://pub.dev/packages/mozia_flutter",
     ios: "https://github.com/Mozia-Platform/mozia-ios",
     android: "https://central.sonatype.com/artifact/io.github.mozia-platform/mozia-android",
   },
-  coreCloneUrl: "https://github.com/Mozia-Platform/mozia-core.git",
+  coreCloneUrl: `${coreRepoUrl}.git`,
 } as const;
 
 export const sourceIsPublic: boolean = siteConfig.launch.sourcePublic;
