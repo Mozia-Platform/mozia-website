@@ -5,7 +5,10 @@ import { PageHeader } from "@/features/shared/components/PageHeader";
 import { SdkTable } from "@/features/shared/components/SdkTable";
 import { JsonLd } from "@/features/shared/components/JsonLd";
 import { siteConfig, sourceIsPublic } from "@/lib/config";
+import { releaseManifest } from "@/lib/release-manifest";
 import { breadcrumbJsonLd, pageMetadata, sourceCodeJsonLd } from "@/lib/seo";
+
+const { core, cli, sdks } = releaseManifest;
 
 export const metadata: Metadata = pageMetadata({
   title: "Open source",
@@ -97,10 +100,12 @@ export default function OpenSourcePage() {
               SDKs and tools
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              <strong className="text-ink-1">Mozia Core 1.3.0</strong> is the current release, adding
-              push notifications (BETA) and first-class MySQL and MariaDB support. Published alongside it:
-              the CLI 0.3.0, <code>@mozia/js</code> 0.5.0, <code>@mozia/react-native</code> 0.4.0, and the
-              Flutter, iOS and Android SDKs 1.2.0. Each component keeps its own version.{" "}
+              <strong className="text-ink-1">Mozia Core {core.version}</strong> is the current
+              release, adding push notifications (BETA) and first-class MySQL and MariaDB support.
+              Published alongside it: the CLI {cli.version}, <code>@mozia/js</code>{" "}
+              {sdks.javascript.version}, <code>@mozia/react-native</code> {sdks.reactNative.version},
+              and the Flutter, iOS and Android SDKs {sdks.ios.version}. Each component keeps its own
+              version.{" "}
               <a href={siteConfig.docs.platformReleases} className="mz-link">
                 Platform releases
               </a>
@@ -108,12 +113,13 @@ export default function OpenSourcePage() {
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
               The JavaScript and React Native SDKs and the CLI are on npm, the Flutter SDK on
               pub.dev, the Android SDK on Maven Central, and the iOS SDK installs with Swift
-              Package Manager from its <code>1.1.0</code> tag. The REST API works with any HTTP
-              client. The source repositories open at public launch.
+              Package Manager from its <code>{sdks.ios.version}</code> tag. The REST API works with
+              any HTTP client. The source repositories open at public launch.
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              Push and Cloud Code are not in Core 1.2 and need a server key, so the client SDKs
-              refuse them locally with <code>CLIENT_UNSUPPORTED</code>.
+              Push notifications are BETA and disabled by default. Sending a push and Cloud Code
+              both need a server key, so the client SDKs refuse them locally with{" "}
+              <code>CLIENT_UNSUPPORTED</code>.
             </p>
           </div>
           <SdkTable />

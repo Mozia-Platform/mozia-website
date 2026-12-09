@@ -1,9 +1,12 @@
 import { Status } from "@/components/ui/status";
 import { siteConfig } from "@/lib/config";
+import { releaseManifest } from "@/lib/release-manifest";
 
 // SDK availability, matched to the registries (npm, pub.dev, the SwiftPM tag, Maven Central).
 // All are published and installable now; the source repositories open at public launch.
-// Source: mozia-docs sdks/index.md.
+// Versions come from the release manifest (single source of truth); Source: mozia-docs
+// sdks/index.md.
+const { sdks: m, cli, core } = releaseManifest;
 const sdks: {
   name: string;
   pkg?: string;
@@ -13,12 +16,12 @@ const sdks: {
   version?: string;
   install?: string;
 }[] = [
-  { name: "JavaScript", pkg: "@mozia/js", npm: siteConfig.npm.js, status: "npm", version: "0.5.0" },
-  { name: "React Native", pkg: "@mozia/react-native", npm: siteConfig.npm.reactNative, status: "npm", version: "0.4.0" },
-  { name: "Flutter", pkg: "mozia_flutter", npm: siteConfig.registries.flutter, status: "registry", registry: "pub.dev", version: "1.2.0", install: "flutter pub add mozia_flutter" },
-  { name: "iOS (Swift)", pkg: "Mozia-Platform/mozia-ios", npm: siteConfig.registries.ios, status: "registry", registry: "SwiftPM", version: "1.2.0", install: "from: \"1.2.0\" (Swift Package Manager)" },
-  { name: "Android (Kotlin)", pkg: "io.github.mozia-platform:mozia-android", npm: siteConfig.registries.android, status: "registry", registry: "Maven Central", version: "1.2.0", install: "io.github.mozia-platform:mozia-android:1.2.0" },
-  { name: "CLI", pkg: "mozia-cli", npm: siteConfig.npm.cli, status: "npm", version: "0.3.0", install: "npm install -g mozia-cli" },
+  { name: "JavaScript", pkg: m.javascript.name, npm: siteConfig.npm.js, status: "npm", version: m.javascript.version },
+  { name: "React Native", pkg: m.reactNative.name, npm: siteConfig.npm.reactNative, status: "npm", version: m.reactNative.version },
+  { name: "Flutter", pkg: m.flutter.name, npm: siteConfig.registries.flutter, status: "registry", registry: m.flutter.registry, version: m.flutter.version, install: `flutter pub add ${m.flutter.name}` },
+  { name: "iOS (Swift)", pkg: "Mozia-Platform/mozia-ios", npm: siteConfig.registries.ios, status: "registry", registry: m.ios.registry, version: m.ios.version, install: `from: "${m.ios.version}" (Swift Package Manager)` },
+  { name: "Android (Kotlin)", pkg: m.android.name, npm: siteConfig.registries.android, status: "registry", registry: m.android.registry, version: m.android.version, install: `${m.android.name}:${m.android.version}` },
+  { name: "CLI", pkg: cli.name, npm: siteConfig.npm.cli, status: "npm", version: cli.version, install: `npm install -g ${cli.name}` },
   { name: "REST API", status: "rest" },
 ];
 
@@ -92,8 +95,7 @@ export function SdkTable() {
         </table>
       </div>
       <p className="mt-3 text-[0.8125rem] text-ink-3">
-        Android 1.1.0 fixes a record-receipt null-pointer error. It is a source-compatible
-        update; re-resolve dependencies and rebuild to pick it up.
+        Each client keeps its own version and targets the same Mozia Core {core.version} REST API.
       </p>
     </div>
   );

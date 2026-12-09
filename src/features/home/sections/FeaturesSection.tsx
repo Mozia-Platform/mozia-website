@@ -1,6 +1,9 @@
 import { Database, LayoutDashboard, LockKeyhole, Upload, type LucideIcon } from "lucide-react";
 import { Status } from "@/components/ui/status";
 import { Container } from "@/features/shared/components/Container";
+import { releaseManifest } from "@/lib/release-manifest";
+
+const coreVersion = releaseManifest.core.version;
 
 // What Mozia Core 1.3.0 ships. Source: mozia-docs guide/features.md.
 const groups: {
@@ -97,7 +100,7 @@ export function FeaturesSection() {
       <Container>
         <div className="max-w-[44rem]">
           <h2 id="features-title" className="t-h2 text-ink-1">
-            What&apos;s in Mozia Core 1.2
+            What&apos;s in Mozia Core {coreVersion}
           </h2>
           <p className="t-lede mt-4 text-ink-2">
             The pieces most apps need on day one, behind one REST API, running on a server you
@@ -126,30 +129,45 @@ export function FeaturesSection() {
 
         <div className="mt-14 grid overflow-hidden rounded-lg border border-line bg-surface md:grid-cols-2 lg:mt-16">
           <div className="p-6 sm:p-7">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h3 className="text-base font-bold text-ink-1">Realtime LiveQuery</h3>
-              <Status tone="beta">Beta</Status>
-            </div>
-            <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
-              Subscribe to query results and receive changes as they happen. It needs a
-              Pusher-protocol server such as Laravel Reverb; without one, Core reports realtime
-              as unavailable. Delivery is best effort, so reload from the API after a reconnect.
-            </p>
+            <h3 className="text-base font-bold text-ink-1">In beta</h3>
+            <ul className="mt-4 space-y-5">
+              <li>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h4 className="font-semibold text-ink-1">Realtime LiveQuery</h4>
+                  <Status tone="beta">Beta</Status>
+                </div>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">
+                  Subscribe to query results and receive changes as they happen. It needs a
+                  Pusher-protocol server such as Laravel Reverb; without one, Core reports realtime
+                  as unavailable. Delivery is best effort, so reload from the API after a reconnect.
+                </p>
+              </li>
+              <li>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h4 className="font-semibold text-ink-1">Push notifications</h4>
+                  <Status tone="beta">Beta</Status>
+                </div>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">
+                  New in Core {coreVersion} and disabled by default. Sending requires a push
+                  provider and a server key, so it runs from your server, not the client SDKs.
+                </p>
+              </li>
+            </ul>
           </div>
           <div className="border-t border-line p-6 sm:p-7 md:border-t-0 md:border-l">
-            <h3 className="text-base font-bold text-ink-1">Not in Core 1.2</h3>
+            <h3 className="text-base font-bold text-ink-1">Not in Core {coreVersion}</h3>
             <ul className="mt-3 space-y-3">
               <li className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[0.9375rem] text-ink-1">Push notifications</span>
-                <Status tone="excluded">Not included in Core 1.2</Status>
+                <span className="text-[0.9375rem] text-ink-1">Cloud Code (functions and hooks)</span>
+                <Status tone="excluded">Planned</Status>
               </li>
               <li className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[0.9375rem] text-ink-1">Cloud Code (functions and hooks)</span>
-                <Status tone="excluded">Not included in Core 1.2</Status>
+                <span className="text-[0.9375rem] text-ink-1">Webhooks</span>
+                <Status tone="excluded">Planned</Status>
               </li>
             </ul>
             <p className="mt-3 text-[0.8125rem] text-ink-3">
-              The API refuses both, and the client SDKs refuse them locally.
+              The API refuses Cloud Code, and the client SDKs refuse it locally.
             </p>
           </div>
         </div>
