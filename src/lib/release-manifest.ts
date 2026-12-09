@@ -22,7 +22,7 @@ export const releaseManifest = {
   sdks: {
     javascript: { name: "@mozia/js", version: "0.5.0", registry: "npm" },
     reactNative: { name: "@mozia/react-native", version: "0.4.0", registry: "npm" },
-    flutter: { name: "mozia_flutter", version: "1.2.0", registry: "pub.dev" },
+    flutter: { name: "mozia_flutter", version: "1.2.1", registry: "pub.dev" },
     ios: { name: "mozia-ios", version: "1.2.0", registry: "SwiftPM" },
     android: {
       name: "io.github.mozia-platform:mozia-android",

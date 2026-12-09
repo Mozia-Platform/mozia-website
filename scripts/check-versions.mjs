@@ -15,7 +15,7 @@
 //   1. "(Mozia )Core X.Y[.Z]" in prose must match the manifest Core major.minor,
 //      unless the line is clearly a migration-source / changelog reference.
 //   2. A published package name followed by a version ("@mozia/js 0.5.0",
-//      "mozia-cli 0.3.0", "mozia_flutter 1.2.0", ...) must match the manifest version.
+//      "mozia-cli 0.3.0", "mozia_flutter 1.2.1", ...) must match the manifest version.
 //
 // Usage:
 //   node scripts/check-versions.mjs [path ...]   (default: src + README.md)

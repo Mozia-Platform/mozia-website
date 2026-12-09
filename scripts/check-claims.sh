@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fails when the site repeats a claim that contradicts the released Mozia Core 1.3.0 set
-# (Core 1.3.0; @mozia/js 0.5.0, @mozia/react-native 0.4.0, Flutter/iOS/Android 1.2.0, mozia-cli
-# 0.3.0) or invents a fact. These versions are published on their registries; the source
+# (Core 1.3.0; @mozia/js 0.5.0, @mozia/react-native 0.4.0, Flutter 1.2.1, iOS/Android 1.2.0,
+# mozia-cli 0.3.0) or invents a fact. These versions are published on their registries; the source
 # repositories open at public launch. Current versions are governed by
 # src/lib/release-manifest.ts and enforced by scripts/check-versions.mjs.
 # Each rule is a pattern that must not appear in the site source or README.

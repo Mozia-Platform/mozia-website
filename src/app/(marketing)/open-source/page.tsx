@@ -104,8 +104,8 @@ export default function OpenSourcePage() {
               release, adding push notifications (BETA) and first-class MySQL and MariaDB support.
               Published alongside it: the CLI {cli.version}, <code>@mozia/js</code>{" "}
               {sdks.javascript.version}, <code>@mozia/react-native</code> {sdks.reactNative.version},
-              and the Flutter, iOS and Android SDKs {sdks.ios.version}. Each component keeps its own
-              version.{" "}
+              the Flutter SDK {sdks.flutter.version}, and the iOS and Android SDKs {sdks.ios.version}.
+              Each component keeps its own version.{" "}
               <a href={siteConfig.docs.platformReleases} className="mz-link">
                 Platform releases
               </a>
