@@ -10,17 +10,17 @@
 // runtimes (PHP, database engines), migration-source versions, and historical or
 // changelog references.
 export const releaseManifest = {
-  asOf: "2026-12-09",
+  asOf: "2026-12-17",
   core: {
-    version: "1.3.0",
-    sha: "812de9e",
+    version: "1.4.0",
+    sha: "70e9e2c",
     repo: "Mozia-Platform/mozia-core",
     // The git tag the Quick Start clones and the release page links to.
-    tag: "v1.3.0",
+    tag: "v1.4.0",
   },
-  cli: { name: "mozia-cli", version: "0.3.0", registry: "npm" },
+  cli: { name: "mozia-cli", version: "0.4.0", registry: "npm" },
   sdks: {
-    javascript: { name: "@mozia/js", version: "0.5.0", registry: "npm" },
+    javascript: { name: "@mozia/js", version: "0.6.0", registry: "npm" },
     reactNative: { name: "@mozia/react-native", version: "0.4.0", registry: "npm" },
     flutter: { name: "mozia_flutter", version: "1.2.1", registry: "pub.dev" },
     ios: { name: "mozia-ios", version: "1.2.0", registry: "SwiftPM" },
@@ -37,7 +37,7 @@ export const releaseManifest = {
     databases: ["PostgreSQL 16", "MySQL 8.4", "MariaDB 10.11", "MariaDB 11.4"],
     php: ["8.2", "8.4"],
     matrixCells: 8,
-    upgradeFrom: "1.2.0",
+    upgradeFrom: "1.3.0",
     rollback: "destructive",
   },
   // Feature availability. "beta" ships but is disabled by default; "planned" is not in
@@ -46,7 +46,7 @@ export const releaseManifest = {
     push: "beta",
     realtime: "beta",
     search: "available-limited",
-    webhooks: "planned",
+    webhooks: "beta",
     lifecycleHooks: "planned",
     cloudFunctions: "planned",
     cloud: "planned",
@@ -55,7 +55,7 @@ export const releaseManifest = {
 
 export type ReleaseManifest = typeof releaseManifest;
 
-/** A short human label for an SDK/CLI entry, e.g. "@mozia/js 0.5.0". */
+/** A short human label for an SDK/CLI entry, e.g. "@mozia/js 0.6.0". */
 export function pkgLabel(entry: { name: string; version: string }): string {
   return `${entry.name} ${entry.version}`;
 }
