@@ -10,17 +10,17 @@
 // runtimes (PHP, database engines), migration-source versions, and historical or
 // changelog references.
 export const releaseManifest = {
-  asOf: "2026-12-18",
+  asOf: "2026-12-19",
   core: {
-    version: "1.5.0",
-    sha: "0f43360",
+    version: "1.6.0",
+    sha: "4bd6539",
     repo: "Mozia-Platform/mozia-core",
     // The git tag the Quick Start clones and the release page links to.
-    tag: "v1.5.0",
+    tag: "v1.6.0",
   },
-  cli: { name: "mozia-cli", version: "0.5.0", registry: "npm" },
+  cli: { name: "mozia-cli", version: "0.6.0", registry: "npm" },
   sdks: {
-    javascript: { name: "@mozia/js", version: "0.7.0", registry: "npm" },
+    javascript: { name: "@mozia/js", version: "0.8.0", registry: "npm" },
     reactNative: { name: "@mozia/react-native", version: "0.4.0", registry: "npm" },
     flutter: { name: "mozia_flutter", version: "1.2.1", registry: "pub.dev" },
     ios: { name: "mozia-ios", version: "1.2.0", registry: "SwiftPM" },
@@ -48,6 +48,7 @@ export const releaseManifest = {
     search: "available-limited",
     webhooks: "beta",
     lifecycleHooks: "beta",
+    functions: "beta",
     cloudFunctions: "planned",
     cloud: "planned",
   },
@@ -55,7 +56,7 @@ export const releaseManifest = {
 
 export type ReleaseManifest = typeof releaseManifest;
 
-/** A short human label for an SDK/CLI entry, e.g. "@mozia/js 0.7.0". */
+/** A short human label for an SDK/CLI entry, e.g. "@mozia/js 0.8.0". */
 export function pkgLabel(entry: { name: string; version: string }): string {
   return `${entry.name} ${entry.version}`;
 }
