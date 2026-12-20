@@ -23,7 +23,7 @@ docker build --file Dockerfile --tag mozia-core:local .`,
   },
   {
     title: "Start PostgreSQL 16",
-    body: "Core 1.4.0 supports PostgreSQL 16, MySQL 8.4 and MariaDB 10.11 and 11.4 (each qualified on PHP 8.2 and 8.4). Redis and S3-compatible storage are optional; a file cache and local disk work without them.",
+    body: "Core 1.6.0 supports PostgreSQL 16, MySQL 8.4 and MariaDB 10.11 and 11.4 (each qualified on PHP 8.2 and 8.4). Redis and S3-compatible storage are optional; a file cache and local disk work without them.",
     code: `docker network create mozia-net
 
 docker run -d --name mozia-pg --network mozia-net \\
