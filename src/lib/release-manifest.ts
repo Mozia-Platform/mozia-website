@@ -10,13 +10,13 @@
 // runtimes (PHP, database engines), migration-source versions, and historical or
 // changelog references.
 export const releaseManifest = {
-  asOf: "2026-12-19",
+  asOf: "2026-12-20",
   core: {
-    version: "1.6.1",
-    sha: "8a747c3",
+    version: "1.6.2",
+    sha: "02fa9e9",
     repo: "Mozia-Platform/mozia-core",
     // The git tag the Quick Start clones and the release page links to.
-    tag: "v1.6.1",
+    tag: "v1.6.2",
   },
   cli: { name: "mozia-cli", version: "0.6.0", registry: "npm" },
   sdks: {
