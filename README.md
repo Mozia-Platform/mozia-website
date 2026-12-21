@@ -10,8 +10,8 @@
 </p>
 
 This repository holds the public website for Mozia, served at **https://mozia.zossia.com**:
-the home page, pricing (Mozia Core and the upcoming Mozia Cloud), examples, open source,
-sponsorship and privacy. The documentation
+the home page, pricing (Mozia Core and the upcoming Mozia Cloud), examples, open source, roadmap,
+community, support, sponsorship and privacy. The documentation
 ([`Mozia-Platform/mozia-docs`](https://github.com/Mozia-Platform/mozia-docs)) is served on
 the same origin at **/docs/**, and `deploy/` ships both together. The product itself,
 Mozia Core, lives in [`Mozia-Platform/mozia-core`](https://github.com/Mozia-Platform/mozia-core).
@@ -49,7 +49,7 @@ docs are deployed next to it (or served by `deploy/assemble.sh` output).
 ```text
 src/
   app/
-    (marketing)/          # /, /pricing/, /examples/, /open-source/, /sponsor/, /privacy/
+    (marketing)/          # /, /pricing/, /examples/, /open-source/, /roadmap/, /community/, /support/, /sponsor/, /privacy/
     maintenance/          # served with a 503 while maintenance mode is on
     not-found.tsx         # exported as 404.html
     sitemap.ts            # sitemap.xml for the website's pages
@@ -76,6 +76,8 @@ All site-wide switches live in `siteConfig` in [`src/lib/config.ts`](src/lib/con
 |---|---|
 | `launch.sourcePublic` | While `false`, GitHub links render as plain text (`LaunchLink`, Navbar, Footer) with `launchNotice`. Set it to `true` only once `mozia-core` is public. |
 | `launch.sponsorUrl` | A verified, active sponsorship page. While empty, `/sponsor/` says sponsorship isn't open yet and shows no button. |
+| `launch.sponsorOneTimeUrl` | Optional separate channel for one-time support when the main platform is monthly-only. Needs `sponsorUrl`. Both URLs must be HTTPS links to GitHub Sponsors, Open Collective, Ko-fi, Liberapay or Polar, or the build fails. |
+| `launch.discussionsUrl` | Organization Discussions, once enabled. While empty, `/support/` and `/community/` show no Discussions link. |
 | `docs` | Same-origin documentation paths (`/docs/...`). |
 | `links`, `npm`, `coreCloneUrl` | GitHub and npm URLs. |
 | `measurement` | Set by `deploy/assemble.sh` from `MZ_GTM_ID` / `MZ_ADS`; never edit by hand. While empty, no analytics or advertising tag exists, and the Privacy page says so. |

@@ -23,6 +23,11 @@ export const siteConfig = {
     // A verified, active sponsorship page. Empty until one exists: the Sponsor page then
     // says that no funding channel is open yet, and no sponsor button is shown.
     sponsorUrl: "",
+    // Optional second channel for one-time support, when the main platform offers only
+    // monthly sponsorship. Empty means one-time support goes through sponsorUrl as well.
+    sponsorOneTimeUrl: "",
+    // Organization Discussions, once the owner has enabled them. Empty: no link is shown.
+    discussionsUrl: "",
   },
   launchNotice: "Source code opens at public launch.",
   // Public measurement IDs, set at build time by deploy/assemble.sh (the same values are
@@ -31,6 +36,17 @@ export const siteConfig = {
   measurement: {
     gtmId: process.env.NEXT_PUBLIC_MZ_GTM_ID ?? "",
     ads: process.env.NEXT_PUBLIC_MZ_ADS === "1",
+  },
+  // Community surfaces on GitHub. Rendered as links only when launch.sourcePublic is true.
+  community: {
+    issues: `${coreRepoUrl}/issues`,
+    newBug: `${coreRepoUrl}/issues/new?template=bug_report.yml`,
+    newFeature: `${coreRepoUrl}/issues/new?template=feature_request.yml`,
+    support: "https://github.com/Mozia-Platform/.github/blob/main/SUPPORT.md",
+    contributing: `${coreRepoUrl}/blob/main/CONTRIBUTING.md`,
+    security: `${coreRepoUrl}/blob/main/SECURITY.md`,
+    codeOfConduct: "https://github.com/Mozia-Platform/.github/blob/main/CODE_OF_CONDUCT.md",
+    org: "https://github.com/Mozia-Platform",
   },
   // Same-origin documentation paths.
   docs: {
@@ -65,7 +81,20 @@ export const siteConfig = {
 } as const;
 
 export const sourceIsPublic: boolean = siteConfig.launch.sourcePublic;
+// Sponsorship links may only point at a sponsorship platform over HTTPS. Anything else fails
+// the build rather than shipping an unverified payment link.
+const sponsorPlatform =
+  /^https:\/\/(github\.com\/sponsors\/|opencollective\.com\/|ko-fi\.com\/|liberapay\.com\/|polar\.sh\/)[A-Za-z0-9._-]+\/?$/;
+for (const url of [siteConfig.launch.sponsorUrl, siteConfig.launch.sponsorOneTimeUrl]) {
+  if (url && !sponsorPlatform.test(url)) throw new Error(`Not a sponsorship platform URL: ${url}`);
+}
+if (siteConfig.launch.sponsorOneTimeUrl && !siteConfig.launch.sponsorUrl) {
+  throw new Error("sponsorOneTimeUrl needs sponsorUrl: set the main sponsorship channel first");
+}
+
 export const sponsorIsActive: boolean = siteConfig.launch.sponsorUrl.length > 0;
+export const discussionsAreOpen: boolean =
+  sourceIsPublic && siteConfig.launch.discussionsUrl.startsWith("https://github.com/");
 export const analyticsIsActive: boolean = /^GTM-[A-Z0-9]{4,12}$/.test(siteConfig.measurement.gtmId);
 export const adsAreActive: boolean = analyticsIsActive && siteConfig.measurement.ads;
 

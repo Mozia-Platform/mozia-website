@@ -33,6 +33,28 @@ const terms = [
   "Sponsorship is optional. Every feature of Core is available to everyone.",
   "A sponsorship doesn't buy features, priority support, a service level or any other entitlement.",
   "Any sponsor benefit will be listed here before it is offered. None are offered today.",
+  "Sponsors are named publicly only with their permission. No sponsor is listed until one exists.",
+];
+
+// Both options point at the verified platform; a separate one-time channel is used only when
+// the main platform offers monthly sponsorship alone.
+const options = [
+  {
+    title: "Monthly",
+    detail: "A recurring amount you choose. It lets the maintainer plan releases and maintenance ahead.",
+    href: siteConfig.launch.sponsorUrl,
+    cta: "Sponsor monthly",
+    placement: "sponsor_monthly",
+    primary: true,
+  },
+  {
+    title: "One-time",
+    detail: "A single contribution, for a release you relied on or a bug that got fixed.",
+    href: siteConfig.launch.sponsorOneTimeUrl || siteConfig.launch.sponsorUrl,
+    cta: "Give once",
+    placement: "sponsor_one_time",
+    primary: false,
+  },
 ];
 
 export default function SponsorPage() {
@@ -53,24 +75,33 @@ export default function SponsorPage() {
               <h2 className="text-base font-bold text-ink-1">Become a sponsor</h2>
               <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
                 Payments are handled by the sponsorship platform. Mozia never sees your card or
-                bank details.
+                bank details, and you can stop a monthly sponsorship there at any time.
               </p>
-              <a
-                href={siteConfig.launch.sponsorUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${buttonVariants()} mt-5`}
-                data-mz-placement="sponsor_page"
-              >
-                Sponsor Mozia
-              </a>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {options.map((o) => (
+                  <div key={o.title} className="rounded-md border border-line p-5">
+                    <h3 className="font-semibold text-ink-1">{o.title}</h3>
+                    <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-2">{o.detail}</p>
+                    <a
+                      href={o.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${buttonVariants({ variant: o.primary ? "primary" : "secondary" })} mt-4`}
+                      data-mz-placement={o.placement}
+                    >
+                      {o.cta}
+                    </a>
+                  </div>
+                ))}
+              </div>
             </>
           ) : (
             <>
               <h2 className="text-base font-bold text-ink-1">Sponsorship isn&apos;t open yet</h2>
               <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
                 The sponsorship channel is being set up, and this page will link to it once it
-                is active. Organizations that want to support Mozia can write to{" "}
+                is active. It will offer monthly and one-time support. Organizations that want to
+                support Mozia can write to{" "}
                 <a href={`mailto:${siteConfig.contactEmail}`} className="mz-link">
                   {siteConfig.contactEmail}
                 </a>

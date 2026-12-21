@@ -42,6 +42,15 @@ export function Footer() {
             <a href={siteConfig.docs.home} className={linkClass}>
               Docs
             </a>
+            <Link href="/roadmap/" className={linkClass}>
+              Roadmap
+            </Link>
+            <Link href="/community/" className={linkClass}>
+              Community
+            </Link>
+            <Link href="/support/" className={linkClass}>
+              Support
+            </Link>
             <Link href="/sponsor/" className={linkClass}>
               Sponsor
             </Link>

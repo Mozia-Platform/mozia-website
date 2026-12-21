@@ -148,6 +148,7 @@
     if (path.indexOf("/docs/") === 0) return "docs";
     if (path === "/privacy/") return "legal";
     if (path === "/sponsor/") return "sponsor";
+    if (path === "/support/" || path === "/community/" || path === "/roadmap/") return "community";
     return "marketing";
   }
 

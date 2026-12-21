@@ -42,6 +42,9 @@ check 'push or cloud functions sold as a feature'    'FCM|APNS|title: "Cloud Fun
 check 'superseded site or docs domain'               'mozia\.imokhles\.com|docs\.mozia\.'
 check 'docs linked on GitHub instead of /docs/'      'github\.com/Mozia-Platform/mozia-docs/(blob|tree)/'
 check 'invented ratings, reviews or user counts'     'aggregateRating|"Review"|ratingValue|reviewCount'
+check 'promised support response time (help is best-effort)' 'within [0-9]+ (hours?|days?|business)|[0-9]+ ?h(ours?)? (response|SLA)'
+check 'paid or priority support that does not exist' '(priority|premium) support (for|included|plan|tier|with)|paid support (tier|for sponsors)'
+check 'sponsor names or counts before any sponsor exists' 'sponsorCount|our sponsors include|[0-9]+ sponsors'
 check 'ambiguous "Mozia 1.x" (say Mozia Platform or Mozia Core)' 'Mozia 1\.[0-9]'
 
 if [[ "$fail" -ne 0 ]]; then
