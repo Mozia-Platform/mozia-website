@@ -5,7 +5,7 @@ import { releaseManifest } from "@/lib/release-manifest";
 
 const coreVersion = releaseManifest.core.version;
 
-// What Mozia Core 1.6.0 ships. Source: mozia-docs guide/features.md.
+// What Mozia Core 1.7.0 ships. Source: mozia-docs guide/features.md.
 const groups: {
   icon: LucideIcon;
   title: string;

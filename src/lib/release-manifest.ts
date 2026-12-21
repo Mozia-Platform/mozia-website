@@ -10,17 +10,17 @@
 // runtimes (PHP, database engines), migration-source versions, and historical or
 // changelog references.
 export const releaseManifest = {
-  asOf: "2026-12-20",
+  asOf: "2026-12-21",
   core: {
-    version: "1.6.2",
-    sha: "02fa9e9",
+    version: "1.7.0",
+    sha: "d50aa53",
     repo: "Mozia-Platform/mozia-core",
     // The git tag the Quick Start clones and the release page links to.
-    tag: "v1.6.2",
+    tag: "v1.7.0",
   },
-  cli: { name: "mozia-cli", version: "0.6.0", registry: "npm" },
+  cli: { name: "mozia-cli", version: "0.7.0", registry: "npm" },
   sdks: {
-    javascript: { name: "@mozia/js", version: "0.8.1", registry: "npm" },
+    javascript: { name: "@mozia/js", version: "0.9.0", registry: "npm" },
     reactNative: { name: "@mozia/react-native", version: "0.4.0", registry: "npm" },
     flutter: { name: "mozia_flutter", version: "1.2.1", registry: "pub.dev" },
     ios: { name: "mozia-ios", version: "1.2.0", registry: "SwiftPM" },
@@ -56,7 +56,7 @@ export const releaseManifest = {
 
 export type ReleaseManifest = typeof releaseManifest;
 
-/** A short human label for an SDK/CLI entry, e.g. "@mozia/js 0.8.1". */
+/** A short human label for an SDK/CLI entry, e.g. "@mozia/js 0.9.0". */
 export function pkgLabel(entry: { name: string; version: string }): string {
   return `${entry.name} ${entry.version}`;
 }
