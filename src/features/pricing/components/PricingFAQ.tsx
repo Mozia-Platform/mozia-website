@@ -16,7 +16,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "What do I need to run Mozia Core?",
-    a: "Docker to build and run the image, or PHP 8.2 or 8.4 without Docker, plus a database. Core 1.7.1 supports PostgreSQL 16, MySQL 8.4 and MariaDB 10.11 and 11.4. The 1.7.1 release was qualified on PostgreSQL 16 with PHP 8.2 and 8.4; MySQL 8.4 and MariaDB were qualified in earlier 1.x releases and not re-run for 1.7.1. Redis, S3-compatible storage and a Pusher-protocol server such as Laravel Reverb are optional. Reverb is needed only for realtime, which is in Beta. Push notifications are also in Beta (experimental).",
+    a: "Docker to build and run the image, or PHP 8.2 or 8.4 without Docker, plus a database. Core 1.7.1 supports PostgreSQL 16, MySQL 8.4 and MariaDB 10.11 and 11.4, on PHP 8.2 and 8.4. Redis, S3-compatible storage and a Pusher-protocol server such as Laravel Reverb are optional. Reverb is needed only for realtime, which is in Beta. Push notifications are also in Beta (experimental).",
   },
   {
     q: "Can I use Mozia Core commercially?",
