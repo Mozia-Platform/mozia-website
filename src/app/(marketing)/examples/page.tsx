@@ -25,6 +25,7 @@ const publishedApps = [
   { title: "Tasks — Android (Compose)", sdk: "mozia-android", level: "Build (compile); device run manual", tone: "available" as const },
   { title: "Secure Chat — Electron", sdk: "@mozia/js", level: "Runtime contract + build — BETA", tone: "beta" as const },
   { title: "Secure Chat — React Native", sdk: "@mozia/react-native", level: "Runtime contract + build — BETA", tone: "beta" as const },
+  { title: "Shared backend (provisioning)", sdk: "mozia-cli + @mozia/js", level: "Runtime (provisions the apps against local Core)", tone: "available" as const },
 ];
 
 // Illustrative data models behind the apps: the collections and access you would set up.

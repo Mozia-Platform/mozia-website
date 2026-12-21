@@ -101,7 +101,9 @@ export default function OpenSourcePage() {
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
               <strong className="text-ink-1">Mozia Core {core.version}</strong> is the current
-              release, adding push notifications (BETA) and first-class MySQL and MariaDB support.
+              release, introducing Advanced Record Authorization (per-collection{" "}
+              <code>access_policy</code>, BETA and opt-in). Earlier 1.x releases added Realtime,
+              Push, Webhooks, Lifecycle Hooks and the OSS Functions Runtime — all BETA.
               Published alongside it: the CLI {cli.version}, <code>@mozia/js</code>{" "}
               {sdks.javascript.version}, <code>@mozia/react-native</code> {sdks.reactNative.version},
               the Flutter SDK {sdks.flutter.version}, and the iOS and Android SDKs {sdks.ios.version}.
@@ -114,12 +116,14 @@ export default function OpenSourcePage() {
               The JavaScript and React Native SDKs and the CLI are on npm, the Flutter SDK on
               pub.dev, the Android SDK on Maven Central, and the iOS SDK installs with Swift
               Package Manager from its <code>{sdks.ios.version}</code> tag. The REST API works with
-              any HTTP client. The source repositories open at public launch.
+              any HTTP client. The source is on GitHub, including the runnable example apps.
             </p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-              Push notifications are BETA and disabled by default. Sending a push and Cloud Code
-              both need a server key, so the client SDKs refuse them locally with{" "}
-              <code>CLIENT_UNSUPPORTED</code>.
+              Push notifications are BETA and disabled by default; sending a push needs a server
+              key, so the client SDKs refuse it locally with <code>CLIENT_UNSUPPORTED</code>. The
+              external Lifecycle Hooks (1.5.0) and OSS Functions Runtime (1.6.0) ship in BETA; the
+              separate <em>legacy in-process Cloud Code</em> stays disabled and is refused by the
+              API and the SDKs.
             </p>
           </div>
           <SdkTable />

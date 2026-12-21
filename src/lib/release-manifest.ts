@@ -40,19 +40,36 @@ export const releaseManifest = {
     upgradeFrom: "1.4.0",
     rollback: "destructive",
   },
-  // Feature availability. "beta" ships but is disabled by default; "planned" is not in
-  // Core yet. The site must not advertise a "planned" feature as released.
+  // Feature maturity, kept SEPARATE from the current release version. Each entry tracks:
+  //   status      "stable" | "beta" | "available-limited" | "planned" | "disabled"
+  //   introduced  the Core version that FIRST shipped the feature (NOT the latest release)
+  //   note        a short availability/configuration requirement
+  // Rules enforced by scripts/check-versions.mjs:
+  //   - a feature with `introduced` set is RELEASED, so its status may never be "planned";
+  //   - `introduced` must be <= the current core.version;
+  //   - the set of features whose `introduced` === core.version must equal `newInRelease`
+  //     below — this stops a historical introduction version from being overwritten by the
+  //     latest release number, and stops a genuinely new feature from being mislabelled.
   features: {
-    push: "beta",
-    realtime: "beta",
-    search: "available-limited",
-    webhooks: "beta",
-    lifecycleHooks: "beta",
-    functions: "beta",
-    cloudFunctions: "planned",
-    cloud: "planned",
+    realtime: { label: "Realtime LiveQuery", status: "beta", introduced: "1.0.0", note: "Best-effort; needs a Pusher-protocol server (e.g. Reverb)." },
+    search: { label: "Search", status: "available-limited", introduced: "1.0.0", note: "Substring and limited regex; see Data." },
+    push: { label: "Push notifications", status: "beta", introduced: "1.3.0", note: "Disabled by default; server-side only (needs a provider + server key)." },
+    webhooks: { label: "Webhooks", status: "beta", introduced: "1.4.0", note: "Outbound HMAC-signed, SSRF-protected record-change delivery; at-least-once; server-side." },
+    lifecycleHooks: { label: "Lifecycle Hooks", status: "beta", introduced: "1.5.0", note: "External, event-driven HTTP hooks; after-hooks at-least-once." },
+    functions: { label: "OSS Functions Runtime", status: "beta", introduced: "1.6.0", note: "External/out-of-process (gVisor); disabled by default." },
+    advancedRecordAuth: { label: "Advanced Record Authorization", status: "beta", introduced: "1.7.0", note: "Per-collection access_policy; opt-in / off by default." },
+    // Legacy in-process Cloud Code is DISABLED (503 CLOUD_CODE_DISABLED) — NOT the same as the
+    // external Lifecycle Hooks (1.5.0) or the OSS Functions Runtime (1.6.0), which DO ship.
+    legacyCloudCode: { label: "Legacy in-process Cloud Code", status: "disabled", note: "Refused by the API and the client SDKs (503 CLOUD_CODE_DISABLED)." },
+    // Mozia Cloud is a SEPARATE planned hosted product, distinct from self-hosted Core.
+    cloud: { label: "Mozia Cloud", status: "planned", note: "Hosted Mozia; separate from self-hosted Core; coming soon." },
   },
+  // Features whose `introduced` equals the current release. The guard requires this to match
+  // exactly, so historical introduction versions can never be overwritten by the latest number.
+  newInRelease: ["advancedRecordAuth"],
 } as const;
+
+export type FeatureStatus = "stable" | "beta" | "available-limited" | "planned" | "disabled";
 
 export type ReleaseManifest = typeof releaseManifest;
 

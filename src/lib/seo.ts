@@ -80,7 +80,7 @@ export function softwareJsonLd() {
     name: "Mozia Core",
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "Backend-as-a-Service",
-    operatingSystem: "Linux (Docker), or any OS with PHP 8.2+ and PostgreSQL 16",
+    operatingSystem: "Linux (Docker), or any OS with PHP 8.2+ and PostgreSQL 16, MySQL 8.4 or MariaDB 10.11/11.4",
     softwareVersion: releaseManifest.core.version,
     description: siteConfig.description,
     url: absoluteUrl("/"),

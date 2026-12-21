@@ -5,6 +5,16 @@ import { releaseManifest } from "@/lib/release-manifest";
 
 const coreVersion = releaseManifest.core.version;
 
+// Rendered from the single-source manifest so the home page can never drift from it (the
+// reason Webhooks once showed "Planned" here while the manifest said beta). Beta features are
+// shown with the Core version that FIRST shipped them — never the latest release number.
+const F = releaseManifest.features;
+const betaFeatures = [F.realtime, F.push, F.webhooks, F.lifecycleHooks, F.functions, F.advancedRecordAuth]
+  .filter((f) => f.status === "beta")
+  .sort((a, b) => ("introduced" in a && "introduced" in b ? a.introduced.localeCompare(b.introduced, undefined, { numeric: true }) : 0));
+// Not in self-hosted Core: the disabled legacy runtime and the separate, planned hosted product.
+const notInCore = [F.legacyCloudCode, F.cloud];
+
 // What Mozia Core 1.7.0 ships. Source: mozia-docs guide/features.md.
 const groups: {
   icon: LucideIcon;
@@ -131,43 +141,32 @@ export function FeaturesSection() {
           <div className="p-6 sm:p-7">
             <h3 className="text-base font-bold text-ink-1">In beta</h3>
             <ul className="mt-4 space-y-5">
-              <li>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <h4 className="font-semibold text-ink-1">Realtime LiveQuery</h4>
-                  <Status tone="beta">Beta</Status>
-                </div>
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">
-                  Subscribe to query results and receive changes as they happen. It needs a
-                  Pusher-protocol server such as Laravel Reverb; without one, Core reports realtime
-                  as unavailable. Delivery is best effort, so reload from the API after a reconnect.
-                </p>
-              </li>
-              <li>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <h4 className="font-semibold text-ink-1">Push notifications</h4>
-                  <Status tone="beta">Beta</Status>
-                </div>
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">
-                  New in Core {coreVersion} and disabled by default. Sending requires a push
-                  provider and a server key, so it runs from your server, not the client SDKs.
-                </p>
-              </li>
+              {betaFeatures.map((f) => (
+                <li key={f.label}>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h4 className="font-semibold text-ink-1">{f.label}</h4>
+                    <Status tone="beta">Beta</Status>
+                    <span className="text-[0.8125rem] text-ink-3">New in Core {f.introduced}</span>
+                  </div>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{f.note}</p>
+                </li>
+              ))}
             </ul>
           </div>
           <div className="border-t border-line p-6 sm:p-7 md:border-t-0 md:border-l">
             <h3 className="text-base font-bold text-ink-1">Not in Core {coreVersion}</h3>
             <ul className="mt-3 space-y-3">
-              <li className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[0.9375rem] text-ink-1">Cloud Code (functions and hooks)</span>
-                <Status tone="excluded">Planned</Status>
-              </li>
-              <li className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[0.9375rem] text-ink-1">Webhooks</span>
-                <Status tone="excluded">Planned</Status>
-              </li>
+              {notInCore.map((f) => (
+                <li key={f.label} className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[0.9375rem] text-ink-1">{f.label}</span>
+                  <Status tone="excluded">{f.status === "disabled" ? "Disabled" : "Planned"}</Status>
+                </li>
+              ))}
             </ul>
             <p className="mt-3 text-[0.8125rem] text-ink-3">
-              The API refuses Cloud Code, and the client SDKs refuse it locally.
+              Legacy in-process Cloud Code is refused by the API and the client SDKs. It is not the
+              external Lifecycle Hooks or the OSS Functions Runtime, which ship in beta. Mozia Cloud
+              is a separate hosted product, coming soon.
             </p>
           </div>
         </div>

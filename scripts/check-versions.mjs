@@ -122,6 +122,53 @@ for (const file of files) {
   });
 }
 
+// (3) Feature-claim consistency (maturity vs introduction version). Prevents a released
+//     feature from being described as Planned/unavailable, and stops a historical
+//     introduction version from being overwritten by the latest release number.
+const cmpSemver = (a, b) => {
+  const pa = a.split(".").map(Number);
+  const pb = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) - (pb[i] ?? 0);
+  }
+  return 0;
+};
+const RELEASED = new Set(["stable", "beta", "available-limited"]);
+const features = M.features ?? {};
+const newInRelease = [...(M.newInRelease ?? [])].sort();
+const introducedThisRelease = [];
+for (const [key, f] of Object.entries(features)) {
+  const where = `release-manifest features.${key}`;
+  if (f.introduced !== undefined) {
+    if (!/^\d+\.\d+\.\d+$/.test(f.introduced)) {
+      problems.push(`${where}: introduced "${f.introduced}" is not a semver`);
+    } else {
+      if (cmpSemver(f.introduced, M.core.version) > 0) {
+        problems.push(`${where}: introduced ${f.introduced} is ahead of the current Core ${M.core.version}`);
+      }
+      if (cmpSemver(f.introduced, M.core.version) === 0) introducedThisRelease.push(key);
+    }
+    if (f.status === "planned") {
+      problems.push(`${where}: has introduced ${f.introduced} but status "planned" — a released feature cannot be Planned`);
+    }
+  }
+  if ((f.status === "planned" || f.status === "disabled") && f.introduced !== undefined) {
+    problems.push(`${where}: status "${f.status}" must not carry an introduced version`);
+  }
+  if (RELEASED.has(f.status) && f.introduced === undefined) {
+    problems.push(`${where}: released status "${f.status}" must declare an introduced version`);
+  }
+}
+// The set of features introduced in the current release must equal the declared newInRelease.
+const gotNew = introducedThisRelease.sort();
+if (JSON.stringify(gotNew) !== JSON.stringify(newInRelease)) {
+  problems.push(
+    `release-manifest: features introduced in Core ${M.core.version} are [${gotNew.join(", ")}] ` +
+      `but newInRelease is [${newInRelease.join(", ")}] — a historical introduction version may ` +
+      `have been overwritten by the latest release, or newInRelease is out of date`,
+  );
+}
+
 if (problems.length > 0) {
   console.error("check-versions: FAILED — stale current-release references:");
   for (const p of problems) console.error(`  ${p}`);
