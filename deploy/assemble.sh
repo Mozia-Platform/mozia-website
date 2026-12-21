@@ -107,7 +107,7 @@ fail=0
 check() { if ! eval "$2" >/dev/null; then echo "FAIL: $1"; fail=1; else echo "ok:   $1"; fi; }
 
 for f in index.html 404.html sitemap.xml robots.txt .htaccess mz/measure.js brand/mozia-social.png \
-         examples/index.html pricing/index.html open-source/index.html sponsor/index.html privacy/index.html \
+         examples/index.html pricing/index.html open-source/index.html roadmap/index.html community/index.html support/index.html sponsor/index.html privacy/index.html \
          maintenance/index.html docs/.htaccess docs/index.html docs/404.html docs/sitemap.xml \
          docs/guide/quick-start.html docs/sdks/index.html docs/sdks/android.html; do
   check "has $f" "test -s '$STAGE/$f'"
