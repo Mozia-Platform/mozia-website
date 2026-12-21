@@ -57,6 +57,9 @@ echo "== website ${WEB_SHA:0:7}: next build (static export)"
 (cd "$WEB" && NEXT_PUBLIC_MZ_GTM_ID="$MZ_GTM_ID" NEXT_PUBLIC_MZ_ADS="$MZ_ADS" npm run build >/dev/null)
 echo "== docs ${DOCS_SHA:0:7}: vitepress build with DOCS_BASE=/docs/"
 (cd "$DOCS" && DOCS_BASE=/docs/ npm run build >/dev/null)
+echo "== docs: verify RENDERED version claims against release-manifest.json"
+(cd "$DOCS" && node scripts/check-versions.mjs --only-html docs/.vitepress/dist >/dev/null) \
+  || die "docs rendered version claims are stale (check-versions --html failed) — fix before deploy"
 
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 ID="mozia-site-${STAMP}-w${WEB_SHA:0:7}-d${DOCS_SHA:0:7}-${MODE}"
