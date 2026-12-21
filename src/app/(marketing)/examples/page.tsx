@@ -9,12 +9,12 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Examples",
   description:
-    "Runnable example apps for every official Mozia SDK — Tasks on the web, React Native, Flutter, iOS and Android, plus a Secure Chat reference — qualified against the published Mozia Core 1.7.1, with the data models behind them.",
+    "Runnable example apps for every official Mozia SDK — Tasks on the web, React Native, Flutter, iOS and Android, plus a Secure Chat reference — qualified against the published Mozia Core 1.7.0 (API-compatible with the current 1.7.1), with the data models behind them.",
   path: "/examples/",
 });
 
 // Published, runnable example apps (Mozia-Platform/mozia-examples), qualified against the
-// published Core 1.7.1 ecosystem. "Qualified" distinguishes how far each was verified:
+// published Core 1.7.0 ecosystem. "Qualified" distinguishes how far each was verified:
 //   runtime = exercised end-to-end against a real Core; build = compiles/packages;
 //   static  = type-checks / static analysis. Device and GUI runs are owner-operated.
 const publishedApps = [
@@ -83,7 +83,7 @@ export default function ExamplesPage() {
       <Container className="py-16 lg:py-20">
         <h2 className="t-h3 text-ink-1">Published example apps</h2>
         <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
-          Each app is qualified against the published Core 1.7.1. The level shows how far it was
+          Each app is qualified against the published Core 1.7.0 (API-compatible with the current 1.7.1). The level shows how far it was
           verified automatically — <strong>runtime</strong> (exercised against a real Core),{" "}
           <strong>build</strong> (compiles or packages) or <strong>static</strong> (type-check /
           analysis). Device, emulator and desktop-GUI runs are owner-operated acceptance.
