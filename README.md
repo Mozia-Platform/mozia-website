@@ -92,8 +92,9 @@ cases; these rules apply everywhere:
   today.
 - **Mozia Cloud** is "Coming soon". No prices, tiers, quotas, usage numbers or launch dates.
 - **Features** match the documentation's [feature list](https://mozia.zossia.com/docs/guide/features):
-  push, Cloud Code and payments are not available; realtime is Beta; PostgreSQL 16 is the
-  supported database.
+  Realtime, Push, Webhooks, Lifecycle Hooks, the OSS Functions Runtime and Advanced Record
+  Authorization are available in Beta; legacy in-process Cloud Code and payments are not
+  available; PostgreSQL 16, MySQL 8.4 and MariaDB 10.11/11.4 are supported.
 - **Versions** match the registries. Unpublished SDKs are labelled as such.
 - No invented metrics (stars, users, downloads).
 
