@@ -100,8 +100,7 @@ export default function SponsorPage() {
               <h2 className="text-base font-bold text-ink-1">Sponsorship isn&apos;t open yet</h2>
               <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
                 The sponsorship channel is being set up, and this page will link to it once it
-                is active. It will offer monthly and one-time support. Organizations that want to
-                support Mozia can write to{" "}
+                is active. Organizations that want to support Mozia can write to{" "}
                 <a href={`mailto:${siteConfig.contactEmail}`} className="mz-link">
                   {siteConfig.contactEmail}
                 </a>
