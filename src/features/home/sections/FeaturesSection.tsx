@@ -15,7 +15,7 @@ const betaFeatures = [F.realtime, F.push, F.webhooks, F.lifecycleHooks, F.functi
 // Not in self-hosted Core: the disabled legacy runtime and the separate, planned hosted product.
 const notInCore = [F.legacyCloudCode, F.cloud];
 
-// What Mozia Core 1.7.0 ships. Source: mozia-docs guide/features.md.
+// What Mozia Core 1.7.1 ships. Source: mozia-docs guide/features.md.
 const groups: {
   icon: LucideIcon;
   title: string;

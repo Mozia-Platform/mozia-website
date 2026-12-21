@@ -12,11 +12,11 @@
 export const releaseManifest = {
   asOf: "2026-12-21",
   core: {
-    version: "1.7.0",
-    sha: "d50aa53",
+    version: "1.7.1",
+    sha: "39cf50b",
     repo: "Mozia-Platform/mozia-core",
     // The git tag the Quick Start clones and the release page links to.
-    tag: "v1.7.0",
+    tag: "v1.7.1",
   },
   cli: { name: "mozia-cli", version: "0.7.0", registry: "npm" },
   sdks: {
@@ -66,7 +66,9 @@ export const releaseManifest = {
   },
   // Features whose `introduced` equals the current release. The guard requires this to match
   // exactly, so historical introduction versions can never be overwritten by the latest number.
-  newInRelease: ["advancedRecordAuth"],
+  // 1.7.1 is a DX/security release — it introduces no new feature (the editor is a management UI
+  // for the existing 1.7.0 access_policy), so this is empty.
+  newInRelease: [],
 } as const;
 
 export type FeatureStatus = "stable" | "beta" | "available-limited" | "planned" | "disabled";
