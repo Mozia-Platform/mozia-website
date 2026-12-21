@@ -146,7 +146,7 @@ export function FeaturesSection() {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <h4 className="font-semibold text-ink-1">{f.label}</h4>
                     <Status tone="beta">Beta</Status>
-                    <span className="text-[0.8125rem] text-ink-3">New in Core {f.introduced}</span>
+                    <span className="text-[0.8125rem] text-ink-3">Introduced in Core {f.introduced}</span>
                   </div>
                   <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{f.note}</p>
                 </li>

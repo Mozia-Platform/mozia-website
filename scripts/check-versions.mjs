@@ -134,9 +134,30 @@ const cmpSemver = (a, b) => {
   return 0;
 };
 const RELEASED = new Set(["stable", "beta", "available-limited"]);
+// VERIFIED release history: the Core version that FIRST shipped each feature, cross-checked
+// against the Core CHANGELOG / release tags (not derived from the current manifest version).
+// The guard pins the manifest's introduction versions to these facts, so a historical value
+// can never be silently changed or overwritten by the latest release number.
+const RELEASE_HISTORY = {
+  realtime: "1.0.0",
+  search: "1.0.0",
+  push: "1.3.0",
+  webhooks: "1.4.0",
+  lifecycleHooks: "1.5.0",
+  functions: "1.6.0",
+  advancedRecordAuth: "1.7.0",
+};
 const features = M.features ?? {};
 const newInRelease = [...(M.newInRelease ?? [])].sort();
 const introducedThisRelease = [];
+for (const [key, want] of Object.entries(RELEASE_HISTORY)) {
+  const got = features[key]?.introduced;
+  if (got !== want) {
+    problems.push(
+      `release-manifest features.${key}: introduced ${got ?? "(missing)"} — expected ${want} per verified release history`,
+    );
+  }
+}
 for (const [key, f] of Object.entries(features)) {
   const where = `release-manifest features.${key}`;
   if (f.introduced !== undefined) {
