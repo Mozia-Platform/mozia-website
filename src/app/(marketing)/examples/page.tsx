@@ -9,12 +9,25 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Examples",
   description:
-    "Example data models for Mozia Core: the collections, access rules and realtime queries you would set up for a blog, a chat app, a store and more.",
+    "Runnable example apps for every official Mozia SDK — Tasks on the web, React Native, Flutter, iOS and Android, plus a Secure Chat reference — qualified against the published Mozia Core 1.7.0, with the data models behind them.",
   path: "/examples/",
 });
 
-// Illustrative data models. They are not published sample apps: the only worked example
-// is the one in the docs (siteConfig.docs.exampleApp).
+// Published, runnable example apps (Mozia-Platform/mozia-examples), qualified against the
+// published Core 1.7.0 ecosystem. "Qualified" distinguishes how far each was verified:
+//   runtime = exercised end-to-end against a real Core; build = compiles/packages;
+//   static  = type-checks / static analysis. Device and GUI runs are owner-operated.
+const publishedApps = [
+  { title: "Tasks — Web", sdk: "@mozia/js", level: "Runtime (browser acceptance)", tone: "available" as const },
+  { title: "Tasks — React Native", sdk: "@mozia/react-native", level: "Build + unit; device run manual", tone: "available" as const },
+  { title: "Tasks — Flutter", sdk: "mozia_flutter", level: "Static analysis; device run manual", tone: "available" as const },
+  { title: "Tasks — iOS (SwiftUI)", sdk: "mozia-ios", level: "Build (compile); device run manual", tone: "available" as const },
+  { title: "Tasks — Android (Compose)", sdk: "mozia-android", level: "Build (compile); device run manual", tone: "available" as const },
+  { title: "Secure Chat — Electron", sdk: "@mozia/js", level: "Runtime contract + build — BETA", tone: "beta" as const },
+  { title: "Secure Chat — React Native", sdk: "@mozia/react-native", level: "Runtime contract + build — BETA", tone: "beta" as const },
+];
+
+// Illustrative data models behind the apps: the collections and access you would set up.
 const examples = [
   {
     title: "Blog",
@@ -52,12 +65,56 @@ export default function ExamplesPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Examples", path: "/examples/" }])} />
       <PageHeader title="Examples">
         <p>
-          Data models that fit Mozia Core: the collections you would create and the access
-          you would grant. They are illustrations, not published sample apps.
+          Runnable example apps for every official Mozia SDK, built on the published Mozia Core
+          1.7.0 — plus the data models behind them. The source is public on{" "}
+          <a
+            href={siteConfig.links.examples}
+            className="mz-link"
+            data-mz-event="click_get_started"
+            data-mz-placement="examples_repo"
+          >
+            GitHub
+          </a>
+          .
         </p>
       </PageHeader>
 
       <Container className="py-16 lg:py-20">
+        <h2 className="t-h3 text-ink-1">Published example apps</h2>
+        <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
+          Each app is qualified against the published Core 1.7.0. The level shows how far it was
+          verified automatically — <strong>runtime</strong> (exercised against a real Core),{" "}
+          <strong>build</strong> (compiles or packages) or <strong>static</strong> (type-check /
+          analysis). Device, emulator and desktop-GUI runs are owner-operated acceptance.
+        </p>
+        <ul className="mt-6 border-t border-line">
+          {publishedApps.map((app) => (
+            <li
+              key={app.title}
+              className="grid gap-2 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6"
+            >
+              <div>
+                <span className="font-semibold text-ink-1">{app.title}</span>
+                <span className="ml-2 font-mono text-[0.8125rem] text-ink-2">{app.sdk}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-[0.875rem] text-ink-2">{app.level}</span>
+                {app.tone === "beta" ? <Status tone="beta">Beta</Status> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
+          Secure Chat is a <strong>BETA reference implementation</strong>: it is secure only when the
+          Core <code>messages</code> collection is provisioned with the 1.7.0{" "}
+          <code>access_policy</code> — not by upgrading Core alone. The older trusted-relay chat is
+          deprecated and is not part of the recommended setup.
+        </p>
+
+        <h2 className="t-h3 mt-14 text-ink-1">Data models</h2>
+        <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
+          The collections and access rules these and other apps are built on.
+        </p>
         <ul className="border-t border-line">
           {examples.map((ex) => (
             <li

@@ -47,6 +47,7 @@ export const siteConfig = {
   links: {
     github: coreRepoUrl,
     release: `${coreRepoUrl}/releases/tag/${releaseManifest.core.tag}`,
+    examples: "https://github.com/Mozia-Platform/mozia-examples",
   },
   // Public npm pages: reachable now, independent of the launch switch.
   npm: {
