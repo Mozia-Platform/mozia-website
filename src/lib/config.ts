@@ -27,7 +27,7 @@ export const siteConfig = {
     // monthly sponsorship. Empty means one-time support goes through sponsorUrl as well.
     sponsorOneTimeUrl: "",
     // Organization Discussions, once the owner has enabled them. Empty: no link is shown.
-    discussionsUrl: "",
+    discussionsUrl: "https://github.com/orgs/Mozia-Platform/discussions",
   },
   launchNotice: "Source code opens at public launch.",
   // Public measurement IDs, set at build time by deploy/assemble.sh (the same values are
