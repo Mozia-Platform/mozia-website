@@ -16,7 +16,7 @@ const appId = 1;        // apps and collections
 const collectionId = 3; // are addressed by number
 
 const { data } = await mozia.auth.login(appId, {
-  email, password,
+  email: 'user@example.com', password: 'secret',
 });
 const client = mozia.withSession(data.session_token);
 
