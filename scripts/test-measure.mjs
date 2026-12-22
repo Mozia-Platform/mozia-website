@@ -5,10 +5,10 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const src = readFileSync(process.argv[2] ?? new URL('../public/mz/measure.js', import.meta.url), 'utf8');
 
-function makeEnv({ gtm = '', ads = '0', path = '/', search = '', referrer = '', stored = null }) {
+function makeEnv({ gtm = '', ads = '0', path = '/', search = '', referrer = '', stored = null, session = null }) {
   const code = src.replace('__MZ_GTM_ID__', gtm).replace('__MZ_ADS__', ads);
   const ls = new Map(stored ? [['mz_consent', JSON.stringify(stored)]] : []);
-  const ss = new Map();
+  const ss = new Map(session || []);
   const listeners = {};
   const appended = [];
   const openers = [];
@@ -178,6 +178,78 @@ late = opener(w);
 w.win.location.pathname = '/docs/guide/data';
 w.win.mzMeasure.page();
 t('unconfigured: preferences control stays hidden', late.hasAttribute('hidden'));
+
+// 11. First-touch campaign: the first page view after consent carries the landing UTMs.
+const pv = (w) => (w.win.dataLayer || []).filter((x) => x && x.event === 'mz_page_view').map((x) => x.mz_page_location);
+const UTM = '?utm_source=linkedin&utm_medium=social&utm_campaign=launch-2026-12';
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', search: UTM + '&fbclid=abc' });
+w.buttons()[0].listeners.click();
+t('campaign: accept on landing keeps the URL UTMs only', JSON.stringify(pv(w)) === JSON.stringify(['https://mozia.zossia.com/' + UTM]));
+w.win.location.pathname = '/docs/guide/quick-start';
+w.win.location.search = '';
+w.win.mzMeasure.page();
+t('campaign: later page views carry no UTMs', pv(w)[1] === 'https://mozia.zossia.com/docs/guide/quick-start');
+
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', search: UTM + '&token=secret' });
+w.win.location.pathname = '/support/';
+w.win.location.search = '';
+w.win.mzMeasure.page();
+w.win.location.pathname = '/roadmap/';
+w.win.mzMeasure.page();
+t('campaign: nothing sent or stored while navigating before consent', count(w, 'mz_page_view') === 0 && w.ss.size === 0);
+w.buttons()[0].listeners.click();
+t('campaign: first page view after consent carries the landing UTMs', JSON.stringify(pv(w)) === JSON.stringify(['https://mozia.zossia.com/roadmap/' + UTM]));
+w.win.location.pathname = '/community/';
+w.win.mzMeasure.page();
+w.win.mzMeasure.page();
+t('campaign: added once, no duplicate page views', pv(w).length === 2 && pv(w)[1] === 'https://mozia.zossia.com/community/');
+
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', search: UTM });
+w.win.location.pathname = '/sponsor/';
+w.win.location.search = '?utm_source=x&utm_medium=social&utm_campaign=other';
+w.win.mzMeasure.page();
+w.buttons()[0].listeners.click();
+t('campaign: UTMs on the current URL are never overwritten', pv(w)[0] === 'https://mozia.zossia.com/sponsor/?utm_source=x&utm_medium=social&utm_campaign=other');
+
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', referrer: 'https://news.ycombinator.com/' });
+w.win.location.pathname = '/docs/';
+w.win.mzMeasure.page();
+w.buttons()[0].listeners.click();
+t('campaign: no UTMs on landing adds none', pv(w)[0] === 'https://mozia.zossia.com/docs/');
+
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', search: UTM });
+w.win.location.pathname = '/support/';
+w.win.location.search = '';
+w.win.mzMeasure.page();
+w.buttons()[1].listeners.click();
+t('campaign: declining sends and stores nothing campaign-related', count(w, 'mz_page_view') === 0 && !w.ss.has('mz_campaign_sent') && !w.ss.has('mz_attribution'));
+
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/docs/guide/quick-start', search: UTM, stored: { v: 1, analytics: true, ads: false, ts: Date.now() } });
+w.win.mzMeasure.openPreferences();
+w.buttons()[1].listeners.click();
+w.win.location.pathname = '/docs/guide/data';
+w.win.location.search = '';
+w.win.mzMeasure.page();
+t('campaign: nothing after consent is withdrawn', pv(w).length === 1);
+t('campaign: withdrawal drops the stored campaign, keeps the sent flag', !w.ss.has('mz_attribution') && w.ss.get('mz_campaign_sent') === '1');
+w.win.mzMeasure.openPreferences();
+w.buttons()[0].listeners.click();
+w.win.location.pathname = '/docs/guide/files';
+w.win.mzMeasure.page();
+t('campaign: allowing again in the same tab never resends it', pv(w).length >= 2 && pv(w).slice(1).every((u) => !u.includes('utm_')));
+
+// Website and docs are separate page loads sharing one tab session. After consent on the
+// website, the docs' first page view does not resend the campaign; before consent, nothing is
+// kept across page loads (no storage without consent), so the docs cannot add it.
+const granted = { v: 1, analytics: true, ads: false, ts: Date.now() };
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', search: UTM, stored: granted });
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/docs/guide/quick-start', referrer: 'https://mozia.zossia.com/', stored: granted, session: w.ss });
+t('campaign: website to docs, one page view without resent UTMs', JSON.stringify(pv(w)) === JSON.stringify(['https://mozia.zossia.com/docs/guide/quick-start']));
+w.win.location.pathname = '/docs/guide/data';
+w.win.mzMeasure.page();
+t('campaign: docs route changes, one page view each', pv(w).length === 2 && count(w, 'docs_navigation') === 1);
+w = makeEnv({ gtm: 'GTM-ABC1234', path: '/', search: UTM });
+t('campaign: before consent nothing is kept for the next page load', w.ss.size === 0);
 
 console.log(`measure.js harness: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

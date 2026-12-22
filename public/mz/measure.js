@@ -26,6 +26,7 @@
 
   var CONSENT_KEY = "mz_consent";
   var ATTRIBUTION_KEY = "mz_attribution";
+  var CAMPAIGN_SENT_KEY = "mz_campaign_sent";
   var CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000;
   var EVENTS = [
     "mz_page_view", "view_home", "view_docs", "view_release",
@@ -178,11 +179,33 @@
     try { sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(attribution)); } catch { /* memory only */ }
   }
 
+  // The first page view sent after consent carries the landing page's campaign parameters
+  // when the current URL has none (the visitor moved on before allowing analytics), so GA4
+  // attributes the session to the campaign. Called only once analytics is allowed.
+  var campaignSent = false;
+  function consentedLocation() {
+    var current = cleanLocation();
+    try {
+      campaignSent = campaignSent || sessionStorage.getItem(CAMPAIGN_SENT_KEY) === "1";
+      sessionStorage.setItem(CAMPAIGN_SENT_KEY, "1");
+    } catch { /* memory only */ }
+    var first = !campaignSent;
+    campaignSent = true;
+    if (!first || current.indexOf("?") !== -1) return current;
+    var keep = new URLSearchParams();
+    for (var k in attribution) {
+      if (/^utm_(source|medium|campaign|content|term)$/.test(k)) keep.set(k, attribution[k]);
+    }
+    var q = keep.toString();
+    return current + (q ? "?" + q : "");
+  }
+
   function track(name, params) {
     if (EVENTS.indexOf(name) === -1) return;
     var path = location.pathname;
+    var allowed = !!(consent && consent.analytics);
     var payload = { event: name, page_category: pageCategory(path), page_path: path };
-    if (name === "mz_page_view") payload.mz_page_location = cleanLocation();
+    if (name === "mz_page_view") payload.mz_page_location = allowed && gtmId ? consentedLocation() : cleanLocation();
     params = params || {};
     PARAMS.forEach(function (k) {
       if (params[k] !== undefined && params[k] !== null && params[k] !== "") {
@@ -192,7 +215,6 @@
     if (/^(click_|copy_)/.test(name)) {
       for (var k in attribution) payload[k] = attribution[k];
     }
-    var allowed = !!(consent && consent.analytics);
     if (debug) {
       log.push({ payload: payload, sent: allowed && gtmId !== "" });
       if (window.console) console.debug("[mz] " + (allowed ? "event" : "dropped (no consent)"), payload);
@@ -329,7 +351,12 @@
   function choose(analytics, ads) {
     var before = consent;
     consent = saveConsent(analytics, ads);
-    if (before && before.analytics && !consent.analytics) clearAnalyticsCookies();
+    if (before && before.analytics && !consent.analytics) {
+      clearAnalyticsCookies();
+      // The stored campaign is dropped too. mz_campaign_sent ("1", no data) stays, so allowing
+      // analytics again in this tab never resends the campaign.
+      try { sessionStorage.removeItem(ATTRIBUTION_KEY); } catch { /* nothing stored */ }
+    }
     if (consent.analytics) persistAttribution();
     applyConsent(consent);
     if (consent.analytics) {
