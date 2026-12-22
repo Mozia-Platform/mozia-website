@@ -72,11 +72,18 @@
 
 html {
   background: var(--mz-navy);
+  /* Guard against any stray page-level horizontal scroll at very small widths. `clip` (not
+     `hidden`) adds no scroll container, so position: sticky and inner overflow-x-auto scroll
+     regions (code blocks, the SDK table) keep working. */
+  overflow-x: clip;
 }
 
 body {
   background: var(--mz-bg);
   color: var(--mz-ink-1);
+  /* Pairs with the html rule: stops the inner code/table scroll regions from leaking a few px of
+     page-level horizontal scroll at the narrowest widths. `clip` keeps sticky + inner scroll. */
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
@@ -162,6 +169,23 @@ body {
   }
 }
 
+/*
+ * Subtle depth for the dashboard screenshots: a soft shadow at rest that lifts a little on hover
+ * or keyboard focus. The lift is a transform, so it never shifts surrounding layout, and the
+ * global prefers-reduced-motion block freezes the transition.
+ */
+.mz-depth {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition:
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+.mz-depth:hover,
+.mz-depth:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+}
+
 /* Hero: the one page-load reveal on the site. */
 @keyframes mz-reveal {
   from {
@@ -181,6 +205,51 @@ body {
 }
 
 /*
+ * The hero code terminal's typing caret: a thin brand-blue bar that blinks while the SDK
+ * example types in. Decorative; removed under prefers-reduced-motion (the code is shown at rest).
+ */
+.mz-caret {
+  display: inline-block;
+  width: 0.5ch;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--mz-blue-300);
+  animation: mz-blink 1s steps(2, start) infinite;
+}
+@keyframes mz-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Ambient hero background: two large, low-opacity brand glows that drift very slowly. Kept
+ * subtle (small movement, low opacity) so it never competes with the headline or the code, and
+ * disabled entirely under prefers-reduced-motion.
+ */
+.mz-hero-glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 120%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(38rem 26rem at 18% 12%, rgb(1 87 251 / 0.22), transparent 60%),
+    radial-gradient(34rem 24rem at 88% 8%, rgb(111 157 253 / 0.14), transparent 55%);
+  animation: mz-drift 22s var(--ease-out) infinite alternate;
+  will-change: transform;
+}
+@keyframes mz-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.06);
+  }
+}
+
+/*
  * The hero's single diagonal edge, cut at the icon's chevron angle (33deg).
  * A rotated plane keeps the true angle at every viewport width; the hero clips it.
  */
@@ -196,6 +265,183 @@ body {
   pointer-events: none;
 }
 
+/*
+ * Scroll reveals. Elements are VISIBLE by default; the hidden/animated state applies only once the
+ * component has mounted and added `.mz-anim` (see Reveal.tsx). So with JS off, or if the bundle
+ * never loads, or if hydration/script init fails, content is simply left visible — never trapped
+ * hidden behind an animation that never runs. JavaScript then adds `.is-visible` as each element
+ * scrolls into view. Transform + opacity only, so a hidden element keeps its box — no reflow (CLS).
+ */
+.mz-sr.mz-anim,
+.mz-sr-group.mz-anim .mz-sr-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 320ms var(--ease-out);
+}
+/* Staggered children: each waits a little longer than the one before it. */
+.mz-sr-group.mz-anim .mz-sr-item {
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.mz-sr.mz-anim.is-visible,
+.mz-sr-group.mz-anim.is-visible .mz-sr-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* SDK showcase: a quick crossfade when the active tab changes (the panel is remounted by key). */
+@keyframes mz-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mz-tab-panel {
+  animation: mz-fade-in 240ms var(--ease-out) both;
+}
+
+/*
+ * Architecture diagram. On first scroll into view the nodes reveal in sequence and two pulses
+ * travel the rail once — request out, JSON response back. Vertical rail on small screens, a
+ * horizontal rail from lg up; the pulse animates the matching axis. One orchestrated moment, not
+ * a loop (animation runs once).
+ */
+.mz-arch.mz-anim .mz-arch-node {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 320ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 100ms);
+}
+.mz-arch.mz-anim.in-view .mz-arch-node {
+  opacity: 1;
+  transform: none;
+}
+.mz-arch-rail {
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--mz-border);
+  pointer-events: none;
+}
+.mz-arch-pulse {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.mz-arch-pulse--req {
+  background: var(--mz-blue-300);
+  box-shadow: 0 0 10px 2px rgb(111 157 253 / 0.6);
+}
+.mz-arch-pulse--res {
+  background: var(--mz-success);
+  box-shadow: 0 0 10px 2px rgb(61 211 154 / 0.6);
+}
+.mz-arch.mz-anim.in-view .mz-arch-pulse--req {
+  animation: mz-pulse-v-out 1.6s var(--ease-out) 0.2s 1 both;
+}
+.mz-arch.mz-anim.in-view .mz-arch-pulse--res {
+  animation: mz-pulse-v-back 1.4s var(--ease-out) 2s 1 both;
+}
+@keyframes mz-pulse-v-out {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    top: 100%;
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes mz-pulse-v-back {
+  0% {
+    top: 100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    top: 0;
+    opacity: 1;
+  }
+  100% {
+    top: 0;
+    opacity: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .mz-arch-rail {
+    left: 0;
+    right: 0;
+    top: 2.25rem;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .mz-arch-pulse {
+    left: auto;
+    top: 2.25rem;
+  }
+  .mz-arch.mz-anim.in-view .mz-arch-pulse--req {
+    animation-name: mz-pulse-h-out;
+  }
+  .mz-arch.mz-anim.in-view .mz-arch-pulse--res {
+    animation-name: mz-pulse-h-back;
+  }
+}
+@keyframes mz-pulse-h-out {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    left: 100%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes mz-pulse-h-back {
+  0% {
+    left: 100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    left: 0;
+    opacity: 1;
+  }
+  100% {
+    left: 0;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -206,7 +452,20 @@ body {
     scroll-behavior: auto !important;
   }
   .mz-reveal,
-  .mz-reveal-late {
+  .mz-reveal-late,
+  .mz-hero-glow,
+  .mz-caret,
+  .mz-tab-panel {
     animation: none;
+  }
+  /* Content is shown at rest, never hidden behind an animation that won't run. */
+  .mz-sr,
+  .mz-sr-item,
+  .mz-arch-node {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mz-arch-pulse {
+    display: none !important;
   }
 }

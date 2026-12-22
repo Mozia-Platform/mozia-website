@@ -1,5 +1,6 @@
 import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/features/shared/components/Container";
+import { Reveal, RevealGroup, RevealItem } from "@/features/shared/components/Reveal";
 import { siteConfig, sourceIsPublic } from "@/lib/config";
 
 // Condensed from the Quick Start (mozia-docs guide/quick-start.md, steps 1–5).
@@ -89,7 +90,7 @@ export function GetStartedSection() {
     >
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end lg:gap-16">
-          <div className="max-w-[44rem]">
+          <Reveal className="max-w-[44rem]">
             <h2 id="get-started-title" className="t-h2 text-ink-1">
               Self-host Mozia Core
             </h2>
@@ -97,7 +98,7 @@ export function GetStartedSection() {
               Four steps from a clean machine to a signed-in dashboard, following Core&apos;s
               Quick Start.
             </p>
-          </div>
+          </Reveal>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-[0.9375rem]">
             <dt className="font-semibold text-ink-1">You need</dt>
             <dd className="text-ink-2">Docker (or PHP 8.2+) and PostgreSQL, MySQL or MariaDB</dd>
@@ -106,10 +107,12 @@ export function GetStartedSection() {
           </dl>
         </div>
 
-        <ol className="mt-12 space-y-10 lg:mt-16 lg:space-y-12">
+        <RevealGroup as="ol" className="mt-12 space-y-10 lg:mt-16 lg:space-y-12">
           {steps.map((step, i) => (
-            <li
+            <RevealItem
               key={step.title}
+              index={i}
+              as="li"
               className="grid gap-5 border-t border-line pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
             >
               <div className="flex gap-4">
@@ -128,23 +131,25 @@ export function GetStartedSection() {
                 </div>
               </div>
               <CodeBlock code={step.code} lang="sh" title="shell" copyLabel={step.label} copyEvent={step.copyEvent} />
-            </li>
+            </RevealItem>
           ))}
-        </ol>
+        </RevealGroup>
 
-        <p className="mt-12 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink-2">
-          Next, generate a public client key in the dashboard under Settings → Security &amp;
-          Keys and connect the SDK. The full Quick Start also covers collections, access rules
-          and file uploads.{" "}
-          <a
-            href={siteConfig.docs.quickStart}
-            className="mz-link"
-            data-mz-event="click_get_started"
-            data-mz-placement="get_started_section"
-          >
-            Read the Quick Start
-          </a>
-        </p>
+        <Reveal as="div" className="mt-12 max-w-[44rem]">
+          <p className="text-[0.9375rem] leading-relaxed text-ink-2">
+            Next, generate a public client key in the dashboard under Settings → Security &amp;
+            Keys and connect the SDK. The full Quick Start also covers collections, access rules
+            and file uploads.{" "}
+            <a
+              href={siteConfig.docs.quickStart}
+              className="mz-link"
+              data-mz-event="click_get_started"
+              data-mz-placement="get_started_section"
+            >
+              Read the Quick Start
+            </a>
+          </p>
+        </Reveal>
       </Container>
     </section>
   );

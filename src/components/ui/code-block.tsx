@@ -2,7 +2,10 @@ import { Fragment, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
 
-type Lang = "js" | "sh";
+export type Lang = "js" | "sh";
+
+/** A run of code that is either plain (no class) or a highlighted token. */
+export type Token = { text: string; cls?: string };
 
 // A small, dependency-free highlighter for the few snippets on the site. It colours
 // comments, strings, keywords and numbers with the navy code palette from the spec.
@@ -16,8 +19,13 @@ const tokenClass = {
   sh: ["text-[var(--mz-code-comment)]", "text-[var(--mz-code-string)]", "text-[var(--mz-code-number)]", "text-[var(--mz-code-keyword)]"],
 };
 
-function highlight(code: string, lang: Lang): ReactNode[] {
-  const out: ReactNode[] = [];
+/**
+ * Split code into plain and highlighted runs. Shared by the static CodeBlock and the hero
+ * terminal's typing animation, so both colour identically; the animation reveals these tokens
+ * character by character while keeping each token's colour.
+ */
+export function tokenize(code: string, lang: Lang): Token[] {
+  const out: Token[] = [];
   const re = new RegExp(patterns[lang].source, "gm");
   let last = 0;
   let m: RegExpExecArray | null;
@@ -26,17 +34,25 @@ function highlight(code: string, lang: Lang): ReactNode[] {
       re.lastIndex++;
       continue;
     }
-    if (m.index > last) out.push(code.slice(last, m.index));
+    if (m.index > last) out.push({ text: code.slice(last, m.index) });
     const group = m.slice(1).findIndex((g) => g !== undefined);
-    out.push(
-      <span key={m.index} className={tokenClass[lang][group]}>
-        {m[0]}
-      </span>,
-    );
+    out.push({ text: m[0], cls: tokenClass[lang][group] });
     last = m.index + m[0].length;
   }
-  if (last < code.length) out.push(code.slice(last));
+  if (last < code.length) out.push({ text: code.slice(last) });
   return out;
+}
+
+function highlight(code: string, lang: Lang): ReactNode[] {
+  return tokenize(code, lang).map((t, i) =>
+    t.cls ? (
+      <span key={i} className={t.cls}>
+        {t.text}
+      </span>
+    ) : (
+      t.text
+    ),
+  );
 }
 
 interface CodeBlockProps {

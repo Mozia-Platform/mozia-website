@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/features/home/sections/HeroSection";
 import { FeaturesSection } from "@/features/home/sections/FeaturesSection";
+import { ArchitectureSection } from "@/features/home/sections/ArchitectureSection";
+import { DashboardSection } from "@/features/home/sections/DashboardSection";
 import { GetStartedSection } from "@/features/home/sections/GetStartedSection";
 import { ClientsSection } from "@/features/home/sections/ClientsSection";
 import { JsonLd } from "@/features/shared/components/JsonLd";
@@ -25,6 +27,8 @@ export default function MarketingPage() {
       <JsonLd data={[organizationJsonLd(), websiteJsonLd(), softwareJsonLd()]} />
       <HeroSection />
       <FeaturesSection />
+      <ArchitectureSection />
+      <DashboardSection />
       <GetStartedSection />
       <ClientsSection />
     </>

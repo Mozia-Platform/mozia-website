@@ -1,6 +1,7 @@
 import { Database, LayoutDashboard, LockKeyhole, Upload, type LucideIcon } from "lucide-react";
 import { Status } from "@/components/ui/status";
 import { Container } from "@/features/shared/components/Container";
+import { Reveal, RevealGroup, RevealItem } from "@/features/shared/components/Reveal";
 import { releaseManifest } from "@/lib/release-manifest";
 
 const coreVersion = releaseManifest.core.version;
@@ -108,7 +109,7 @@ export function FeaturesSection() {
   return (
     <section id="features" aria-labelledby="features-title" className="py-20 lg:py-30">
       <Container>
-        <div className="max-w-[44rem]">
+        <Reveal className="max-w-[44rem]">
           <h2 id="features-title" className="t-h2 text-ink-1">
             What&apos;s in Mozia Core {coreVersion}
           </h2>
@@ -116,11 +117,11 @@ export function FeaturesSection() {
             The pieces most apps need on day one, behind one REST API, running on a server you
             own.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2 lg:mt-16">
-          {groups.map((group) => (
-            <div key={group.title} className="border-t border-line pt-6">
+        <RevealGroup className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2 lg:mt-16">
+          {groups.map((group, i) => (
+            <RevealItem key={group.title} index={i} className="border-t border-line pt-6">
               <div className="flex items-center gap-3">
                 <group.icon className="size-5 text-brand-300" strokeWidth={1.75} aria-hidden />
                 <h3 className="t-h3 text-ink-1">{group.title}</h3>
@@ -133,9 +134,9 @@ export function FeaturesSection() {
                   </div>
                 ))}
               </dl>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
 
         <div className="mt-14 grid overflow-hidden rounded-lg border border-line bg-surface md:grid-cols-2 lg:mt-16">
           <div className="p-6 sm:p-7">

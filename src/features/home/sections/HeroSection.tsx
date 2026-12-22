@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { CodeBlock } from "@/components/ui/code-block";
 import { Container } from "@/features/shared/components/Container";
+import { HeroTerminal } from "@/features/home/components/HeroTerminal";
 import { siteConfig } from "@/lib/config";
 
 // Matches the @mozia/js 0.9.0 API (published on npm). Only a public client key belongs in client code.
@@ -30,12 +30,24 @@ const open = await client.records.query(appId, collectionId, {
   limit: 20,
 });`;
 
+// An illustrative result for the query above — hand-written to show the response shape, not the
+// output of a real call. The HeroTerminal labels it as such; no request is ever made.
+const sdkResponse = `{
+  "data": [
+    { "id": 12, "title": "Ship the beta", "done": false, "priority": 2 }
+  ]
+}`;
+
 export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-title"
       className="relative overflow-hidden bg-[linear-gradient(165deg,#051a47_0%,#051a47_35%,#0a1e5c_100%)]"
     >
+      {/* Subtle brand-colored ambient motion: two slow-drifting glows, barely perceptible, off
+          under prefers-reduced-motion. Purely decorative background. */}
+      <div aria-hidden className="mz-hero-glow" />
+
       {/* The one diagonal: the M chevron's ~33deg edge. Decorative. */}
       <div aria-hidden className="mz-hero-cut left-[-12%] sm:left-[8%] xl:left-[40%]" />
 
@@ -71,8 +83,9 @@ export function HeroSection() {
           </div>
 
           <div className="mz-reveal-late min-w-0">
-            <CodeBlock
+            <HeroTerminal
               code={sdkSnippet}
+              response={sdkResponse}
               lang="js"
               title="app.ts · @mozia/js 0.9.0"
               copyLabel="the JavaScript SDK example"
